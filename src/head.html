@@ -151,6 +151,18 @@ h3{background:var(--leaf);color:#fff;border:2px solid var(--ink);border-radius:9
 #banner.boss #bttl{background:linear-gradient(#f2584a,#b8241c)}#banner.bad #bttl{background:linear-gradient(#9a8c84,#6a5c56)}#banner.mini #bttl{font-size:18px;padding:4px 20px 5px}
 #iris{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}#iris.on{animation:iris .45s ease-out}
 #splash{pointer-events:auto;cursor:pointer;animation:none;background:radial-gradient(circle at 50% 36%,#ffd98a,#ff9a2a 55%,#ee6c0e);transition:opacity .35s,visibility .35s}
+#splash{cursor:default}
+#tmenu{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+#tmenu button,.tbox button{font:900 17px/1 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:11px 0;cursor:pointer}
+#tmenu button{width:216px;animation:tpop .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(2.2s + var(--i)*.13s)}
+#tmenu button:active,.tbox button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#tmenu button:disabled{opacity:.45;box-shadow:0 4px 0 rgba(74,47,34,.5)}
+@keyframes tpop{from{opacity:0;transform:translateY(26px) scale(.8)}}
+#blk{position:absolute;inset:0;background:#000;pointer-events:none;animation:blk 2.2s .5s ease-in forwards}@keyframes blk{to{opacity:0}}
+#tmodal{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(40,20,10,.55)}#tmodal[hidden]{display:none}
+.tbox{width:min(300px,86%);background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);padding:18px 18px 16px;text-align:center;color:var(--ink);animation:tpop .3s cubic-bezier(.2,1.6,.4,1)}
+.tbox h4{margin:0 0 8px;font-size:18px;font-weight:900}.tbox p{margin:6px 0;font-size:13px;font-weight:700;line-height:1.5;color:var(--sub)}
+.tb{display:flex;gap:8px;margin-top:14px}.tb.col{flex-direction:column}.tb button{flex:1;font-size:15px;padding:10px 0;border-radius:13px}.tb .hot{background:var(--tan);color:#fff}
 #splash.off{opacity:0;visibility:hidden;pointer-events:none}
 #sfruit{width:150px;height:168px;filter:drop-shadow(0 10px 0 rgba(120,50,0,.22));animation:bob 1.6s ease-in-out infinite}
 #splash b{font-size:33px;margin-top:6px;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink),2px 3px 0 var(--ink),-2px 3px 0 var(--ink)}
@@ -216,7 +228,7 @@ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!doc
 <div id="iris"></div>
 <canvas id="trans" hidden></canvas>
 <button id="goal" hidden><b></b><span id="goaltx"></span><i id="goalgo"></i></button>
-<div id="splash"><div><img id="sfruit" alt=""><b>제주도에서 귤따기</b><span>Tangerine Days in Jeju</span><em>화면을 터치해 시작</em></div></div>
+<div id="splash"><div class="tl"><img id="sfruit" alt=""><b>제주도에서 귤따기</b><span>Tangerine Days in Jeju</span><div id="tmenu"><button data-m="new" style="--i:0">새게임</button><button data-m="cont" id="cont" style="--i:1">이어하기</button><button data-m="set" style="--i:2">설정</button><button data-m="cred" style="--i:3">크레딧</button></div></div><div id="tmodal" hidden><div class="tbox"></div></div><i id="blk"></i></div>
 <div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>

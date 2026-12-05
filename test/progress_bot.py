@@ -29,7 +29,7 @@ import sys,pathlib
 with sync_playwright() as p:
     g=p.chromium.launch().new_page(viewport={'width':390,'height':760});errs=[]
     g.on('pageerror',lambda e:errs.append(e.stack or str(e)))
-    g.goto((pathlib.Path(__file__).resolve().parent.parent/'index.html').as_uri());g.wait_for_timeout(500);g.click('#splash');g.wait_for_timeout(500);g.evaluate('window.NOTRANS=1')
+    g.goto((pathlib.Path(__file__).resolve().parent.parent/'index.html').as_uri());g.wait_for_timeout(500);g.evaluate("document.getElementById('splash').classList.add('off')");g.wait_for_timeout(500);g.evaluate('window.NOTRANS=1')
     g.evaluate("S.mute=true;S.tut=3;opened=true")
     import time;s=time.time()
     while time.time()-s<float(sys.argv[1]):

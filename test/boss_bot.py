@@ -21,7 +21,7 @@ with sync_playwright() as p:
     g=p.chromium.launch().new_page(viewport={'width':390,'height':760});errs=[]
     g.on('pageerror',lambda e:errs.append(str(e)))
     g.goto((pathlib.Path(__file__).resolve().parent.parent/'index.html').as_uri());g.wait_for_timeout(500)
-    if g.locator('#splash').count():g.click('#splash',force=True)
+    if g.locator('#splash').count():g.evaluate("document.getElementById('splash').classList.add('off')")
     g.wait_for_timeout(400)
     for r in g.evaluate(JS,[12]):print(r)
     print(errs[:2])

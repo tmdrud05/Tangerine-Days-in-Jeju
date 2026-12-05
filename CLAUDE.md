@@ -35,6 +35,8 @@
 - 펫 삼춘(`sam`)은 플레이어와 무관하게 화면 밖 나무도 독자적으로 수확. 무한 오름(TOWER)은 `roll()`이 도감에 발견한 귤만 뽑음.
 - 효과음: 전부 `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds + Qvantor Cartoon Sound Effects · 둘 다 CC0) 샘플만 사용. **합성 효과음 금지**(사용자 요구). `SMP` 표에서 이름→게인·간격·음높이 함수. 배경음악은 `audio/*.mp3`(사용자 제작곡: title·town·field·boss·event)를 `<audio>`로 재생(`musicWant()`가 상황별 선택, 페이드). 합성 `TUNES`는 파일 로딩 실패(`MFAIL`) 때만 폴백. 마을의 가수 이건희(`type:'npc',singer`)를 터치하면 공연(`CON`)이 시작되고 event 곡은 공연 전용(끝나면 20분 간격으로 귤씨 +5).
 - 하루 시계: 실제 5분=1일(새벽·낮·일몰·밤), `S.t0` 기준 `dayT()`(오프라인에도 흐름). `skyTint()`가 화면 색을 입힘. 가수 이건희(`singerHere()`)는 날짜 해시로 하루 10% 확률 등장.
+- 타이틀: `#splash`가 새게임/이어하기/설정/크레딧 메뉴(검은 화면 페이드인 → 버튼 순차 등장). 새게임은 저장이 있으면 확인 팝업. 타이틀이 떠 있고 저장이 없으면 저장하지 않음(`HAS_SAVE`). 테스트는 `#splash`에 `off` 클래스를 줘서 건너뜀.
+- 가공 재료는 숫자 하나(`S.mat`): 드롭량은 귤값에 비례(`matQty`), 레시피 `REC` 6종. 동료 `PET` 6종(삼춘·조랑말·흑돼지·누렁이·갈매기·꼬마 하르방), 목록 아이콘은 `icoSG`.
 - 시작 시 sessionStorage로 1회 자동 새로고침 (webdriver 제외).
 
 ## 현재 상태 (v18, 2026-12-05)
