@@ -224,14 +224,13 @@ html,body,button,input,select,textarea{font-family:var(--font)}
 .g2 .row{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "b b";gap:5px 7px;margin:0;padding:8px;align-items:center}
 .g2 .row>.ico,.g2 .row>.dot,.g2 .row>.cut{grid-area:i}.g2 .row>.t{grid-area:t;font-size:12.5px}
 .g2 .row>button,.g2 .row>.bt{grid-area:b;width:100%}.g2 .bt{display:flex}.g2 .bt button{flex:1}
-.chips{display:flex;gap:6px;margin:2px 0 6px}.chips span{flex:1;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:5px 6px;font-size:11px;font-weight:800;text-align:center;color:var(--sub)}.chips b{color:var(--ink);font-size:13px}
-.sh{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px;padding:4px 10px;border-radius:10px;border:2px solid var(--ink);font-size:12px;font-weight:900;color:#fff}.sh i{font-style:normal;font-weight:700;opacity:.92;font-size:11px}
-.sh.run{background:#f08a2a}.sh.done{background:#3fa55a}.sh.mk{background:#8a6a4a}.sh.up{background:#7a6e8a}
-.job{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:7px 9px;margin-bottom:5px;box-shadow:0 2px 0 rgba(74,47,34,.3)}
-.job .jt b{font-size:13px;display:block}.job small{font-size:11px;color:var(--sub);font-weight:700}
-.job .pg{grid-column:1/-1;height:8px;background:#e8d4b0;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden}.job .pg i{display:block;height:100%;background:linear-gradient(#ffb838,#f08a2a)}
-.job.fin{background:#e9f7dc}.job button,.all{background:linear-gradient(#5cc06e,#35a050);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 14px;font-weight:900;font-size:12px;box-shadow:0 2px 0 rgba(74,47,34,.38)}.all{width:100%;margin:0 0 6px}
-.empty{margin:2px 4px 6px;font-size:11px;color:var(--sub);font-weight:700;text-align:center}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 4px}
+.slot{min-height:54px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 9px;border:2px dashed #b8a288;border-radius:12px;text-align:left;font-size:12.5px;font-weight:800;color:var(--ink)}
+.slot small{font-size:11px;color:var(--sub);font-weight:500}.slot:not(.run):not(.fin){align-items:center;color:var(--sub)}
+.slot.run{border:2px solid var(--ink);background:var(--paper)}.slot.fin{border:2px solid var(--ink);background:#e3f6d4;box-shadow:0 2px 0 rgba(74,47,34,.3)}.slot.fin small{color:#2c7a3c;font-weight:800}
+.slot .pg{height:6px;background:#e8d4b0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}.slot .pg i{display:block;height:100%;background:linear-gradient(#ffb838,#f08a2a)}
+.mline{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 6px;font-size:11.5px;font-weight:600;color:var(--sub)}.mline b{color:var(--ink);font-weight:900}
+.mline button{background:linear-gradient(#5cc06e,#35a050);color:#fff;border:2px solid var(--ink);border-radius:9px;padding:4px 10px;font-weight:800;font-size:11.5px}
 /* title scene */
 #tbg{position:absolute;inset:0;width:100%;height:100%;z-index:0}#splash .tl{position:relative;z-index:1}
 .tcl{position:absolute;left:0;z-index:0;opacity:.92;pointer-events:none;animation:drift linear infinite}@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(600px)}}
@@ -252,16 +251,15 @@ html,body,button,input,select,textarea{font-family:var(--font)}
 #tfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .tcl{animation-duration:38s!important}
 /* weights: 900 titles, 800 names, 600 values, 500 captions */
-body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.empty{font-weight:500}.chips span{font-weight:600}.chips b,.sh,h3,#bt{font-weight:900}#bm{font-weight:600}
-.tbox p{font-weight:600}.row button,.job button,.all{font-weight:800;white-space:nowrap}button{white-space:nowrap}
+body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{font-weight:600}.row button{font-weight:800;white-space:nowrap}button{white-space:nowrap}
 /* no clipped text */
-.row .t,.job .jt,.tbox,p.note{overflow-wrap:anywhere;word-break:keep-all}.row .t{min-width:0}
+.row .t,.tbox,p.note{overflow-wrap:anywhere;word-break:keep-all}.row .t{min-width:0}
 #place{max-width:calc(100vw - 150px)}#title,#sub{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
 <script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
-<script>/*BUILD:1796459238*/(function(){const cur='1796459238';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796459309*/(function(){const cur='1796459309';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:2px solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:2px solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -477,13 +475,13 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  if(tab=='gear'){const can=[0,1,2,3].find(g=>S.shears.filter(x=>x.g==g).length>=3);
   h=''+'<div class="g2">'+COS.map((c,i)=>row(cosIco(i),c.n,`${c.ult} · ${c.d}`,S.wear==i?'<button disabled>입는 중</button>':S.cos[i]?`<button data-a="wear:${i}">입기</button>`:sb('cos:'+i,c.cost+'씨앗',c.cost))).join('')+'</div>'}
  if(tab=='pet')h='<div class="g2">'+PET.slice().sort((a,b)=>a.o-b.o).map(i=>{const lock=S.open<i.o&&!S.pet[i.k];return row(icoSG('pet_'+i.k,PETICO[i.k]),`${i.n}${S.pet[i.k]?' Lv.'+S.pet[i.k]:''}`,lock?`${i.o}지역 개방시`:i.d(Math.max(1,S.pet[i.k])),lock?'<button disabled>잠김</button>':buy('p',i,S.pet[i.k]))}).join('')+'</div>';
- if(tab=='proc'){const now=Date.now(),slots=SLOTS(),full=S.jars.length>=slots,run=S.jars.filter(j=>now<j.end),done=S.jars.filter(j=>now>=j.end),sp=S.fac.spd,n=Math.min(S.mat,CAP());
-  const sh=(c,a,b)=>`<div class="sh ${c}"><b>${a}</b><i>${b||''}</i></div>`;
-  h=`<div class="chips"><span>재료 <b>${fmt(S.mat)}</b></span><span>한 번에 <b>${fmt(CAP())}</b></span><span>칸 <b>${S.jars.length}/${slots}</b></span></div>`
-  +sh('run','진행 중',`${run.length}개`)+(run.length?run.map(j=>{const tot=Math.max(1,j.end-(j.st||j.end-60000)),k=Math.min(1,Math.max(0,1-(j.end-now)/tot)),left=Math.max(0,Math.ceil((j.end-now)/1000));return `<div class="job"><div class="jt"><b>${j.n}</b><small>${fmtSec(left)} 남음 · ${fmt(j.pay)}원</small></div><div class="pg"><i style="width:${(k*100).toFixed(1)}%"></i></div></div>`}).join(''):'<p class="empty">진행 중인 작업이 없어요</p>')
-  +sh('done','완성',done.length?`${done.length}개`:'')+(done.length?done.map(j=>`<div class="job fin"><div class="jt"><b>${j.n}</b><small>판매 ${fmt(j.pay)}원</small></div><button data-a="take:${j.id}">받기</button></div>`).join('')+(done.length>1?`<button class="all" data-a="takeall">모두 받기</button>`:''):'<p class="empty">완성되면 여기에 쌓여요</p>')
-  +sh('mk','만들기','시간 길수록 고가')+'<div class="g2">'+REC.map((r,i)=>{const lock=S.open<r.o;return row('',r.n,lock?`밭 ${r.o}개가 열리면`:`${fmtSec(procTime(r.s))} · ${fmt(n*matUnit()*r.m)}원`,`<button data-a="jar:${i}"${lock||full||n<1?' disabled':''}>${lock?'잠김':'만들기'}</button>`)}).join('')+'</div>'
-  +sh('up','가공장 강화')+row('',`가공 속도 Lv.${sp}`,`시간 −${sp*6}%`+(sp<SPD_MAX?` → −${(sp+1)*6}%`:''),sp<SPD_MAX?btn('fac:spd',fmt(spdCost(sp))+'원',spdCost(sp)):'<button disabled>최대</button>')}
+ if(tab=='proc'){const now=Date.now(),slots=SLOTS(),full=S.jars.length>=slots,sp=S.fac.spd,n=Math.min(S.mat,CAP()),fin=S.jars.filter(j=>now>=j.end).length;
+  const cells=Array.from({length:slots},(_,i)=>{const j=S.jars[i];if(!j)return '<div class="slot"><small>빈 칸</small></div>';
+   if(now>=j.end)return `<button class="slot fin" data-a="take:${j.id}"><b>${j.n}</b><small>받기 · ${fmt(j.pay)}원</small></button>`;
+   const tot=Math.max(1,j.end-(j.st||j.end-60000)),k=Math.min(1,Math.max(0,1-(j.end-now)/tot));return `<div class="slot run"><b>${j.n}</b><small>${fmtSec(Math.ceil((j.end-now)/1000))}</small><div class="pg"><i style="width:${(k*100).toFixed(1)}%"></i></div></div>`}).join('');
+  h=`<div class="slots">${cells}</div><div class="mline"><span>재료 <b>${fmt(S.mat)}</b> · 1회 최대 ${fmt(CAP())}</span>${fin>1?'<button data-a="takeall">모두 받기</button>':''}</div>`
+  +REC.map((r,i)=>{const lock=S.open<r.o;return row('',r.n,lock?`${r.o}지역 개방시`:`${fmtSec(procTime(r.s))} · ${fmt(n*matUnit()*r.m)}원`,`<button data-a="jar:${i}"${lock||full||n<1?' disabled':''}>${lock?'잠김':'만들기'}</button>`)}).join('')
+  +row('',`가공 속도 Lv.${sp}`,`시간 −${sp*6}%`+(sp<SPD_MAX?` → −${(sp+1)*6}%`:''),sp<SPD_MAX?btn('fac:spd',fmt(spdCost(sp))+'원',spdCost(sp)):'<button disabled>최대</button>')}
  if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${N.say}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}%`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='help')h=helpHtml();

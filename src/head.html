@@ -224,14 +224,13 @@ html,body,button,input,select,textarea{font-family:var(--font)}
 .g2 .row{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "b b";gap:5px 7px;margin:0;padding:8px;align-items:center}
 .g2 .row>.ico,.g2 .row>.dot,.g2 .row>.cut{grid-area:i}.g2 .row>.t{grid-area:t;font-size:12.5px}
 .g2 .row>button,.g2 .row>.bt{grid-area:b;width:100%}.g2 .bt{display:flex}.g2 .bt button{flex:1}
-.chips{display:flex;gap:6px;margin:2px 0 6px}.chips span{flex:1;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:5px 6px;font-size:11px;font-weight:800;text-align:center;color:var(--sub)}.chips b{color:var(--ink);font-size:13px}
-.sh{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px;padding:4px 10px;border-radius:10px;border:2px solid var(--ink);font-size:12px;font-weight:900;color:#fff}.sh i{font-style:normal;font-weight:700;opacity:.92;font-size:11px}
-.sh.run{background:#f08a2a}.sh.done{background:#3fa55a}.sh.mk{background:#8a6a4a}.sh.up{background:#7a6e8a}
-.job{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:7px 9px;margin-bottom:5px;box-shadow:0 2px 0 rgba(74,47,34,.3)}
-.job .jt b{font-size:13px;display:block}.job small{font-size:11px;color:var(--sub);font-weight:700}
-.job .pg{grid-column:1/-1;height:8px;background:#e8d4b0;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden}.job .pg i{display:block;height:100%;background:linear-gradient(#ffb838,#f08a2a)}
-.job.fin{background:#e9f7dc}.job button,.all{background:linear-gradient(#5cc06e,#35a050);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 14px;font-weight:900;font-size:12px;box-shadow:0 2px 0 rgba(74,47,34,.38)}.all{width:100%;margin:0 0 6px}
-.empty{margin:2px 4px 6px;font-size:11px;color:var(--sub);font-weight:700;text-align:center}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 4px}
+.slot{min-height:54px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 9px;border:2px dashed #b8a288;border-radius:12px;text-align:left;font-size:12.5px;font-weight:800;color:var(--ink)}
+.slot small{font-size:11px;color:var(--sub);font-weight:500}.slot:not(.run):not(.fin){align-items:center;color:var(--sub)}
+.slot.run{border:2px solid var(--ink);background:var(--paper)}.slot.fin{border:2px solid var(--ink);background:#e3f6d4;box-shadow:0 2px 0 rgba(74,47,34,.3)}.slot.fin small{color:#2c7a3c;font-weight:800}
+.slot .pg{height:6px;background:#e8d4b0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}.slot .pg i{display:block;height:100%;background:linear-gradient(#ffb838,#f08a2a)}
+.mline{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 6px;font-size:11.5px;font-weight:600;color:var(--sub)}.mline b{color:var(--ink);font-weight:900}
+.mline button{background:linear-gradient(#5cc06e,#35a050);color:#fff;border:2px solid var(--ink);border-radius:9px;padding:4px 10px;font-weight:800;font-size:11.5px}
 /* title scene */
 #tbg{position:absolute;inset:0;width:100%;height:100%;z-index:0}#splash .tl{position:relative;z-index:1}
 .tcl{position:absolute;left:0;z-index:0;opacity:.92;pointer-events:none;animation:drift linear infinite}@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(600px)}}
@@ -252,10 +251,9 @@ html,body,button,input,select,textarea{font-family:var(--font)}
 #tfx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .tcl{animation-duration:38s!important}
 /* weights: 900 titles, 800 names, 600 values, 500 captions */
-body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.empty{font-weight:500}.chips span{font-weight:600}.chips b,.sh,h3,#bt{font-weight:900}#bm{font-weight:600}
-.tbox p{font-weight:600}.row button,.job button,.all{font-weight:800;white-space:nowrap}button{white-space:nowrap}
+body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{font-weight:600}.row button{font-weight:800;white-space:nowrap}button{white-space:nowrap}
 /* no clipped text */
-.row .t,.job .jt,.tbox,p.note{overflow-wrap:anywhere;word-break:keep-all}.row .t{min-width:0}
+.row .t,.tbox,p.note{overflow-wrap:anywhere;word-break:keep-all}.row .t{min-width:0}
 #place{max-width:calc(100vw - 150px)}#title,#sub{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
