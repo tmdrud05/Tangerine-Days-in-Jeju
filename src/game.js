@@ -817,7 +817,7 @@ const bell=(bus,f,at=0,v=.07)=>{voice(bus,f,{t:.55,v,at});voice(bus,f*2.76,{t:.3
 const note=s=>523.25*Math.pow(2,s/12),PENTA=[0,2,4,7,9,12,14,16,19,21,24];
 const LAST={};const play=(k,gap,fn)=>{if(S.mute)return;const m=audio();if(!m)return;smpLoad();const n=performance.now();if(n-(LAST[k]||0)<gap)return;LAST[k]=n;try{fn(m.fx)}catch(e){}};
 /* all sound effects are recorded samples (src/snd.js); rate varies pitch */
-const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.6,200],deny:[.45,180],hurt:[.45,150],lose:[.6,500],win:[.6,500],chop:[.5,70,()=>.92+Math.random()*.2],pop:[.5,45,c=>Math.pow(2,PENTA[Math.min(5,(c||1)-1)]/12)],shear:[.7,200],boom:[.8,120],slam:[.8,90],hole:[.6,300],down:[.6,200],warn:[.4,200]};let smpState=0;
+const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.9,200],deny:[.45,180],hurt:[.5,150],lose:[.9,500],win:[.6,500],chop:[.5,70,()=>.92+Math.random()*.2],pop:[.5,45,c=>Math.pow(2,PENTA[Math.min(5,(c||1)-1)]/12)],shear:[.7,200],boom:[.8,120],slam:[.8,90],hole:[.9,300],down:[.8,200],warn:[.5,200]};let smpState=0;
 function smpLoad(){if(smpState||!AC)return;smpState=1;for(const k in SND)try{const s=atob(SND[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);AC.decodeAudioData(u.buffer,b=>{SB[k]=b},()=>{})}catch(e){}}
 for(const k in SMP){const [g,gap,rt]=SMP[k];sfx[k]=a=>{if(!SB[k])return;play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];if(rt)s.playbackRate.value=rt(a);gn.gain.value=g;s.connect(gn);gn.connect(b);s.start()})}}
 /* soundtrack: gentle pentatonic loop in the fields, quicker minor loop for bosses */

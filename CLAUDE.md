@@ -33,7 +33,7 @@
 ## 추가 시스템 (v19)
 - 가공: `S.fac`(칸·속도 강화), `SLOTS()`, `procTime()`, 오프라인 완성은 `jobsTick()`이 알림. 마을 이웃 NPC `NPCS`는 열린 밭 4·8·12·16개일 때 등장, 도전과제 `S.ach`/`S.stat`(보상 귤씨).
 - 펫 삼춘(`sam`)은 플레이어와 무관하게 화면 밖 나무도 독자적으로 수확. 무한 오름(TOWER)은 `roll()`이 도감에 발견한 귤만 뽑음.
-- 효과음: 전부 `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds · CC0) 샘플만 사용. **합성 효과음 금지**(사용자 요구). `SMP` 표에서 이름→게인·간격·음높이 함수. 배경음악 `TUNES`만 합성.
+- 효과음: 전부 `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds + Qvantor Cartoon Sound Effects · 둘 다 CC0) 샘플만 사용. **합성 효과음 금지**(사용자 요구). `SMP` 표에서 이름→게인·간격·음높이 함수. 배경음악 `TUNES`만 합성.
 - 시작 시 sessionStorage로 1회 자동 새로고침 (webdriver 제외).
 
 ## 현재 상태 (v18, 2026-12-05)
