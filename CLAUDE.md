@@ -46,3 +46,5 @@
 - 보스 봇 승률은 지역마다 편차가 큼(억새 도깨비는 시간 초과, 바위 지네는 패배가 많음). 이후 제한시간을 100초로 올린 뒤에는 전체 재측정 안 함. 사람 플레이 확인 필요.
 - 마을에서 지역이 7곳 이상 열리면 아래쪽 왼편 입구가 강화 버튼에 가려질 수 있음(걸어 내려가면 화면이 따라감).
 - claude.ai 아티팩트: https://claude.ai/artifact/Qe9j6YoTxKzsoHB6iB1E4W (Claude Code에서는 이 파일들이 기준)
+
+- 설정(v20): `setModal()`(타이틀 설정 + 게임 메뉴 `#opt`), `S.vol{bgm,har,bat,ui}` 슬라이더(효과음 분류는 `UIK`/`BATK`, 나머지는 수확), `S.noshake`, 저장 내보내기/불러오기(`GYUL1:`+base64 JSON, `exportSave/importSave`). `#tmodal`은 `#splash` 밖(z-index 40).

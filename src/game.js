@@ -37,7 +37,7 @@ let HAS_SAVE=false;try{HAS_SAVE=!!(localStorage.getItem('gyul2')||localStorage.g
 try{const o=JSON.parse(localStorage.getItem('gyul2'));
  if(o&&o.st){if(o.ver!=2){const b=Array(16).fill(0);(o.badge||[]).forEach((c,i)=>b[[0,1,2,11,12,13,14][i]]=c);o.badge=b;o.open=Math.min(4,o.open||1);o.ver=2}S=Object.assign(fresh(),o)}
  else{const p=JSON.parse(localStorage.getItem('gyul1'));if(p&&p.lv){S.money=p.money||0;S.dex=p.dex||{};S.open=p.open||1;S.it.glove=Math.min(10,p.lv.glove||0);S.it.boot=Math.min(10,p.lv.boot||0);S.st.pow=1+2*(p.lv.shear||0)}}}catch(e){}
-S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0,dog:0,gull:0,hare:0},S.pet);S.mat=typeof S.mat=='number'?S.mat:Object.keys(S.mat||{}).reduce((a,i)=>a+S.mat[i]*Math.max(1,Math.ceil(V[i].p/100)),0);S.jars=S.jars||[];S.stat=Object.assign({h:0,jack:0,gold:0,rare:0,combo:0,ult:0,proc:0,m:0},S.stat);S.ach=S.ach||{};S.conAt=S.conAt||0;S.fac=Object.assign({slot:0,spd:0},S.fac);if(S.jar){S.jars.push(S.jar);S.jar=null}if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
+S.vol=Object.assign({bgm:100,har:100,bat:100,ui:100},S.vol);S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0,dog:0,gull:0,hare:0},S.pet);S.mat=typeof S.mat=='number'?S.mat:Object.keys(S.mat||{}).reduce((a,i)=>a+S.mat[i]*Math.max(1,Math.ceil(V[i].p/100)),0);S.jars=S.jars||[];S.stat=Object.assign({h:0,jack:0,gold:0,rare:0,combo:0,ult:0,proc:0,m:0},S.stat);S.ach=S.ach||{};S.conAt=S.conAt||0;S.fac=Object.assign({slot:0,spd:0},S.fac);if(S.jar){S.jars.push(S.jar);S.jar=null}if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
 const MATP=.2,matQty=i=>Math.max(1,Math.ceil(V[i].p/100)),matUnit=()=>22.5*skillMul(),CAP=()=>Math.ceil(50*Math.pow(1.5,Math.min(S.open,12)-1));
 const REC=[{n:'귤 말랭이',s:30,m:2,o:3},{n:'귤청',s:60,m:3,o:3},{n:'귤 주스',s:120,m:4,o:3},{n:'귤 초콜릿',s:300,m:6,o:3},{n:'귤 케이크',s:900,m:10,o:6},{n:'귤 와인',s:1800,m:16,o:9}];
 /* processing upgrades */
@@ -140,7 +140,7 @@ cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e); let best=null,bd=28;for
  if(best)me.target=best;else{drag=true;walk(x,y);cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{if(drag)walk(...pt(e))});
 ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=false));
-$('home').onclick=()=>{if(area>=0)go(-1,0)};$('snd').onclick=()=>{S.mute=!S.mute;sndIcon();save()};
+$('home').onclick=()=>{if(area>=0)go(-1,0)};$('snd').onclick=()=>{S.mute=!S.mute;sndIcon();save()};$('opt').onclick=()=>setModal();
 $('ult').onclick=()=>{if(ult>0||area<0)return;ult=90*(1-S.pet.gull*.04);S.stat.ult++;const C=COS[S.wear],d=ult1();me.swing=.3;sfx.boom();quake=.4;if(C.wave)wave=.8;else flash=.2;
  if(C.stun&&boss)boss.stun=C.stun;
  for(const o of [...objs])if((o.type=='crop'||o.type=='boss')&&Math.abs(o.x-me.x)<VW*C.rx&&Math.abs(o.y-me.y)<VH*C.ry)hit(o,d,true)};
@@ -626,7 +626,7 @@ function ambience(){const t=performance.now(),D=area<0?'village':TH[area].deco;
  const f=X.createRadialGradient(VW*.25,0,10,VW*.25,0,VH);f.addColorStop(0,D=='sunrise'?'rgba(255,170,110,.22)':'rgba(255,244,190,.2)');f.addColorStop(.6,'rgba(255,244,190,0)');f.addColorStop(1,'rgba(40,30,90,.12)');X.fillStyle=f;X.fillRect(0,0,VW,VH)}
 function sceneDraw(){X.setTransform(SC,0,0,SC,0,0);X.lineCap=X.lineJoin='round';
  cam.x=boss||area<0?0:Math.max(-96,Math.min(W-VW+34,me.x-VW/2));const lo=area<0?-40:-52,hi=H-VH+(boss?82:128);cam.y=hi<=lo?(H-VH)/2:Math.max(lo,Math.min(hi,me.y-VH*(boss?.52:.45)));
- const g0=bgSheet();outside();X.save();const q=quake?Math.random()*6-3:0;X.translate(q-cam.x,-q-cam.y);ground();drawHaz();
+ const g0=bgSheet();outside();X.save();const q=quake&&!S.noshake?Math.random()*6-3:0;X.translate(q-cam.x,-q-cam.y);ground();drawHaz();
  const list=objs.map(o=>[o.y,()=>draw(o)]);list.push([me.y,person]);if(area>=0)for(const k of FOL)if(S.pet[k])list.push([PETPOS[k].y,()=>petDraw(k)]);if(S.pet.sam&&area>=0)list.push([sam.y,uncle]);if(area<0)list.push([54,()=>{house(120,50);text(doneJobs()?`귤 창고 · 완성 ${doneJobs()}`:'귤 창고',120,19,doneJobs()?'#ffe23d':'#fff',8.2)}]);
  list.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
  for(const p of bits){if(p.f!=null)fruit(p.f,p.x,p.y,3);else if(p.c=='#3f9a48')el(X,p.x,p.y,2.4,1.2,'#7cd06a',p.x);else spark(p.x,p.y,1.5,p.c)}
@@ -855,9 +855,10 @@ const bell=(bus,f,at=0,v=.07)=>{voice(bus,f,{t:.55,v,at});voice(bus,f*2.76,{t:.3
 const note=s=>523.25*Math.pow(2,s/12),PENTA=[0,2,4,7,9,12,14,16,19,21,24];
 const LAST={};const play=(k,gap,fn)=>{if(S.mute)return;const m=audio();if(!m)return;smpLoad();const n=performance.now();if(n-(LAST[k]||0)<gap)return;LAST[k]=n;try{fn(m.fx)}catch(e){}};
 /* all sound effects are recorded samples (src/snd.js); rate varies pitch */
+const UIK={click:1,open:1,buy:1,coin:1,deny:1},BATK={hurt:1,lose:1,boom:1,slam:1,warn:1,hole:1,down:1},vk=k=>(S.vol[UIK[k]?'ui':BATK[k]?'bat':'har']||0)/100;
 const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.9,200],deny:[.45,180],hurt:[.5,150],lose:[.9,500],win:[.6,500],chop:[.5,70,()=>.92+Math.random()*.2],pop:[.5,45,c=>Math.pow(2,PENTA[Math.min(5,(c||1)-1)]/12)],shear:[.7,200],boom:[.8,120],slam:[.8,90],hole:[.9,300],down:[.8,200],warn:[.5,200]};let smpState=0;
 function smpLoad(){if(smpState||!AC)return;smpState=1;for(const k in SND)try{const s=atob(SND[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);AC.decodeAudioData(u.buffer,b=>{SB[k]=b},()=>{})}catch(e){}}
-for(const k in SMP){const [g,gap,rt]=SMP[k];sfx[k]=a=>{if(!SB[k])return;play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];if(rt)s.playbackRate.value=rt(a);gn.gain.value=g;s.connect(gn);gn.connect(b);s.start()})}}
+for(const k in SMP){const [g,gap,rt]=SMP[k];sfx[k]=a=>{if(!SB[k])return;play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];if(rt)s.playbackRate.value=rt(a);gn.gain.value=g*vk(k);s.connect(gn);gn.connect(b);s.start()})}}
 /* soundtrack: gentle pentatonic loop in the fields, quicker minor loop for bosses */
 const TUNES={calm:{bpm:92,mel:[7,-1,9,7,4,-1,2,-1, 4,-1,7,-1,9,12,9,-1, 12,-1,14,12,9,-1,7,-1, 4,7,4,2,0,-1,-1,-1],bass:[0,-3,-7,-5],pad:[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]]},
  sea:{bpm:76,mel:[12,-1,-1,9,-1,7,-1,-1, 4,-1,7,-1,-1,-1,2,-1, 9,-1,-1,7,-1,4,-1,-1, 2,-1,4,-1,0,-1,-1,-1],bass:[-7,-3,-5,0],pad:[[-7,-3,0],[-3,0,4],[-5,-1,2],[0,4,7]]},
@@ -869,7 +870,7 @@ for(const k in TRK){const a=new Audio();a.preload=k=='title'||k=='town'?'auto':'
 TE.event.addEventListener('ended',()=>concertEnd());
 const musicWant=()=>!$('splash').classList.contains('off')?'title':boss?'boss':CON.on?'event':area<0?'town':'field';
 setInterval(()=>{const want=musicWant(),off=S.nobgm||document.hidden||MFAIL||mHeld;
- for(const k in TE){const a=TE[k],tg=!off&&k==want?MV:0;
+ for(const k in TE){const a=TE[k],tg=!off&&k==want?MV*S.vol.bgm/100:0;
   if(a.volume<tg)a.volume=Math.min(tg,a.volume+.06);else if(a.volume>tg)a.volume=Math.max(tg,a.volume-.06);
   if(tg>0&&a.paused&&performance.now()>mTry){mTry=performance.now()+800;a.play().catch(()=>{})}
   else if(tg==0&&a.volume==0&&!a.paused)a.pause()}
@@ -993,10 +994,14 @@ function titleBg(){const c=$('tbg'),sp=$('splash'),W=sp.clientWidth||390,H=sp.cl
  [[.08,-5,.9],[.2,-38,.7],[.31,-18,1]].forEach(([y,dl,sz])=>{const im=document.createElement('img');im.className='tcl';im.src=u;im.style.cssText=`top:${H*y}px;width:${150*sz}px;animation-delay:${dl}s;animation-duration:${60+sz*30}s`;c.after(im)})}
 titleBg();addEventListener('resize',titleBg);requestAnimationFrame(titleAnim);
 /* title menu: 새게임 / 이어하기 / 설정 / 크레딧 */
-const tm=$('tmodal'),tbox=tm.firstElementChild,modal=h=>{tbox.innerHTML=h;tm.hidden=false};
+const tm=$('tmodal'),tbox=tm.firstElementChild,modal=h=>{tbox.classList.remove('wide');tbox.innerHTML=h;tm.hidden=false};
 function titleGo(){sfx.open();$('splash').classList.add('off')}
-function newGame(){const keep={mute:S.mute,nobgm:S.nobgm};try{localStorage.removeItem('gyul2');localStorage.removeItem('gyul1')}catch(e){}S=Object.assign(fresh(),keep);ult=0;HAS_SAVE=true;$('splash').classList.add('off');daily();go(-1,0);tabs(true);render();guide();save();sfx.open()}
-const setModal=()=>modal(`<h4>설정</h4><div class="tb col"><button data-x="snd">${S.mute?'효과음 꺼짐':'효과음 켜짐'}</button><button data-x="bgm">${S.nobgm?'음악 꺼짐':'음악 켜짐'}</button><button data-x="no" class="hot">닫기</button></div>`);
+function newGame(){const keep={mute:S.mute,nobgm:S.nobgm,vol:S.vol,noshake:S.noshake};try{localStorage.removeItem('gyul2');localStorage.removeItem('gyul1')}catch(e){}S=Object.assign(fresh(),keep);ult=0;HAS_SAVE=true;$('splash').classList.add('off');daily();go(-1,0);tabs(true);render();guide();save();sfx.open()}
+const VR=[['bgm','음악'],['har','수확'],['bat','전투'],['ui','화면']];
+const setModal=(msg)=>{modal(`<h4>설정</h4><div class="sw"><button data-x="snd">${S.mute?'효과음 꺼짐':'효과음 켜짐'}</button><button data-x="bgm">${S.nobgm?'음악 꺼짐':'음악 켜짐'}</button><button data-x="shk">${S.noshake?'흔들림 꺼짐':'흔들림 켜짐'}</button></div>`+VR.map(([k,n])=>`<label class="vr">${n}<input type="range" min="0" max="100" step="5" value="${S.vol[k]}" data-v="${k}"><output>${S.vol[k]}</output></label>`).join('')+`<h5>저장 데이터</h5><textarea id="sav" placeholder="코드 붙여넣기" spellcheck="false">${msg||''}</textarea><div class="sw"><button data-x="exp">내보내기</button><button data-x="imp">불러오기</button></div><div class="tb"><button data-x="no" class="hot">닫기</button></div>`);tbox.classList.add('wide')};
+const saveCode=()=>{S.seen=Date.now();return 'GYUL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))};
+function exportSave(){const c=saveCode(),t=$('sav');t.value=c;t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(c).catch(()=>{})}catch(e){}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/plain'}));a.download='gyul-save.txt';document.body.appendChild(a);a.click();a.remove()}catch(e){}toast('저장 코드 복사')}
+function importSave(){const t=$('sav').value.trim();try{if(t.slice(0,6)!='GYUL1:')throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));if(!o||!o.st||!o.dex)throw 0;if(!confirm('현재 저장 덮어쓰기'))return;localStorage.setItem('gyul2',JSON.stringify(o));location.reload()}catch(e){toast('코드 오류');sfx.deny()}}
 $('cont').disabled=!HAS_SAVE;document.querySelector(`#tmenu [data-m=${HAS_SAVE?'cont':'new'}]`).classList.add('pri');
 $('tmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;audio();sfx.click();const m=b.dataset.m;
  if(m=='cont')titleGo();
@@ -1004,7 +1009,8 @@ $('tmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(m=='set')setModal();
  else if(m=='cred')modal(`<h4>크레딧</h4><p>그림 · 코드: Claude</p><p>음악: 직접 제작한 곡</p><p>효과음: SignatureSoundsOrg, Qvantor (Freesound · CC0)</p><div class="tb"><button data-x="no" class="hot">닫기</button></div>`)});
 tm.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;audio();sfx.click();
- if(x=='yes'){tm.hidden=true;newGame()}else if(x=='snd'){S.mute=!S.mute;sndIcon();save();setModal()}else if(x=='bgm'){S.nobgm=!S.nobgm;sndIcon();save();setModal()}else tm.hidden=true});
+ if(x=='yes'){tm.hidden=true;newGame()}else if(x=='snd'){S.mute=!S.mute;sndIcon();save();setModal()}else if(x=='bgm'){S.nobgm=!S.nobgm;sndIcon();save();setModal()}else if(x=='shk'){S.noshake=!S.noshake;save();setModal()}else if(x=='exp')exportSave();else if(x=='imp')importSave();else tm.hidden=true});
+tm.addEventListener('input',e=>{const k=e.target.dataset.v;if(!k)return;S.vol[k]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;save();if(k!='bgm'){const s=k=='ui'?'click':k=='bat'?'hurt':'chop';sfx[s]()}});
 $('sfruit').src=fruitSprite(4,16).toDataURL();
 
 function grove(){const k='gv'+BG.base;return sheet(k,96,96,g=>{g.fillStyle=dim(BG.base,.13);g.fillRect(0,0,96,96);const R_=rng(41);
