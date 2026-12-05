@@ -1010,7 +1010,7 @@ $('tmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(m=='cont')titleGo();
  else if(m=='new')HAS_SAVE?modal(`<h4>새로 시작할까요?</h4><p>저장 데이터 삭제</p><div class="tb"><button data-x="no">취소</button><button data-x="yes" class="hot">새로 시작</button></div>`):newGame();
  else if(m=='set')setModal();
- else if(m=='cred')modal(`<h4>크레딧</h4><p>그림 · 코드: Claude</p><p>음악: 직접 제작한 곡</p><p>효과음: SignatureSoundsOrg, Qvantor (Freesound · CC0)</p><div class="tb"><button data-x="no" class="hot">닫기</button></div>`)});
+ else if(m=='cred')modal(`<h4>크레딧</h4><p>주인공 · 강은서</p><p>가수 · 이건희</p><p>그림 · 코드: Claude</p><p>음악: 직접 제작한 곡</p><p>효과음: SignatureSoundsOrg, Qvantor (Freesound · CC0)</p><div class="tb"><button data-x="no" class="hot">닫기</button></div>`)});
 tm.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;audio();sfx.click();
  if(x=='yes'){tm.hidden=true;newGame()}else if(x=='snd'){S.mute=!S.mute;sndIcon();save();setModal()}else if(x=='bgm'){S.nobgm=!S.nobgm;sndIcon();save();setModal()}else if(x=='shk'){S.noshake=!S.noshake;save();setModal()}else if(x=='exp')exportSave();else if(x=='imp')importSave();else tm.hidden=true});
 tm.addEventListener('input',e=>{const k=e.target.dataset.v;if(!k)return;S.vol[k]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;save();if(k!='bgm')sfx.chop()});
