@@ -14,7 +14,7 @@
 - `src/game.js`는 패치를 겹쳐 쌓은 구조. 뒤쪽에서 같은 이름의 함수를 다시 선언하거나 `const _x=x; x=function(){...}` 로 감싼다.
   **같은 함수가 여러 번 있으면 마지막 것이 실제 동작.** (go, arrive, render2, draw, hit 등) 정리(리팩터링)는 아직 안 함.
 - `src/head.html`의 CSS도 테마 블록이 뒤에서 덮어쓰는 구조 (v15 테마 → v16 작은 HUD → v17).
-- 귤 96종: `FL` 표(모양/껍질/꼭지/색, 정확히 96줄) + `LOOK` 표(표정/소품, 96줄), `drawFruit`.
+- 귤 96종: `FL` 표(모양/껍질/꼭지/색, 정확히 96줄), `drawFruit`. **귤에 얼굴·모자·소품을 붙이지 말 것** (v17b에서 LOOK 캐릭터 층 제거, 모양·무늬·꼭지·색만으로 구분). `expr()`은 보스 부하 전용.
 - 보스: `ATK`(모양별 고정 패턴) + `GIM`(지역별 기믹: mob, counter, homing, wind, safe, orb, dark), HP 66%/34%에서 페이즈 상승.
 - 소리: Web Audio 합성(`sfx`), 배경음악 `TUNES`. 저장: localStorage `gyul2` (사용자 세이브를 임의로 지우지 말 것).
 
