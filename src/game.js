@@ -115,6 +115,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
   +note(`가공장 · 수확할 때마다 재료가 쌓여요 (${fmt(S.raw)}원어치)`)+(j?row('',j.n,left?`${left}초 남음`:'완성!',`<button data-a="take"${left?' disabled':''}>${fmt(j.pay)}원</button>`):row('','귤청',`60초 뒤 ${fmt(S.raw*2)}원`,`<button data-a="jar:0"${S.raw<1?' disabled':''}>담그기</button>`)+row('','귤 초콜릿',`5분 뒤 ${fmt(S.raw*4)}원`,`<button data-a="jar:1"${S.raw<1?' disabled':''}>만들기</button>`))
   +note('도전')+row('','만장굴 (무한)',`최고 ${S.best}층 · 5층마다 귤씨 10`,'<button data-a="tower">1층부터</button>');}
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 도감 보너스 판매값 +${Math.round((dexMul()-1)*100)}% (50개마다 별)`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
+ if(tab=='help')h=helpHtml();
  if(tab=='re'){const ok=total()>=100,n=Math.floor(total()/20);h=row('','환생',`능력치 합 ${total()}/100<br>돈·가위·능력치·동료·밭을 처음으로 돌려요. 코스튬·귤씨·도감·징표는 남아요.`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?`감귤정 +${n}`:'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
  const y=$('panel').scrollTop;$('panel').innerHTML=h;$('panel').scrollTop=y}
 const itCost2=(i,l)=>Math.round(i.base*Math.pow(i.g,l)/10)*10;
@@ -567,7 +568,7 @@ function comboPill(){const e=$('combo'),on=combo>1&&area>=0;if(e.hidden==on)e.hi
 
 /* ===== first minutes: tutorial, goal line, menu unlocking, boss forecast, hold-to-buy ===== */
 const ult1=()=>dmg()*(2+S.it.ulv*.5)*[1,.65,1.4][S.wear];
-const TABS={map:()=>true,up:()=>S.tut>=1,dex:()=>Object.keys(S.dex).length>=3,gear:()=>S.badge.some(b=>b),pet:()=>S.badge.some(b=>b)&&S.money>=2000||S.pet.sam>0,job:()=>S.open>=3,re:()=>total()>=60||S.re>0};
+const TABS={map:()=>true,help:()=>true,up:()=>S.tut>=1,dex:()=>Object.keys(S.dex).length>=3,gear:()=>S.badge.some(b=>b),pet:()=>S.badge.some(b=>b)&&S.money>=2000||S.pet.sam>0,job:()=>S.open>=3,re:()=>total()>=60||S.re>0};
 function tabs(quiet){let fresh_=null;for(const k in TABS){if(!S.tabs[k]&&TABS[k]()){S.tabs[k]=1;if(k!='map'&&!quiet){S.news[k]=1;fresh_=k}}}
  document.querySelectorAll('nav button').forEach(b=>{const k=b.dataset.tab;b.hidden=!S.tabs[k];b.classList.toggle('new',!!S.news[k])});
  if(fresh_)sfx.gold()}
@@ -713,8 +714,20 @@ function cutRow(){const c=CUT[S.cut],n=CUT[S.cut+1];if(!n)return row(`<span clas
  return row(`<span class="cut">✂</span>`,`가위 · ${c.n}`,`배율 ×${c.m} → <b>×${n.m}</b> (${n.n})${n.s?`<br>귤씨 ${n.s}개 필요 (보유 ${S.seed})`:''}`,`<button data-a="cut"${S.seed>=n.s?` data-c="${n.c}"`:''}${S.seed<n.s||S.money<n.c?' disabled':''}>${fmt(n.c)}원</button>`)}
 
 /* ===== v7: popup menus ===== */
-const SHEETN={map:'지도',up:'강화',gear:'옷장',pet:'동료',job:'할 일',dex:'도감',re:'환생'};
+const SHEETN={map:'지도',help:'도움말',up:'강화',gear:'옷장',pet:'동료',job:'할 일',dex:'도감',re:'환생'};
 let opened=false;
+/* help tab: how the game works (all numbers read from the live constants) */
+function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note">${s}</p>`).join('');
+ return sec('기본 플레이','나무를 터치하면 은서가 달려가 가위질해요. 귤을 다 따면 나무는 사라지고 다시 자라지 않아요.','나무를 따다 보면 아래로 내려가는 입구가 나타나요. 5층까지 내려가면 보스의 길이 열려요.',
+   `층이 깊을수록 그 지역의 <b>희귀한 귤</b>(마지막 2품종)이 나올 확률이 올라요. 1층 5% · 2층 10% · 3층 15% · 4층 20% · 5층 25%`,
+   '3.5초 안에 이어서 수확하면 <b>콤보</b>! 콤보 하나마다 판매값 +2% (최대 +100%)',
+   '귤마다 <b>당도(Brix)</b>가 달라요. 당도가 높을수록 비싸게 팔려요. 18Brix가 넘는 대박 당도는 판매값이 3배!')
+ +sec('돈','귤을 수확하거나 보스를 이기면 벌어요. 쓰는 곳:','· <b>능력치 강화</b> (힘·속도·기술)','· <b>가위 강화</b> (지역을 하나 열 때마다 한 단계씩 살 수 있어요)','· <b>동료</b> (삼춘·조랑말·흑돼지) 키우기')
+ +sec('귤씨','귤씨는 <b>코스튬</b>을 사는 데 써요. (해녀복 80개, 돌하르방 탈 200개) 얻는 방법:','· 보스를 이기면 (지역이 뒤일수록 많이)','· 황금 나무, 보물 상자','· 매일 \'할 일\' 보상','· 무한 오름 5층마다 10개')
+ +sec('능력치','<b>힘</b> 한 번 가위질할 때 주는 데미지예요. 높을수록 나무와 보스를 빨리 베어요.','<b>속도</b> 가위질 속도예요. 같은 시간에 더 많이 휘둘러요.','<b>기술</b> 귤을 팔 때 받는 돈의 배율이에요. 레벨마다 +9%.',
+   '<b>가위</b> 데미지에 곱해지는 배율 장비예요. 단계마다 모양이 달라져요.','<b>징표</b> 보스를 이기면 받고, 모든 능력치가 올라요.')
+ +sec('그 밖에','<b>필살기</b> 화면 아래 가운데 버튼. 한 번 쓰면 90초 뒤에 다시 쓸 수 있어요. 코스튬마다 달라요.','<b>도감</b> 귤을 처음 따면 기록돼요. 발견한 품종마다 판매값 +1%, 50개를 딸 때마다 별이 하나씩 붙어요.',
+   '<b>보스전</b> 제한시간은 100초이고 체력은 회복되지 않아요. 보스가 보여 주는 기믹 안내를 잘 보세요.','<b>환생</b> 능력치 합이 100을 넘으면 처음부터 다시 시작하고 <b>감귤정</b>을 받아요. 감귤정 하나마다 힘과 판매값 +10%. 코스튬·귤씨·도감·징표는 남아요.')}
 function openSheet(k){tab=k;arm=wipeArm=false;opened=true;S.news[k]=0;$('sheet').hidden=false;$('bt').textContent=SHEETN[k];render();$('panel').scrollTop=0;drag=false;guide();sheetHead()}
 function closeSheet(){opened=false;$('sheet').hidden=true;stopRep();guide()}
 const sheetHead=()=>$('bm').textContent=`${fmt(S.money)}원 · 귤씨 ${S.seed}`;
