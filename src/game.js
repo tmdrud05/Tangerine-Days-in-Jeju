@@ -97,7 +97,9 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;update(dt);gt-
 setInterval(()=>{if(S.it.safe)S.money+=income(S.it.safe);head();refresh();save()},1000);
 function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*VW/r.width+cam.x,(e.clientY-r.top)*VH/r.height+cam.y]}
 function walk(x,y){me.target=null;me.tx=Math.max(12,Math.min(W-12,x));me.ty=Math.max(24,Math.min(H-12,y))}
-cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e);let best=null,bd=28;for(const o of objs){if(o.dead)continue;const d=Math.hypot(o.x-x,o.y-(o.type=='crop'?22:o.type=='boss'?12:o.type=='chest'?5:0)-y)-(o.type=='boss'?18:o.type=='gate'?6:0);if(d<bd){bd=d;best=o}}
+cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e);
+ if(area<0&&x>82&&x<158&&y>14&&y<64){if(S.tabs.proc)openSheet('proc');else toast('세 번째 밭이 열리면 귤 창고를 쓸 수 있어요');return}
+ let best=null,bd=28;for(const o of objs){if(o.dead)continue;const d=Math.hypot(o.x-x,o.y-(o.type=='crop'?22:o.type=='boss'?12:o.type=='chest'?5:0)-y)-(o.type=='boss'?18:o.type=='gate'?6:0);if(d<bd){bd=d;best=o}}
  if(best)me.target=best;else{drag=true;walk(x,y);cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{if(drag)walk(...pt(e))});
 ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=false));
@@ -739,7 +741,7 @@ function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note
  +sec('귤씨','귤씨는 <b>코스튬</b>을 사는 데 써요. (80~1100개, 옷마다 필살기가 달라요) 얻는 방법:','· 보스를 이기면 (지역이 뒤일수록 많이)','· 황금 나무, 보물 상자','· 매일 \'할 일\' 보상','· 무한 오름 5층마다 10개')
  +sec('능력치','<b>힘</b> 한 번 가위질할 때 주는 데미지예요. 높을수록 나무와 보스를 빨리 베어요.','<b>속도</b> 가위질 속도예요. 같은 시간에 더 많이 휘둘러요.','<b>기술</b> 귤을 팔 때 받는 돈의 배율이에요. 레벨마다 +9%.',
    '<b>가위</b> 데미지에 곱해지는 배율 장비예요. 단계마다 모양이 달라져요.','<b>징표</b> 보스를 이기면 받고, 모든 능력치가 올라요.')
- +sec('가공장 (귤청·귤 초콜릿)','귤을 팔 때마다 판매가의 30%가 <b>재료</b>로 따로 쌓여요. \'가공\' 메뉴에서 맡기면 시간이 지난 뒤 <b>보너스 돈</b>으로 돌려받아요.','· <b>귤청</b> 60초 뒤 재료의 2배','· <b>귤 초콜릿</b> 5분 뒤 재료의 4배','맡기면 재료는 0이 되고, 하나가 끝나야 다음을 맡길 수 있어요. 판매 수익은 그대로 받고, 그 위에 얹히는 보너스예요.')
+ +sec('가공장 (귤청·귤 초콜릿)','귤을 팔 때마다 판매가의 30%가 <b>재료</b>로 따로 쌓여요. 마을의 <b>귤 창고</b>를 터치하거나 \'가공\' 메뉴에서 맡기면 시간이 지난 뒤 <b>보너스 돈</b>으로 돌려받아요.','· <b>귤청</b> 60초 뒤 재료의 2배','· <b>귤 초콜릿</b> 5분 뒤 재료의 4배','맡기면 재료는 0이 되고, 하나가 끝나야 다음을 맡길 수 있어요. 판매 수익은 그대로 받고, 그 위에 얹히는 보너스예요.')
  +sec('그 밖에','<b>필살기</b> 화면 아래 가운데 버튼. 한 번 쓰면 90초 뒤에 다시 쓸 수 있어요. 코스튬마다 범위·위력이 달라요. 보스에게도 그대로 들어가요.','<b>도감</b> 귤을 처음 따면 기록돼요. 발견한 품종마다 판매값 +1%, 50개를 딸 때마다 별이 하나씩 붙어요.',
    '<b>보스전</b> 제한시간은 100초이고 체력은 회복되지 않아요. 보스가 보여 주는 기믹 안내를 잘 보세요.','<b>환생</b> 능력치 합이 100을 넘으면 처음부터 다시 시작하고 <b>감귤정</b>을 받아요. 감귤정 하나마다 힘과 판매값 +10%. 코스튬·귤씨·도감·징표는 남아요.')}
 function openSheet(k){tab=k;arm=wipeArm=false;opened=true;S.news[k]=0;$('sheet').hidden=false;$('bt').textContent=SHEETN[k];render();$('panel').scrollTop=0;drag=false;guide();sheetHead()}
