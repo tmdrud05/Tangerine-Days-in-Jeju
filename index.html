@@ -118,7 +118,7 @@ header{top:calc(8px + env(safe-area-inset-top))}
 .ur[data-u=cut] .sq{background:#cfe6ee}.ur[data-u=pow] .sq{background:#ffd0b8}.ur[data-u=spd] .sq{background:#fff0a8}.ur[data-u=skl] .sq{background:#d4efb4}
 .ur span{font-size:11.5px;min-width:0;overflow:hidden}.ur b{overflow:hidden;text-overflow:ellipsis}.ur em{color:var(--tan2);font-weight:900;font-size:12px}
 .ur.no{background:#efe3cc}.ur.no .sq{filter:grayscale(.65)}.ur.no em{color:#a8927c}
-.ur:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(74,47,34,.38)}.ur:active .sq{transform:none}.ur.up{animation:lvup .32s}.ur.hint{animation:glow .9s infinite}.ur.hint .sq{animation:none}
+.ur:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(74,47,34,.38)}.ur:active .sq{transform:none}.ur.up{animation:lvup .32s}.ur.hint{animation:glow .9s 3}.ur.hint .sq{animation:none}
 .cash{background:var(--paper);border-radius:99px;padding:3px 11px 3px 6px;font-size:13px;box-shadow:var(--drop)}.cash.bump{animation:bump .22s}
 .cash i{border-color:var(--ink);width:16px;height:16px}
 #side{align-items:center;right:9px;bottom:calc(9px + env(safe-area-inset-bottom))}
@@ -839,8 +839,8 @@ function guide(){if(S.tut==0&&Object.keys(S.dex).length)S.tut=1;if(S.tut==2)S.tu
  G_=goal();const el=$('goaltx');if(el.textContent!=G_.s)el.textContent=G_.s;$('goalgo').hidden=!(G_.w=='go'||G_.w=='buy'&&!opened);
  $('ult').hidden=S.tut<3;$('home').hidden=S.tut<1;
  $('ult').classList.toggle('hint',G_.w=='ult');
- $('ups').querySelector('[data-u=pow]').classList.toggle('hint',G_.w=='buy');hudUps();
- const b=$('panel').querySelector('[data-a="s:pow"]');if(b)b.classList.toggle('hint',G_.w=='buy');tabs()}
+ $('ups').querySelector('[data-u=pow]').classList.toggle('hint',G_.w=='buy'&&S.tut==1);hudUps();
+ const b=$('panel').querySelector('[data-a="s:pow"]');if(b)b.classList.toggle('hint',G_.w=='buy'&&S.tut==1);tabs()}
 $('goal').onclick=()=>{if(G_.w=='go'){go(G_.a,S.lift[G_.a]>=FLOORS?FLOORS:0)}else if(G_.w=='buy'){openSheet('up')}guide()};
 /* hold a buy button to repeat */
 let rep=null;const stopRep=()=>{clearTimeout(rep);rep=null};

@@ -598,8 +598,8 @@ function guide(){if(S.tut==0&&Object.keys(S.dex).length)S.tut=1;if(S.tut==2)S.tu
  G_=goal();const el=$('goaltx');if(el.textContent!=G_.s)el.textContent=G_.s;$('goalgo').hidden=!(G_.w=='go'||G_.w=='buy'&&!opened);
  $('ult').hidden=S.tut<3;$('home').hidden=S.tut<1;
  $('ult').classList.toggle('hint',G_.w=='ult');
- $('ups').querySelector('[data-u=pow]').classList.toggle('hint',G_.w=='buy');hudUps();
- const b=$('panel').querySelector('[data-a="s:pow"]');if(b)b.classList.toggle('hint',G_.w=='buy');tabs()}
+ $('ups').querySelector('[data-u=pow]').classList.toggle('hint',G_.w=='buy'&&S.tut==1);hudUps();
+ const b=$('panel').querySelector('[data-a="s:pow"]');if(b)b.classList.toggle('hint',G_.w=='buy'&&S.tut==1);tabs()}
 $('goal').onclick=()=>{if(G_.w=='go'){go(G_.a,S.lift[G_.a]>=FLOORS?FLOORS:0)}else if(G_.w=='buy'){openSheet('up')}guide()};
 /* hold a buy button to repeat */
 let rep=null;const stopRep=()=>{clearTimeout(rep);rep=null};
