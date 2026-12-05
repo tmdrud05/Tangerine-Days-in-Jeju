@@ -818,7 +818,7 @@ function hiss(bus,{t=.08,v=.15,f=3000,q=1,type='bandpass',at=0,to}={}){const n=A
 const marimba=(bus,f,at=0,v=.13)=>{voice(bus,f,{t:.32,v,at});voice(bus,f*3.93,{t:.07,v:v*.35,at});voice(bus,f*2,{t:.12,v:v*.18,at,type:'triangle'})};
 const bell=(bus,f,at=0,v=.07)=>{voice(bus,f,{t:.55,v,at});voice(bus,f*2.76,{t:.3,v:v*.3,at})};
 const note=s=>523.25*Math.pow(2,s/12),PENTA=[0,2,4,7,9,12,14,16,19,21,24];
-const LAST={};const play=(k,gap,fn)=>{if(S.mute)return;const m=audio();if(!m)return;const n=performance.now();if(n-(LAST[k]||0)<gap)return;LAST[k]=n;try{fn(m.fx)}catch(e){}};
+const LAST={};const play=(k,gap,fn)=>{if(S.mute)return;const m=audio();if(!m)return;smpLoad();const n=performance.now();if(n-(LAST[k]||0)<gap)return;LAST[k]=n;try{fn(m.fx)}catch(e){}};
 Object.assign(sfx,{
  chop:()=>play('chop',70,b=>{hiss(b,{t:.045,v:.2,f:5200+Math.random()*900,q:2.5});hiss(b,{t:.035,v:.12,f:3600,q:3,at:.035});voice(b,190+Math.random()*30,{t:.07,v:.07,to:90,type:'triangle'})}),
  pop:c=>play('pop',45,b=>{const s=PENTA[Math.min(PENTA.length-1,(c||1)-1)%PENTA.length];marimba(b,note(s),0,.14);marimba(b,note(s+12),.055,.06);hiss(b,{t:.12,v:.06,f:1400,q:.7})}),
@@ -838,6 +838,10 @@ Object.assign(sfx,{
  win:()=>play('win',500,b=>{[[0,0],[4,.12],[7,.24],[12,.36],[7,.54],[12,.66],[16,.78]].forEach(([s,t])=>{marimba(b,note(s),t,.16);voice(b,note(s-12),{t:.3,v:.07,at:t,type:'triangle'})});[12,16,19,24].forEach(s=>bell(b,note(s),.95,.06))}),
  lose:()=>play('lose',500,b=>[7,4,0,-5].forEach((s,i)=>voice(b,note(s-12),{t:.4,v:.13,at:i*.2,type:'triangle'})))});
 tone=function(){};
+/* recorded UI sounds replace the synth ones once decoded (synth stays as fallback) */
+const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.6,200],deny:[.45,180],hurt:[.45,150],lose:[.6,500],win:[.6,500]};let smpState=0;
+function smpLoad(){if(smpState||!AC)return;smpState=1;for(const k in SND)try{const s=atob(SND[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);AC.decodeAudioData(u.buffer,b=>{SB[k]=b},()=>{})}catch(e){}}
+for(const k in SMP){const syn=sfx[k],[g,gap]=SMP[k];sfx[k]=(...a)=>{if(!SB[k])return syn(...a);play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];gn.gain.value=g;s.connect(gn);gn.connect(b);s.start()})}}
 /* soundtrack: gentle pentatonic loop in the fields, quicker minor loop for bosses */
 const TUNES={calm:{bpm:92,mel:[7,-1,9,7,4,-1,2,-1, 4,-1,7,-1,9,12,9,-1, 12,-1,14,12,9,-1,7,-1, 4,7,4,2,0,-1,-1,-1],bass:[0,-3,-7,-5],pad:[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]]},
  sea:{bpm:76,mel:[12,-1,-1,9,-1,7,-1,-1, 4,-1,7,-1,-1,-1,2,-1, 9,-1,-1,7,-1,4,-1,-1, 2,-1,4,-1,0,-1,-1,-1],bass:[-7,-3,-5,0],pad:[[-7,-3,0],[-3,0,4],[-5,-1,2],[0,4,7]]},

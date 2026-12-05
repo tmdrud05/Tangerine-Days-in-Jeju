@@ -4,7 +4,7 @@
 「뒷산에서 보석캐기」의 방식을 참고하되 그래픽은 전부 코드로 직접 그림. 답변과 게임 내 문구는 한국어.
 
 ## 빌드와 테스트
-- `./build.sh` → `src/head.html + src/data.js + src/game.js` 를 이어 붙여 `index.html` 생성. `index.html`은 직접 고치지 말 것.
+- `./build.sh` → `src/head.html + src/data.js + src/snd.js + src/game.js` 를 이어 붙여 `index.html` 생성. `index.html`은 직접 고치지 말 것.
 - `python3 test/smoke.py` : 로딩 오류 확인 + 마을/밭/보스 스크린샷
 - `python3 test/progress_bot.py 250` : 실제 update()를 돌리는 진행 속도 봇(인자는 실행 초). v17 보스 기믹은 아직 이 봇이 대응 못 함.
 - `python3 test/boss_bot.py x` : 보스별 승률 (수호석·부하·반격 대응 포함)
@@ -33,6 +33,7 @@
 ## 추가 시스템 (v19)
 - 가공: `S.fac`(칸·속도 강화), `SLOTS()`, `procTime()`, 오프라인 완성은 `jobsTick()`이 알림. 마을 이웃 NPC `NPCS`는 열린 밭 4·8·12·16개일 때 등장, 도전과제 `S.ach`/`S.stat`(보상 귤씨).
 - 펫 삼춘(`sam`)은 플레이어와 무관하게 화면 밖 나무도 독자적으로 수확. 무한 오름(TOWER)은 `roll()`이 도감에 발견한 귤만 뽑음.
+- 효과음: `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds · CC0)가 click/open/buy/coin/gold/deny/hurt/lose/win을 대체. 디코드 전·나머지(chop/pop/boom 등)는 합성음. 번들 중 어떤 소리를 어디에 썼는지는 `SMP` 표 참고.
 - 시작 시 sessionStorage로 1회 자동 새로고침 (webdriver 제외).
 
 ## 현재 상태 (v18, 2026-12-05)
