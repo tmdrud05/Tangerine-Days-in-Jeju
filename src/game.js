@@ -993,6 +993,22 @@ function expr(g,e,x,y,r,dark){const ink=dark?'#fff':'#3a2230',E=(a,b,rx,ry,c,rot
  else if(e=='fang'){eye(A);eye(B);L(.09,-.24,.27,0,.46,.24,.27);poly(g,'#fff',[[x+.06*r,y+.34*r],[x+.2*r,y+.31*r],[x+.13*r,y+.52*r]]);L(.08,-.5,-.27,-.18,-.22)}
  else if(e=='dizzy'){for(const a of [A,B]){L(.085,a-.13,-.13,a+.13,.13);L(.085,a+.13,-.13,a-.13,.13)}L(.08,-.16,.38,-.05,.28,.04,.38);L(.08,.04,.38,.11,.47,.18,.36)}
  else{eye(A,.8);eye(B,.8);L(.085,-.1,.3,0,.37,.1,.3);blush(.9)}}
+/* v18: fanciness budget by tier T = area*6 + rank-in-area (rarer + later area = prettier) */
+const TIER=[],SPK=[];
+M.slice(0,16).forEach((m,a)=>m.pool.forEach(([i],r)=>{TIER[i]=a*6+r}));
+(()=>{const cs=(o,s)=>{for(const k of s.split(' '))o[k]=1},SH={},SK1={},SK2={},SK3={},TP1={},TP2={},TP3={};
+ cs(SH,'s h d i n q c');cs(SK1,'moss grad net print band stripes crack spk mist frost wave face moonface');cs(SK2,'pearl rays scale swirl rainbow');cs(SK3,'galaxy glow');
+ cs(TP1,'flower drop bun cloud house vine smoke palm tree flag bubble moon bird mushroom fern snow grass fairy');cs(TP2,'sun star horns antenna tentacle umbrella fin gem');cs(TP3,'crown');
+ const cSh=k=>SH[k]?1:0,cSk=k=>SK3[k]?3:SK2[k]?2:SK1[k]?1:0,cTp=t=>TP3[t]?3:TP2[t]?2:TP1[t]?1:0;
+ FL.forEach((F,i)=>{const T=TIER[i];if(T==null)return;const rank=T%6,bud=T/6;
+  if(rank>=3&&F[2]=='leaf')F[2]='2leaf';
+  const cost=()=>cSh(F[0])+cSk(F[1])+cTp(F[2]);
+  while(cost()>bud){const a=cTp(F[2]),b=cSk(F[1]),c=cSh(F[0]),m=Math.max(a,b,c);
+   if(a==m)F[2]=F[2]=='crown'||TP2[F[2]]?'2leaf':'leaf';else if(b==m)F[1]='dots';else F[0]='r'}
+  SPK[i]=rank>=3?Math.min(3,Math.floor((bud-cost())/3)):0})})();
+const baseFruit2=drawFruit;
+drawFruit=function(g,v,x,y,r){baseFruit2(g,v,x,y,r);const n=SPK[V.indexOf(v)]|0;if(!n)return;g.save();g.fillStyle='#fffbe0';g.strokeStyle='rgba(255,170,40,.9)';g.lineWidth=r*.06;
+ for(let k=0;k<n;k++){const a=[[-1.0,-.7],[1.0,-.9],[1.05,.45]][k],s=r*(.26-k*.03),px=x+a[0]*r,py=y+a[1]*r;g.beginPath();g.moveTo(px,py-s*1.5);g.quadraticCurveTo(px,py,px+s*1.5,py);g.quadraticCurveTo(px,py,px,py+s*1.5);g.quadraticCurveTo(px,py,px-s*1.5,py);g.quadraticCurveTo(px,py,px,py-s*1.5);g.fill();g.stroke()}g.restore()};
 CACHE.clear();BG.key='';$('sfruit').src=fruitSprite(4,16).toDataURL();
 /* ===== v17 boss gimmicks: no extra HP, no healing — harder to read and dodge ===== */
 const GIM=[['mob'],['counter'],['homing'],['wind'],['safe'],['orb'],['mob','counter'],['dark'],['safe','homing'],['orb','wind'],['dark','counter'],['mob','safe'],['homing','orb'],['wind','dark'],['counter','safe','mob'],['orb','dark','safe','homing']];
