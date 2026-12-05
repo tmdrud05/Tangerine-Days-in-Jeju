@@ -268,12 +268,13 @@ const SHOP=[
  {k:'safe',n:'돌하르방 금고',max:30,base:1500,g:1.45,d:l=>`가만히 있어도 초당 ${fmt(income(l))}원`},
  {k:'ulv',n:'삼춘의 비법',max:10,base:2000,g:2.1,d:l=>`필살기 위력 ×${(1.2+l*.3).toFixed(1)}`}];
 const fmt=n=>{n=Math.floor(n);return n>=1e8?(n/1e8).toFixed(2)+'억':n>=1e5?(n/1e4).toFixed(1)+'만':n.toLocaleString()};
-const fresh=()=>({money:0,st:{pow:1,spd:1,skl:1},it:{boot:0,glove:0,safe:0,ulv:0},dex:{},open:1,badge:Array(16).fill(0),ver:2,tut:0,tabs:{map:1},news:{},cut:0,cutm:0,lift:Array(16).fill(0),soul:0,re:0,seed:10,shears:[],eq:-1,cos:[1,0,0],wear:0,pet:{sam:0,horse:0,pig:0},raw:0,jar:null,day:'',streak:0,q:null,best:0,mute:false,seen:0});
+const fresh=()=>({money:0,st:{pow:1,spd:1,skl:1},it:{boot:0,glove:0,safe:0,ulv:0},dex:{},open:1,badge:Array(16).fill(0),ver:2,tut:0,tabs:{map:1},news:{},cut:0,cutm:0,lift:Array(16).fill(0),soul:0,re:0,seed:10,shears:[],eq:-1,cos:[1,0,0],wear:0,pet:{sam:0,horse:0,pig:0},raw:0,mat:{},jar:null,day:'',streak:0,q:null,best:0,mute:false,seen:0});
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem('gyul2'));
  if(o&&o.st){if(o.ver!=2){const b=Array(16).fill(0);(o.badge||[]).forEach((c,i)=>b[[0,1,2,11,12,13,14][i]]=c);o.badge=b;o.open=Math.min(4,o.open||1);o.ver=2}S=Object.assign(fresh(),o)}
  else{const p=JSON.parse(localStorage.getItem('gyul1'));if(p&&p.lv){S.money=p.money||0;S.dex=p.dex||{};S.open=p.open||1;S.it.glove=Math.min(10,p.lv.glove||0);S.it.boot=Math.min(10,p.lv.boot||0);S.st.pow=1+2*(p.lv.shear||0)}}}catch(e){}
-S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0},S.pet);
+S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0},S.pet);S.mat=S.mat||{};if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
+const MATP=.2,MATN=10,matUnit=i=>V[i].p/4*skillMul()*.6;
 const save=()=>{try{S.seen=Date.now();localStorage.setItem('gyul2',JSON.stringify(S))}catch(e){}};
 const bonus=()=>S.badge.reduce((a,c,i)=>a+c*(1+Math.floor(i/3)),0);
 const eff=k=>S.st[k]+bonus(),soulMul=()=>1+S.soul*.1;
@@ -361,8 +362,9 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  if(tab=='pet')h=PET.map(i=>row('',`${i.n} ${S.pet[i.k]?'Lv.'+S.pet[i.k]:'(아직 없음)'}`,i.d(Math.max(1,S.pet[i.k])),buy('p',i,S.pet[i.k]))).join('')+note('동료는 마을 밖에서 함께 다녀요.');
  if(tab=='job'){h=note(`오늘의 할 일 · ${S.streak}일 연속 접속`)+QS.map(q=>{const n=S.q?S.q[q.k]:0,done=S.q&&S.q.got[q.k];return row('',q.n,`${Math.min(n,q.need)}/${q.need} · 보상 귤씨 ${q.seed}`,`<button data-a="q:${q.k}"${done||n<q.need?' disabled':''}>${done?'완료':'받기'}</button>`)}).join('')
   +note('도전')+row('','만장굴 (무한)',`최고 ${S.best}층 · 5층마다 귤씨 10`,'<button data-a="tower">1층부터</button>');}
- if(tab=='proc'){const j=S.jar,left=j?Math.max(0,Math.ceil((j.end-Date.now())/1000)):0;
-  h=note(`가공장 · 수확할 때마다 재료가 쌓여요 (${fmt(S.raw)}원어치)`)+(j?row('',j.n,left?`${left}초 남음`:'완성!',`<button data-a="take"${left?' disabled':''}>${fmt(j.pay)}원</button>`):row('','귤청',`60초 뒤 ${fmt(S.raw*2)}원`,`<button data-a="jar:0"${S.raw<1?' disabled':''}>담그기</button>`)+row('','귤 초콜릿',`5분 뒤 ${fmt(S.raw*4)}원`,`<button data-a="jar:1"${S.raw<1?' disabled':''}>만들기</button>`));}
+ if(tab=='proc'){const j=S.jar,left=j?Math.max(0,Math.ceil((j.end-Date.now())/1000)):0,mats=Object.keys(S.mat).map(Number).sort((a,b)=>V[b].p-V[a].p);
+  h=note(`가공장 · 귤을 딸 때 가끔 그 귤이 재료로 쌓여요. 한 번에 한 품종 ${MATN}개까지 맡겨요.`)+(j?row('',j.n,left?`${left}초 남음`:'완성!',`<button data-a="take"${left?' disabled':''}>${fmt(j.pay)}원</button>`):'')
+  +(mats.length?mats.map(i=>{const n=S.mat[i],b=Math.min(MATN,n);return row(ico(i,true),`${V[i].n} ×${n}`,`귤청 ${fmt(b*matUnit(i)*3)}원 · 60초<br>초콜릿 ${fmt(b*matUnit(i)*6)}원 · 5분`,j?'':`<span class="bt"><button data-a="jar:0-${i}">귤청</button><button data-a="jar:1-${i}">초콜릿</button></span>`)}).join(''):note('아직 재료가 없어요. 귤을 따 보세요.'))}
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 도감 보너스 판매값 +${Math.round((dexMul()-1)*100)}% (50개마다 별)`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='help')h=helpHtml();
  if(tab=='re'){const ok=total()>=100,n=Math.floor(total()/20);h=row('','환생',`능력치 합 ${total()}/100<br>돈·가위·능력치·동료·밭을 처음으로 돌려요. 코스튬·귤씨·도감·징표는 남아요.`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?`감귤정 +${n}`:'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
@@ -386,7 +388,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='cos'){const c=COS[k];if(S.seed<c.cost)return;S.seed-=c.cost;S.cos[k]=1;S.wear=+k;sfx.gold()}
  if(t=='wear')S.wear=+k;
  if(t=='q'){const q=QS.find(q=>q.k==k);if(S.q.got[k]||S.q[k]<q.need)return;S.q.got[k]=1;S.seed+=q.seed;sfx.gold()}
- if(t=='jar'){if(S.raw<1)return;S.jar={n:+k?'귤 초콜릿':'귤청',pay:Math.round(S.raw*(+k?4:2)),end:Date.now()+(+k?300:60)*1000};S.raw=0;sfx.buy()}
+ if(t=='jar'){const [kd,iv]=k.split('-').map(Number),n=Math.min(MATN,S.mat[iv]||0);if(!n||S.jar)return;S.jar={n:`${kd?'귤 초콜릿':'귤청'} · ${V[iv].n} ${n}개`,pay:Math.round(n*matUnit(iv)*(kd?6:3)),end:Date.now()+(kd?300:60)*1000};S.mat[iv]-=n;if(!S.mat[iv])delete S.mat[iv];sfx.buy()}
  if(t=='take'){if(!S.jar||Date.now()<S.jar.end)return;S.money+=S.jar.pay;toast(`${S.jar.n} 판매! +${fmt(S.jar.pay)}원`);S.jar=null;sfx.gold()}
  if(t=='tower'){go(TOWER,0)}
  if(t=='re'){if(total()<100)return;if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,seed:S.seed,shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,cutm:1,tut:3,tabs:S.tabs,news:S.news,soul:S.soul+Math.floor(total()/20),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast('환생했어요! 감귤정의 힘이 깃들어요')}
@@ -870,7 +872,7 @@ function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')
  combo=comboT>0?combo+1:1;comboT=3.5;
  const price=Math.round(v.p/4*(area==0?.9:.6)*fm(floor)*skillMul()*Math.pow(b/11,2)*(jack?3:1)*(o.gold?8:1)*(wx==2?2:1)*(1+Math.min(50,combo-1)*.02));
  const d=S.dex[o.v];S.dex[o.v]={c:(d?d.c:0)+1,b:Math.max(d?d.b:0,b),p:Math.max(d?d.p:0,price)};
- S.money+=price;S.raw+=price*.3;quest('h');pop(`+${fmt(price)}`,o.x,o.y-24,jack||o.gold?'#ffe23d':'#fff');burst(o.x,o.y-18,o.gold?16:6,o.v);sfx.pop(combo);
+ S.money+=price;if(Math.random()<MATP){S.mat[o.v]=(S.mat[o.v]||0)+1;pop(`재료 +${v.n}`,o.x,o.y-60,'#b8ff8a')}quest('h');pop(`+${fmt(price)}`,o.x,o.y-24,jack||o.gold?'#ffe23d':'#fff');burst(o.x,o.y-18,o.gold?16:6,o.v);sfx.pop(combo);
  if(o.gold){const n=2+Math.floor(Math.random()*4);S.seed+=n;quest('g');quake=.3;flash=.25;sfx.gold();toast(`황금 나무! 귤씨 +${n}`)}
  else if(!d){if(tab=='dex')render()}else if(jack){quake=.2;pop(`${b}Brix 대박!`,o.x,o.y-42,'#ffe23d')}
  o.dead=1;if(me.target==o)me.target=null;got++;
@@ -982,7 +984,7 @@ function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note
  +sec('귤씨','귤씨는 <b>코스튬</b>을 사는 데 써요. (80~1100개, 옷마다 필살기가 달라요) 얻는 방법:','· 보스를 이기면 (지역이 뒤일수록 많이)','· 황금 나무, 보물 상자','· 매일 \'할 일\' 보상','· 무한 오름 5층마다 10개')
  +sec('능력치','<b>힘</b> 한 번 가위질할 때 주는 데미지예요. 높을수록 나무와 보스를 빨리 베어요.','<b>속도</b> 가위질 속도예요. 같은 시간에 더 많이 휘둘러요.','<b>기술</b> 귤을 팔 때 받는 돈의 배율이에요. 레벨마다 +9%.',
    '<b>가위</b> 데미지에 곱해지는 배율 장비예요. 단계마다 모양이 달라져요.','<b>징표</b> 보스를 이기면 받고, 모든 능력치가 올라요.')
- +sec('가공장 (귤청·귤 초콜릿)','귤을 팔 때마다 판매가의 30%가 <b>재료</b>로 따로 쌓여요. 마을의 <b>귤 창고</b>를 터치하거나 \'가공\' 메뉴에서 맡기면 시간이 지난 뒤 <b>보너스 돈</b>으로 돌려받아요.','· <b>귤청</b> 60초 뒤 재료의 2배','· <b>귤 초콜릿</b> 5분 뒤 재료의 4배','맡기면 재료는 0이 되고, 하나가 끝나야 다음을 맡길 수 있어요. 판매 수익은 그대로 받고, 그 위에 얹히는 보너스예요.')
+ +sec('가공장 (귤청·귤 초콜릿)','귤을 딸 때 <b>20% 확률</b>로 그 귤이 <b>재료</b>로 따로 쌓여요. 돈은 평소처럼 들어오고, 재료는 덤이에요.','마을의 <b>귤 창고</b>를 터치하거나 \'가공\' 메뉴에서 품종을 골라 맡겨요. 한 번에 한 품종 10개까지, 하나가 끝나야 다음을 맡길 수 있어요.','· <b>귤청</b> 60초 뒤, 귤 값의 3배 × 개수','· <b>귤 초콜릿</b> 5분 뒤, 귤 값의 6배 × 개수','비싼 귤을 모을수록 보너스가 커요.')
  +sec('그 밖에','<b>필살기</b> 화면 아래 가운데 버튼. 한 번 쓰면 90초 뒤에 다시 쓸 수 있어요. 코스튬마다 범위·위력이 달라요. 보스에게도 그대로 들어가요.','<b>도감</b> 귤을 처음 따면 기록돼요. 발견한 품종마다 판매값 +1%, 50개를 딸 때마다 별이 하나씩 붙어요.',
    '<b>보스전</b> 제한시간은 100초이고 체력은 회복되지 않아요. 보스가 보여 주는 기믹 안내를 잘 보세요.','<b>환생</b> 능력치 합이 100을 넘으면 처음부터 다시 시작하고 <b>감귤정</b>을 받아요. 감귤정 하나마다 힘과 판매값 +10%. 코스튬·귤씨·도감·징표는 남아요.')}
 function openSheet(k){tab=k;arm=wipeArm=false;opened=true;S.news[k]=0;$('sheet').hidden=false;$('bt').textContent=SHEETN[k];render();$('panel').scrollTop=0;drag=false;guide();sheetHead()}
