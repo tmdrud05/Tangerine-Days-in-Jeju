@@ -424,7 +424,7 @@ function render2(){cam.x=Math.max(0,Math.min(W-VW,me.x-VW/2));cam.y=VH>=H?(H-VH)
  if(wave)R('rgba(60,160,230,.55)',0,VH*wave/.8-60,VW,60);if(flash)R(`rgba(255,246,190,${flash*1.6})`,0,0,VW,VH);
  if(combo>1)text(`${combo} 콤보 +${Math.min(100,(combo-1)*2)}%`,VW/2,14,'#ffe23d')}
 let last=performance.now(),acc=0,gt=0;
-function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!opened)update(dt);gt-=dt;if(gt<=0){gt=.25;guide()}render2();requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;update(dt);gt-=dt;if(gt<=0){gt=.25;guide()}render2();requestAnimationFrame(loop)}
 setInterval(()=>{if(S.it.safe)S.money+=income(S.it.safe);head();refresh();save()},1000);
 function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*VW/r.width+cam.x,(e.clientY-r.top)*VH/r.height+cam.y]}
 function walk(x,y){me.target=null;me.tx=Math.max(12,Math.min(W-12,x));me.ty=Math.max(24,Math.min(H-12,y))}
