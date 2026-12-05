@@ -771,9 +771,7 @@ let urep=null;const ustop=()=>{clearTimeout(urep);urep=null};
 $('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고의 가위예요':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈이 부족해요');return}
  if(k!='cut'){const tick=()=>{if(n++>200||!hudBuy(k))return ustop();urep=setTimeout(tick,Math.max(55,140-n*6))};urep=setTimeout(tick,420)}});
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,ustop));$('rows').addEventListener('contextmenu',e=>e.preventDefault());
-/* menu pop-in: stagger only the visible buttons, from the one nearest the menu button upward */
-const menuStagger=()=>[...$('menu').querySelectorAll('.extra button,nav button')].filter(b=>b.offsetParent).reverse().forEach((b,i)=>b.style.setProperty('--d',i*.022+'s'));
-const menu=v=>{$('menu').hidden=!v;if(v)menuStagger();opened=v;if(v){stopRep();ustop();drag=false;guide()}};
+const menu=v=>{$('menu').hidden=!v;opened=v;if(v){stopRep();ustop();drag=false;guide()}};
 $('menubtn').onclick=()=>menu(true);
 $('menu').addEventListener('click',e=>{if(e.target==$('menu'))menu(false);else{const b=e.target.closest('button');if(b&&b.id!='snd'&&b.id!='bgm'){$('menu').hidden=true;if(!b.dataset.tab)opened=false}}});
 

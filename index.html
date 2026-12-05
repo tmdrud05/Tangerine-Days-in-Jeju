@@ -176,13 +176,12 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 #ult{width:54px;height:54px;font-size:9.5px;border-width:2.5px;line-height:1.2;padding:2px}
 #side #menubtn{width:42px;height:42px;border-radius:13px;border-width:2.5px;grid-template-columns:repeat(2,11px);grid-template-rows:repeat(2,11px);gap:3px;padding:0}#menubtn s{border-width:1.5px;border-radius:3.5px}
 #menu{background:rgba(52,32,20,.28)}
-#mbox{left:auto;right:7px;top:auto;margin:0;bottom:calc(55px + env(safe-area-inset-bottom));width:104px;background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:4px;animation:none}
+#mbox{left:auto;right:7px;top:auto;margin:0;bottom:calc(55px + env(safe-area-inset-bottom));width:104px;background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:4px;transform-origin:100% 100%;animation:rise .16s ease-out}
 #menu .extra{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;margin:0;padding:0;border:0}
 #menu nav{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;border:0}
-#menu nav button,#menu .extra button,#menu .extra #snd,#menu .extra #bgm{transform-origin:100% 100%;flex:none;width:104px;min-width:0;height:34px;min-height:0;margin:0;padding:0 8px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;font-size:11px;font-weight:800;border:2px solid var(--ink);border-radius:11px;box-shadow:0 2px 0 rgba(74,47,34,.4);animation:rise .2s ease-out backwards}
+#menu nav button,#menu .extra button,#menu .extra #snd,#menu .extra #bgm{flex:none;width:104px;min-width:0;height:34px;min-height:0;margin:0;padding:0 8px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;font-size:11px;font-weight:800;border:2px solid var(--ink);border-radius:11px;box-shadow:0 2px 0 rgba(74,47,34,.4)}
 #menu .extra button{justify-content:center}#menu nav button[hidden],#menu nav [data-tab=up]{display:none}
 #menu nav svg{width:18px;height:18px;flex:none}
-#menu nav button,#menu .extra button{animation-delay:var(--d,0s)}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.9)}}
 #bh,#panel{zoom:.86}#bh{padding:9px 0 7px;margin-bottom:6px}#panel{padding-bottom:18px}
 #box{max-height:76%}
@@ -1012,9 +1011,7 @@ let urep=null;const ustop=()=>{clearTimeout(urep);urep=null};
 $('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고의 가위예요':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈이 부족해요');return}
  if(k!='cut'){const tick=()=>{if(n++>200||!hudBuy(k))return ustop();urep=setTimeout(tick,Math.max(55,140-n*6))};urep=setTimeout(tick,420)}});
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,ustop));$('rows').addEventListener('contextmenu',e=>e.preventDefault());
-/* menu pop-in: stagger only the visible buttons, from the one nearest the menu button upward */
-const menuStagger=()=>[...$('menu').querySelectorAll('.extra button,nav button')].filter(b=>b.offsetParent).reverse().forEach((b,i)=>b.style.setProperty('--d',i*.022+'s'));
-const menu=v=>{$('menu').hidden=!v;if(v)menuStagger();opened=v;if(v){stopRep();ustop();drag=false;guide()}};
+const menu=v=>{$('menu').hidden=!v;opened=v;if(v){stopRep();ustop();drag=false;guide()}};
 $('menubtn').onclick=()=>menu(true);
 $('menu').addEventListener('click',e=>{if(e.target==$('menu'))menu(false);else{const b=e.target.closest('button');if(b&&b.id!='snd'&&b.id!='bgm'){$('menu').hidden=true;if(!b.dataset.tab)opened=false}}});
 
