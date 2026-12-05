@@ -87,7 +87,7 @@ function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')
  const d=S.dex[o.v];S.dex[o.v]={c:(d?d.c:0)+1,b:Math.max(d?d.b:0,b),p:Math.max(d?d.p:0,price)};
  S.money+=price;S.raw+=price*.3;quest('h');pop(`+${fmt(price)}`,o.x,o.y-24,jack||o.gold?'#ffe23d':'#fff');burst(o.x,o.y-18,o.gold?16:6,o.v);sfx.pop(combo);
  if(o.gold){const n=2+Math.floor(Math.random()*4);S.seed+=n;quest('g');quake=.3;flash=.25;sfx.gold();toast(`황금 나무! 귤씨 +${n}`)}
- else if(!d){if(tab=='dex')render()}else if(jack){quake=.2;toast(`대박 당도! ${v.n} ${b}Brix`)}
+ else if(!d){if(tab=='dex')render()}else if(jack){quake=.2;pop(`${b}Brix 대박!`,o.x,o.y-42,'#ffe23d')}
  o.dead=wx==1?3.5:7;if(me.target==o)me.target=null;got++;
  if(got==NEED&&!objs.some(g=>g.type=='next')){objs.push({type:'next',x:120,y:34});toast(area==TOWER||floor<2?'위쪽에 다음 층 길이 열렸어요':`위쪽에 보스의 길! ${forecast(area).s}`)}
  head();save()}
@@ -189,7 +189,7 @@ function render2(){cam.x=Math.max(0,Math.min(W-VW,me.x-VW/2));cam.y=VH>=H?(H-VH)
  const t=performance.now();if(wx==1||wx==2){const n=wx==2?70:35;for(let i=0;i<n;i++){const x=(i*61+t/(wx==2?3:14))%VW,y=(i*43+t/3)%VH;R('rgba(200,235,255,.75)',x,y,wx==2?5:1,wx==2?1:5)}if(wx==2)R('rgba(30,30,60,.22)',0,0,VW,VH)}
  if(wx==3)for(let i=0;i<45;i++)R('#fff',(i*61+Math.sin(t/600+i)*8+240)%VW,(i*43+t/30)%VH,2,2);
  if(wave)R('rgba(60,160,230,.55)',0,VH*wave/.8-60,VW,60);if(flash)R(`rgba(255,246,190,${flash*1.6})`,0,0,VW,VH);
- if(combo>1)text(`${combo} 콤보 +${Math.min(100,(combo-1)*2)}%`,VW/2,14,'#ffe23d')}
+ }
 let last=performance.now(),acc=0,gt=0;
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;update(dt);gt-=dt;if(gt<=0){gt=.25;guide()}render2();requestAnimationFrame(loop)}
 setInterval(()=>{if(S.it.safe)S.money+=income(S.it.safe);head();refresh();save()},1000);
@@ -664,7 +664,7 @@ function render2(){X.setTransform(SC,0,0,SC,0,0);X.lineCap=X.lineJoin='round';
  if(wx==3)for(let i=0;i<60;i++)disc('rgba(255,255,255,.9)',(i*61+Math.sin(t/600+i)*8+240)%VW,(i*83+t/(24+i%3*9))%VH,.8+i%3*.45);
  if(wave){const y=VH*wave/.8-60;R('rgba(70,180,240,.45)',0,y,VW,60);for(let i=0;i<28;i++)disc('rgba(255,255,255,.85)',i*9,y+Math.sin(i+t/80)*4,4)}
  if(flash)R(`rgba(255,248,205,${flash*1.5})`,0,0,VW,VH);
- if(combo>1)text(`${combo} 콤보 +${Math.min(100,(combo-1)*2)}%`,VW/2,76,'#ffe23d')}
+ }
 
 /* ===== first minutes: tutorial, goal line, menu unlocking, boss forecast, hold-to-buy ===== */
 const ult1=()=>dmg()*(2+S.it.ulv*.5)*[1,.65,1.4][S.wear];
@@ -726,7 +726,7 @@ function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')
  const d=S.dex[o.v];S.dex[o.v]={c:(d?d.c:0)+1,b:Math.max(d?d.b:0,b),p:Math.max(d?d.p:0,price)};
  S.money+=price;S.raw+=price*.3;quest('h');pop(`+${fmt(price)}`,o.x,o.y-24,jack||o.gold?'#ffe23d':'#fff');burst(o.x,o.y-18,o.gold?16:6,o.v);sfx.pop(combo);
  if(o.gold){const n=2+Math.floor(Math.random()*4);S.seed+=n;quest('g');quake=.3;flash=.25;sfx.gold();toast(`황금 나무! 귤씨 +${n}`)}
- else if(!d){if(tab=='dex')render()}else if(jack){quake=.2;toast(`대박 당도! ${v.n} ${b}Brix`)}
+ else if(!d){if(tab=='dex')render()}else if(jack){quake=.2;pop(`${b}Brix 대박!`,o.x,o.y-42,'#ffe23d')}
  o.dead=1;if(me.target==o)me.target=null;got++;
  if(!objs.some(g=>g.type=='next')&&(left()==0||got>=4&&Math.random()<(.03+(got-4)*.012)*(wx==1?1.5:1))){objs.splice(objs.indexOf(o),1);objs.push({type:'next',x:o.x,y:o.y});quake=.25;sfx.gold();burst(o.x,o.y-6,14,null,'#ffe23d');toast(area!=TOWER&&floor==FLOORS-1?`보스에게 가는 입구 발견! ${forecast(area).s}`:'내려가는 입구를 발견했어요!')}
  head();save()}
@@ -1009,6 +1009,8 @@ M.slice(0,16).forEach((m,a)=>m.pool.forEach(([i],r)=>{TIER[i]=a*6+r}));
 const baseFruit2=drawFruit;
 drawFruit=function(g,v,x,y,r){baseFruit2(g,v,x,y,r);const n=SPK[V.indexOf(v)]|0;if(!n)return;g.save();g.fillStyle='#fffbe0';g.strokeStyle='rgba(255,170,40,.9)';g.lineWidth=r*.06;
  for(let k=0;k<n;k++){const a=[[-1.0,-.7],[1.0,-.9],[1.05,.45]][k],s=r*(.26-k*.03),px=x+a[0]*r,py=y+a[1]*r;g.beginPath();g.moveTo(px,py-s*1.5);g.quadraticCurveTo(px,py,px+s*1.5,py);g.quadraticCurveTo(px,py,px,py+s*1.5);g.quadraticCurveTo(px,py,px-s*1.5,py);g.quadraticCurveTo(px,py,px,py-s*1.5);g.fill();g.stroke()}g.restore()};
+/* v18: combo pill (top-right DOM) */
+const _rcb=render2;render2=function(){_rcb();const e=$('combo'),on=combo>1&&area>=0;if(e.hidden==on)e.hidden=!on;if(on){const s=`${combo}콤보 +${Math.min(100,(combo-1)*2)}%`;if(e.dataset.s!=s){e.dataset.s=s;e.firstChild.textContent=s}e.style.setProperty('--t',Math.max(0,Math.min(1,comboT/3.5)))}};
 CACHE.clear();BG.key='';$('sfruit').src=fruitSprite(4,16).toDataURL();
 /* ===== v17 boss gimmicks: no extra HP, no healing — harder to read and dodge ===== */
 const GIM=[['mob'],['counter'],['homing'],['wind'],['safe'],['orb'],['mob','counter'],['dark'],['safe','homing'],['orb','wind'],['dark','counter'],['mob','safe'],['homing','orb'],['wind','dark'],['counter','safe','mob'],['orb','dark','safe','homing']];

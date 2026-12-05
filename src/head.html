@@ -195,6 +195,11 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 /* v18: 필살기 버튼은 화면 중앙 아래 */
 #ult{position:absolute;z-index:2;left:50%;right:auto;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom))}
 #ult:active{transform:translateX(-50%) translateY(2px)}
+/* v18: 콤보 알약(오른쪽 위) · 토스트는 장소 표시 아래 */
+#combo{position:absolute;z-index:2;right:8px;top:calc(12px + env(safe-area-inset-top));padding:4px 10px 6px;border:2.5px solid var(--ink);border-radius:99px;background:var(--paper);color:#e8620a;font-size:12px;font-weight:900;box-shadow:var(--drop);pointer-events:none;overflow:hidden}
+#combo::after{content:'';position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff8a1f calc(var(--t,1)*100%),rgba(74,47,34,.18) 0)}
+#app.fight #combo{top:calc(100px + env(safe-area-inset-top))}
+#toast{top:calc(64px + env(safe-area-inset-top))}#app.fight #toast{top:calc(124px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -207,7 +212,7 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 <canvas id="trans" hidden></canvas>
 <button id="goal" hidden><b></b><span id="goaltx"></span><i id="goalgo"></i></button>
 <div id="splash"><div><img id="sfruit" alt=""><b>제주도에서 귤따기</b><span>Tangerine Days in Jeju</span><em>화면을 터치해 시작</em></div></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>
 <button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#1d2429" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#1d2429" stroke-width="1.4"/></svg></i><span><b></b><em></em></span></button>
