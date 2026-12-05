@@ -267,7 +267,7 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 </head>
 <body>
 <script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
-<script>/*BUILD:1796459897*/(function(){const cur='1796459897';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796461518*/(function(){const cur='1796461518';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:2px solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:2px solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -1017,7 +1017,7 @@ function go(a,f){const isBoss=a>=0&&a!=TOWER&&f>=FLOORS;W=a<0||isBoss?240:480;H=
 const left=()=>objs.filter(o=>o.type=='crop'&&!o.dead).length;
 function headInfo(){$('title').textContent=(area<0?'우리 마을':M[area].n)+(boss?'':' · '+phaseName(dayF()));
  const st=area<0?`Lv.${fmt(level())}`:boss?`보스전 ${Math.max(0,boss.t).toFixed(0)}초`:area==TOWER?`지하 ${floor+1}층 · 최고 ${S.best}`:`${floor+1}/${FLOORS}층 · 나무 ${left()}`;
- $('sub').textContent=st;$('money').textContent=fmt(S.money)+'원'}
+ $('sub').textContent=st+(S.conDay===dayNo()?' · 수익+20%':'');$('money').textContent=fmt(S.money)+'원'}
 /* HUD refresh: title/level -> upgrade rows -> boss bar & floor dots */
 function head(){headInfo();hudUps();headBars()}
 function headBars(){$('app').classList.toggle('fight',!!boss);$('app').classList.toggle('town',area<0);const bb=$('bossbar'),dots=$('dots');bb.hidden=!boss;
@@ -1139,7 +1139,7 @@ function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note
  return sec('기본','나무 터치로 수확 · 다 따면 입구','5층 끝에 보스','깊을수록 희귀 귤 (1층 5% → 5층 25%)','연속 수확 <b>콤보</b> +2%씩 · 최대 +100%','<b>당도</b> 높을수록 고가 · 18Brix↑ 대박 ×3')
  +sec('돈 · 귤씨','<b>돈</b> 능력치 · 가위 · 동료 · 가공 속도','<b>귤씨</b> 코스튬 · 가위 · 가공 · 도전과제 보상 / 획득: 보스 · 황금 나무 · 상자 · 무한 오름')
  +sec('능력치','<b>힘</b> 가위질 데미지','<b>속도</b> 가위질 횟수','<b>기술</b> 판매 돈 (레벨당 +9%)','<b>가위</b> 데미지 배율','<b>징표</b> 보스 격파 보상')
- +sec('하루','5분 = 하루 · 새벽 · 낮 · 일몰 · 밤','가수 이건희 방문 10% · 완주시 귤씨 +5 (20분마다)')
+ +sec('하루','5분 = 하루 · 새벽 · 낮 · 일몰 · 밤','가수 이건희 방문 10% · 완주시 그날 수익 +20% · 귤씨 +5 (20분마다)')
  +sec('가공','수확시 20% 재료 · 비싼 귤일수록 많이','말랭이 · 귤청 · 주스 · 초콜릿 · 케이크 · 와인','4칸 동시 진행 · 접속 종료 중에도 진행')
  +sec('도전과제','4지역 개방마다 이웃 1명 · 터치로 보상 수령')
  +sec('그 밖에','<b>필살기</b> 90초마다 · 코스튬별 효과','<b>도감</b> 품종 1종당 판매값 +1%','<b>보스전</b> 100초 · 회복 없음','<b>환생</b> 능력치 합 100↑ · 감귤정 1개당 +10%','<b>무한 오름</b> 5지역 개방시 · 발견한 귤만 등장')}
