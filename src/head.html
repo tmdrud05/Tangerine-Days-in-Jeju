@@ -179,11 +179,11 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 #mbox{left:auto;right:7px;top:auto;margin:0;bottom:calc(55px + env(safe-area-inset-bottom));width:104px;background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:4px;animation:none}
 #menu .extra{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;margin:0;padding:0;border:0}
 #menu nav{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;border:0}
-#menu nav button,#menu .extra button,#menu .extra #snd,#menu .extra #bgm{flex:none;width:104px;min-width:0;height:34px;min-height:0;margin:0;padding:0 8px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;font-size:11px;font-weight:800;border:2px solid var(--ink);border-radius:11px;box-shadow:0 2px 0 rgba(74,47,34,.4);animation:rise .2s ease-out backwards}
+#menu nav button,#menu .extra button,#menu .extra #snd,#menu .extra #bgm{transform-origin:100% 100%;flex:none;width:104px;min-width:0;height:34px;min-height:0;margin:0;padding:0 8px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;font-size:11px;font-weight:800;border:2px solid var(--ink);border-radius:11px;box-shadow:0 2px 0 rgba(74,47,34,.4);animation:rise .2s ease-out backwards}
 #menu .extra button{justify-content:center}#menu nav button[hidden],#menu nav [data-tab=up]{display:none}
 #menu nav svg{width:18px;height:18px;flex:none}
-#menu nav button:nth-last-child(1){animation-delay:0s}#menu nav button:nth-last-child(2){animation-delay:.015s}#menu nav button:nth-last-child(3){animation-delay:.03s}#menu nav button:nth-last-child(4){animation-delay:.045s}#menu nav button:nth-last-child(5){animation-delay:.06s}#menu nav button:nth-last-child(6){animation-delay:.075s}#menu nav button:nth-last-child(7){animation-delay:.09s}#menu .extra button{animation-delay:.11s}
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.85)}}
+#menu nav button,#menu .extra button{animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.9)}}
 #bh,#panel{zoom:.86}#bh{padding:9px 0 7px;margin-bottom:6px}#panel{padding-bottom:18px}
 #box{max-height:76%}
 @media (max-height:640px){.ur,.ur:active{width:108px}.ur .sq{width:26px;height:26px}#cutico{width:25px;height:25px}.ur svg{width:18px;height:18px}.ur span,.ur b{font-size:9px}}

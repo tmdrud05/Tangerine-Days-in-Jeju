@@ -65,6 +65,12 @@ let W=240;let H=330;let VW=180,VH=220;
 const me={x:120,y:260,tx:120,ty:260,target:null,cd:0,swing:0,face:1,walk:0};
 let area=-1,floor=0,objs=[],got=0,boss=null,pops=[],bits=[],ult=0,drag=false,combo=0,comboT=0,quake=0,flash=0,chestT=20,wave=0;
 const sam={x:100,y:280,cd:0,t:null};
+/* horse / pig: trail the player instead of standing at a fixed offset */
+const PETPOS={horse:{x:100,y:280,f:1,m:false,R:25},pig:{x:100,y:290,f:1,m:false,R:34}};
+function petsPlace(){PETPOS.horse.x=me.x-26;PETPOS.horse.y=me.y+2;PETPOS.pig.x=me.x+30;PETPOS.pig.y=me.y+9;PETPOS.horse.m=PETPOS.pig.m=false}
+function petsUpdate(dt){if(area<0)return;for(const k of ['horse','pig']){const p=PETPOS[k];if(!S.pet[k])continue;const dx=me.x-p.x,dy=me.y+(k=='pig'?7:2)-p.y,d=Math.hypot(dx,dy)||1;
+  if(d>p.R){const m=Math.min(d-p.R+2,Math.max(60,d*3.2)*dt);p.x+=dx/d*m;p.y+=dy/d*m;p.m=true;if(Math.abs(dx)>3)p.f=dx>0?1:-1}else p.m=false}
+ const a=PETPOS.horse,b=PETPOS.pig,ax=b.x-a.x,ay=b.y-a.y,ad=Math.hypot(ax,ay);if(S.pet.horse&&S.pet.pig&&ad<16){const u=(16-ad)/2,nx=ad?ax/ad:1,ny=ad?ay/ad:0;a.x-=nx*u;a.y-=ny*u;b.x+=nx*u;b.y+=ny*u}}
 const fm=f=>area==TOWER?Math.pow(1.3,f):1+.3*Math.min(f,4);
 function roll(){const P=M[area].pool,m=(1+S.it.glove*.25)*(1+opt('rare')/100),pr=[.05,.1,.15,.2,.25][Math.min(floor,4)],ids=Math.random()<pr?[4,5]:[0,1,2,3],w=ids.map(i=>P[i][1]*(i?m:1));let r=Math.random()*w.reduce((a,b)=>a+b);for(let k=0;k<ids.length;k++){r-=w[k];if(r<=0)return P[ids[k]][0]}return P[ids[0]][0]}
 let lastArea=-1;const VX=120,INK='#4a2f22',vis=()=>{const a=[];let nx=false;for(let i=0;i<N;i++){if(unlocked(i))a.push(i);else if(i<MAIN&&!nx){a.push(i);nx=true}}return a},gatePos=i=>{const k=Math.max(0,vis().indexOf(i));return[k%2?156:84,122+Math.floor(k/2)*56]},villageH=()=>Math.max((typeof VH=='number'&&VH||470)-44,122+Math.floor((vis().length-1)/2)*56+(vis().length>6?200:96));
@@ -98,9 +104,7 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;update(dt);gt-
 setInterval(()=>{if(S.it.safe)S.money+=income(S.it.safe);head();refresh();save()},1000);
 function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*VW/r.width+cam.x,(e.clientY-r.top)*VH/r.height+cam.y]}
 function walk(x,y){me.target=null;me.tx=Math.max(12,Math.min(W-12,x));me.ty=Math.max(24,Math.min(H-12,y))}
-cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e);
- if(area<0&&x>82&&x<158&&y>14&&y<64){if(S.tabs.proc)openSheet('proc');else toast('세 번째 밭이 열리면 쓸 수 있어요');return}
- let best=null,bd=28;for(const o of objs){if(o.dead)continue;const d=Math.hypot(o.x-x,o.y-(o.type=='crop'?22:o.type=='boss'?12:o.type=='chest'?5:0)-y)-(o.type=='boss'?18:o.type=='gate'?6:0);if(d<bd){bd=d;best=o}}
+cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e); let best=null,bd=28;for(const o of objs){if(o.dead)continue;const d=Math.hypot(o.x-x,o.y-(o.type=='crop'?22:o.type=='boss'?12:o.type=='chest'?5:0)-y)-(o.type=='boss'?18:o.type=='gate'?6:o.type=='store'?22:0);if(d<bd){bd=d;best=o}}
  if(best)me.target=best;else{drag=true;walk(x,y);cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{if(drag)walk(...pt(e))});
 ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=false));
@@ -520,7 +524,7 @@ function uncle(){const x=sam.x,y=sam.y,far=Math.hypot((sam.t?sam.t.x:me.x)-x,(sa
 function pony(x,y,f,m){const t=performance.now(),s=m?Math.sin(t/90)*2.4:0,g=SG;shadow(x,y+1,10);g.save();g.translate(x,y);g.scale(f*.74,.74);g.lineCap='round';
  for(const [a,d] of [[-7,s],[-3,-s],[4,-s],[8,s]])ln(g,a<0?'#8a5434':'#a4683e',2.8,[a,-9,a+d,-1]);ln(g,'#5a3222',4.4,[-10,-14,-16,-12,-14,-4]);orb(g,0,-12,11.5,7.4,'#c88250',.55);ln(g,'#c88250',6.6,[6,-14,10,-18,11,-21]);orb(g,13,-22,6,5.6,'#d08c58',.5);orb(g,17,-20,3.8,3.2,'#eab88c',.4);ln(g,'#5a3222',3.6,[10,-28,5,-23,5,-15]);poly(g,'#b87448',[[10,-26],[12,-32],[14.5,-26.5]]);el(g,14.6,-23,1,1.4,'#2c1c20');el(g,15,-23.5,.4,.4,'#fff');g.restore()}
 function piggy(x,y,f,m){const t=performance.now(),s=m?Math.sin(t/80)*1.6:0,g=SG;shadow(x,y+1,7);g.save();g.translate(x,y);g.scale(f*.78,.78);for(const [a,d] of [[-5,s],[-1,-s],[3,s],[6,-s]])ln(g,'#3a3444',2.6,[a,-5,a+d*.5,-1]);orb(g,0,-8,9,6.6,'#575064',.55);orb(g,7,-10,5.4,5,'#625a70',.5);poly(g,'#625a70',[[3,-13],[3.5,-18],[8,-14.5]]);orb(g,11,-9,2.8,2.4,'#f4a4b4',.35);el(g,10.4,-9,.45,.7,'#8a4458');el(g,12,-9,.45,.7,'#8a4458');el(g,8,-12,.9,1.2,'#191420');el(g,8.3,-12.4,.35,.35,'#fff');g.strokeStyle='#625a70';g.lineWidth=1;g.beginPath();g.arc(-10,-10,2,0,5);g.stroke();g.restore()}
-function helpers(){const f=me.face<0?-1:1,m=movingMe();if(area>=0&&S.pet.horse)inked(me.x-f*21,me.y+1,()=>pony(me.x-f*21,me.y+1,f,m));if(area>=0&&S.pet.pig)inked(me.x+f*19,me.y+9,()=>piggy(me.x+f*19,me.y+9,f,m))}
+function petDraw(k){const p=PETPOS[k];inked(p.x,p.y+1,()=>(k=='horse'?pony:piggy)(p.x,p.y+1,p.f,p.m))}
 
 /* bosses */
 const TINT={7:'#38b0a0',8:'#e8764a',9:'#d84a60',10:'#6aa04a',13:'#e8b058',15:'#8270e0'};
@@ -568,7 +572,7 @@ function ambience(){const t=performance.now(),D=area<0?'village':TH[area].deco;
 function sceneDraw(){X.setTransform(SC,0,0,SC,0,0);X.lineCap=X.lineJoin='round';
  cam.x=boss||area<0?0:Math.max(-96,Math.min(W-VW+34,me.x-VW/2));const lo=area<0?-40:-52,hi=H-VH+(boss?82:128);cam.y=hi<=lo?(H-VH)/2:Math.max(lo,Math.min(hi,me.y-VH*(boss?.52:.45)));
  const g0=bgSheet();outside();X.save();const q=quake?Math.random()*6-3:0;X.translate(q-cam.x,-q-cam.y);ground();drawHaz();
- const list=objs.map(o=>[o.y,()=>draw(o)]);list.push([me.y,()=>{helpers();person()}]);if(S.pet.sam&&area>=0)list.push([sam.y,uncle]);if(area<0)list.push([54,()=>{house(120,50);text('귤 창고',120,19,'#fff')}]);
+ const list=objs.map(o=>[o.y,()=>draw(o)]);list.push([me.y,person]);if(area>=0)for(const k of ['horse','pig'])if(S.pet[k])list.push([PETPOS[k].y,()=>petDraw(k)]);if(S.pet.sam&&area>=0)list.push([sam.y,uncle]);if(area<0)list.push([54,()=>{house(120,50);text('귤 창고',120,19,'#fff')}]);
  list.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());
  for(const p of bits){if(p.f!=null)fruit(p.f,p.x,p.y,3);else if(p.c=='#3f9a48')el(X,p.x,p.y,2.4,1.2,'#7cd06a',p.x);else spark(p.x,p.y,1.5,p.c)}
  later_.splice(0).forEach(f=>f());for(const p of pops)popText(p);X.restore();
@@ -611,9 +615,9 @@ const clampX=x=>Math.max(16,Math.min(W-16,x)),clampY=y=>Math.max(40,Math.min(H-1
 function go(a,f){const isBoss=a>=0&&a!=TOWER&&f>=FLOORS;W=a<0||isBoss?240:480;H=a<0?villageH():isBoss?Math.max(330,(VH||0)-82):640;BG.key='';
  area=a;floor=f;objs=[];got=0;boss=null;pops=[];bits=[];me.target=null;combo=0;haz=[];queue=[];atk='';php=100;inv=0;
  const from=lastArea;lastArea=a<0?from:a;
- me.x=me.tx=a<0?VX:W/2;me.y=me.ty=a<0?(from>=0&&from<N?gatePos(from)[1]+26:96):isBoss?270:H-40;sam.x=me.x-22;sam.y=me.y;sam.t=null;
+ me.x=me.tx=a<0?VX:W/2;me.y=me.ty=a<0?(from>=0&&from<N?gatePos(from)[1]+26:96):isBoss?270:H-40;sam.x=me.x-22;sam.y=me.y;sam.t=null;petsPlace();
  if(a>=0&&a<N&&f>S.lift[a])S.lift[a]=Math.min(f,FLOORS);
- if(a<0){for(const i of vis()){const [x,y]=gatePos(i);objs.push({type:'gate',x,y,to:i})}}
+ if(a<0){for(const i of vis()){const [x,y]=gatePos(i);objs.push({type:'gate',x,y,to:i})}objs.push({type:'store',x:120,y:56})}
  else if(!isBoss){for(let r=0;r<9;r++)for(let c=0;c<7;c++){const x=45+c*65+Math.random()*18-9,y=82+r*65+Math.random()*14-7;if(Math.random()<.12||x>W-28||y>H-24||Math.abs(x-W/2)<46&&y>H-110)continue;objs.push(crop({type:'crop',x,y}))}}
  else{boss={type:'boss',x:120,y:120,hp:AREA[a].hp,max:AREA[a].hp,t:100,dir:1,stun:0,cd:1.6,pi:0,charge:null};objs=[boss];sfx.boom()}
  head();render();if(isBoss){atk=`${AREA[a].boss} 등장`;atkT=1.5;$('toast').classList.remove('on')}else $('toast').classList.remove('on')}
@@ -639,8 +643,9 @@ function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')
  head();save()}
 function arrive(o){if(o.type=='gate'){if(unlocked(o.to))go(o.to,0);else{toast(o.to<MAIN?`${AREA[o.to-1].boss}부터 이겨야 열려요`:`숨은 밭 조건: ${HID[o.to-MAIN].t}`);me.target=null}}
  else if(o.type=='next'){if(area==TOWER){S.best=Math.max(S.best,floor+1);if((floor+1)%5==0){S.seed+=10;toast('5층 돌파! 귤씨 +10')}}go(area,floor+1);save()}
- else if(o.type=='chest')openChest(o)}
-function nearest(){let best=null,bd=1e9;for(const o of objs){if(o.type=='gate'||o.dead)continue;if(o.type=='next'||o.type=='chest')return o;const d=Math.hypot(o.x-me.x,o.y-me.y);if(d<bd){bd=d;best=o}}return best}
+ else if(o.type=='chest')openChest(o)
+ else if(o.type=='store'){me.target=null;if(S.tabs.proc)openSheet('proc');else toast('세 번째 밭이 열리면 쓸 수 있어요')}}
+function nearest(){let best=null,bd=1e9;for(const o of objs){if(o.type=='gate'||o.type=='store'||o.dead)continue;if(o.type=='next'||o.type=='chest')return o;const d=Math.hypot(o.x-me.x,o.y-me.y);if(d<bd){bd=d;best=o}}return best}
 
 /* boss attacks: each boss shape repeats a fixed order */
 const warnT=()=>Math.max(.75,1.15-area*.025);
@@ -677,6 +682,7 @@ function updateWorld(dt){
  comboT-=dt;if(comboT<=0)combo=0;quake=Math.max(0,quake-dt);flash=Math.max(0,flash-dt);wave=Math.max(0,wave-dt);atkT-=dt;hurtT-=dt;
  
  if(area>=0&&!boss){chestT-=dt*(1+S.pet.pig*.15);if(chestT<=0){chestT=35+Math.random()*30;if(!objs.some(o=>o.type=='chest')){objs.push({type:'chest',x:clampX(me.x+Math.random()*180-90),y:clampY(me.y+Math.random()*180-90)});toast('보물 상자가 나타났어요!');sfx.buy()}}}
+ petsUpdate(dt);
  if(S.pet.sam&&area>=0){sam.cd-=dt;if(!sam.t||sam.t.dead||!objs.includes(sam.t)||Math.hypot(sam.t.x-me.x,sam.t.y-me.y)>130){const c=objs.filter(o=>(o.type=='crop'&&!o.dead&&o!=me.target&&Math.hypot(o.x-me.x,o.y-me.y)<100)||o.type=='boss');c.sort((a,b)=>Math.hypot(a.x-sam.x,a.y-sam.y)-Math.hypot(b.x-sam.x,b.y-sam.y));sam.t=c[0]||null}
   const t=sam.t,gx=t?t.x+(t.type=='boss'?-24:-13):me.x-22,gy=t?t.y+(t.type=='boss'?14:5):me.y,d=Math.hypot(gx-sam.x,gy-sam.y);
   if(d>2){const m=Math.min(d,(d>150?200:60)*dt);sam.x+=(gx-sam.x)/d*m;sam.y+=(gy-sam.y)/d*m}else if(t&&sam.cd<=0){sam.cd=.9;hit(t,dmg()*(S.pet.sam*.03+.07),true)}}
@@ -690,7 +696,7 @@ function updateWorld(dt){
  const dx=gx-me.x,dy=gy-me.y,d=Math.hypot(dx,dy),sp=(boss?110:100)*(1+S.pet.horse*.08)*dt;
  if(d>reach){const m=Math.min(sp,d);me.x+=dx/d*m;me.y+=dy/d*m;me.walk+=dt;if(Math.abs(dx)>1)me.face=dx>0?1:-1;if(m==d){me.x=gx;me.y=gy}if(t){me.tx=me.x;me.ty=me.y}}
  else if(t){me.tx=me.x;me.ty=me.y;me.face=t.x>=me.x?1:-1;
-  if(t.type=='gate'||t.type=='next'||t.type=='chest')arrive(t);else if(me.cd<=0){me.cd=swing();me.swing=Math.min(.14,me.cd*.7);hit(t,dmg())}}
+  if(t.type=='gate'||t.type=='next'||t.type=='chest'||t.type=='store')arrive(t);else if(me.cd<=0){me.cd=swing();me.swing=Math.min(.14,me.cd*.7);hit(t,dmg())}}
  else{me.tx=me.x;me.ty=me.y}
  bits=bits.filter(p=>(p.a-=dt)>0);for(const p of bits){p.vy+=240*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
  pops=pops.filter(p=>(p.a-=dt)>0);for(const p of pops)p.y-=20*dt;
@@ -765,7 +771,9 @@ let urep=null;const ustop=()=>{clearTimeout(urep);urep=null};
 $('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고의 가위예요':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈이 부족해요');return}
  if(k!='cut'){const tick=()=>{if(n++>200||!hudBuy(k))return ustop();urep=setTimeout(tick,Math.max(55,140-n*6))};urep=setTimeout(tick,420)}});
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,ustop));$('rows').addEventListener('contextmenu',e=>e.preventDefault());
-const menu=v=>{$('menu').hidden=!v;opened=v;if(v){stopRep();ustop();drag=false;guide()}};
+/* menu pop-in: stagger only the visible buttons, from the one nearest the menu button upward */
+const menuStagger=()=>[...$('menu').querySelectorAll('.extra button,nav button')].filter(b=>b.offsetParent).reverse().forEach((b,i)=>b.style.setProperty('--d',i*.022+'s'));
+const menu=v=>{$('menu').hidden=!v;if(v)menuStagger();opened=v;if(v){stopRep();ustop();drag=false;guide()}};
 $('menubtn').onclick=()=>menu(true);
 $('menu').addEventListener('click',e=>{if(e.target==$('menu'))menu(false);else{const b=e.target.closest('button');if(b&&b.id!='snd'&&b.id!='bgm'){$('menu').hidden=true;if(!b.dataset.tab)opened=false}}});
 
