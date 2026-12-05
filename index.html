@@ -81,8 +81,8 @@ header{justify-content:center}
 .cash i{width:15px;height:15px;border-radius:50%;border:2px solid #1d2429;background:radial-gradient(circle at 35% 30%,#fff0a8,#ffb820 60%,#d87800)}
 .cash i.s{background:radial-gradient(circle at 35% 30%,#fff,#b8e878 55%,#6aa838);border-radius:50% 50% 50% 50%/62% 62% 40% 40%}
 #side{right:10px;gap:10px}
-#side .big{position:relative;width:66px;height:66px;color:#fff;font-size:12px;font-weight:900;line-height:1.2;padding:2px;word-break:keep-all;text-shadow:0 1px 2px #1d2429,0 0 3px #1d2429}
-#side #ult{background:linear-gradient(#ffb340,#f2701c)}#side #ult:disabled{background:linear-gradient(#8d8a96,#6e6b78)}
+.big{position:relative;width:66px;height:66px;color:#fff;font-size:12px;font-weight:900;line-height:1.2;padding:2px;word-break:keep-all;text-shadow:0 1px 2px #1d2429,0 0 3px #1d2429}
+#ult{background:linear-gradient(#ffb340,#f2701c)}#ult:disabled{background:linear-gradient(#8d8a96,#6e6b78)}
 #side #menubtn{font-size:20px;letter-spacing:1px}
 #menubtn.new::after{content:'';position:absolute;top:3px;right:3px;width:11px;height:11px;border-radius:50%;background:#ff3d5a;border:2px solid #fff}
 #menu{position:absolute;inset:0;z-index:8;background:rgba(32,22,48,.35)}
@@ -122,10 +122,10 @@ header{top:calc(8px + env(safe-area-inset-top))}
 .cash{background:var(--paper);border-radius:99px;padding:3px 11px 3px 6px;font-size:13px;box-shadow:var(--drop)}.cash.bump{animation:bump .22s}
 .cash i{border-color:var(--ink);width:16px;height:16px}
 #side{align-items:center;right:9px;bottom:calc(9px + env(safe-area-inset-bottom))}
-#side .big{border:3px solid var(--ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),var(--drop);text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink),0 -1px 0 var(--ink)}
-#side .big:active{transform:translateY(2px)}
-#side #ult{width:74px;height:74px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 28%,#ffd272,#ff8a1f 55%,#e8620a)}
-#side #ult:disabled{background:conic-gradient(rgba(40,24,16,.55) calc(var(--cd,0)*360deg),transparent 0),#b9a58c}
+.big{border:3px solid var(--ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),var(--drop);text-shadow:0 1px 0 var(--ink),1px 0 0 var(--ink),-1px 0 0 var(--ink),0 -1px 0 var(--ink)}
+.big:active{transform:translateY(2px)}
+#ult{width:74px;height:74px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 28%,#ffd272,#ff8a1f 55%,#e8620a)}
+#ult:disabled{background:conic-gradient(rgba(40,24,16,.55) calc(var(--cd,0)*360deg),transparent 0),#b9a58c}
 #side #menubtn{width:60px;height:60px;border-radius:18px;background:var(--paper);display:grid;grid-template-columns:repeat(2,15px);grid-template-rows:repeat(2,15px);gap:4px;place-content:center;font-size:0;box-shadow:var(--drop)}
 #menubtn s{border-radius:5px;background:var(--tan);border:2px solid var(--ink)}#menubtn s:nth-child(2){background:var(--leaf)}#menubtn s:nth-child(3){background:#6ac0e8}#menubtn s:nth-child(4){background:#ffd23a}
 #menu,#sheet{background:rgba(52,32,20,.5)}
@@ -173,7 +173,7 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 .ur span{font-size:9.5px;line-height:1.25;white-space:nowrap}.ur b{font-size:9.5px}.ur em{font-size:10px}.ur small{font-size:9px}
 .cash{font-size:11px;padding:2px 9px 2px 4px;border-width:2px;box-shadow:0 2px 0 rgba(74,47,34,.38)}.cash i{width:12px;height:12px}
 #side{right:7px;gap:7px;bottom:calc(7px + env(safe-area-inset-bottom))}
-#side #ult{width:54px;height:54px;font-size:9.5px;border-width:2.5px;line-height:1.2;padding:2px}
+#ult{width:54px;height:54px;font-size:9.5px;border-width:2.5px;line-height:1.2;padding:2px}
 #side #menubtn{width:42px;height:42px;border-radius:13px;border-width:2.5px;grid-template-columns:repeat(2,11px);grid-template-rows:repeat(2,11px);gap:3px;padding:0}#menubtn s{border-width:1.5px;border-radius:3.5px}
 #menu{background:rgba(52,32,20,.28)}
 #mbox{left:auto;right:7px;top:auto;margin:0;bottom:calc(55px + env(safe-area-inset-bottom));width:104px;background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:4px;animation:none}
@@ -192,6 +192,9 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 #app:has(#menu:not([hidden])) #ult{visibility:hidden}
 #trans{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:auto}#trans[hidden]{display:none}
 #banner.boss.mini #bttl{font-size:17px}
+/* v18: 필살기 버튼은 화면 중앙 아래 */
+#ult{position:absolute;z-index:2;left:50%;right:auto;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom))}
+#ult:active{transform:translateX(-50%) translateY(2px)}
 </style>
 </head>
 <body>
@@ -211,7 +214,7 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 <button class="ur" data-u="spd"><i class="sq"><svg viewBox="0 0 32 32"><path d="M19 3L7 18h8l-3 11 13-17h-8z" fill="#ffe04a" stroke="#1d2429" stroke-width="1.8" stroke-linejoin="round"/></svg></i><span><b></b><em></em></span></button>
 <button class="ur" data-u="skl"><i class="sq"><svg viewBox="0 0 32 32"><circle cx="15" cy="18" r="10" fill="#ffb82a" stroke="#1d2429" stroke-width="1.8"/><circle cx="15" cy="18" r="6" fill="#ffe27a"/><path d="M24 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="#1d2429" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button></div>
 <div class="cash"><i class="c"></i><span id="money"></span></div><div class="cash"><i class="s"></i><span id="seed"></span></div></div>
-<div id="side"><button class="sq big" id="ult">필살기</button><button class="sq big" id="menubtn" aria-label="메뉴"><s></s><s></s><s></s><s></s></button></div>
+<button class="sq big" id="ult">필살기</button><div id="side"><button class="sq big" id="menubtn" aria-label="메뉴"><s></s><s></s><s></s><s></s></button></div>
 <div id="menu" hidden><div id="mbox"><div class="extra"><button id="home">마을로</button><button id="snd"></button><button id="bgm"></button></div><nav>
 <button data-tab="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>지도</button>
 <button data-tab="up"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6M5 21h14"/></svg>강화</button>
@@ -291,7 +294,7 @@ const me={x:120,y:260,tx:120,ty:260,target:null,cd:0,swing:0,face:1,walk:0};
 let area=-1,floor=0,objs=[],got=0,boss=null,pops=[],bits=[],ult=0,drag=false,combo=0,comboT=0,quake=0,flash=0,chestT=20,wave=0;
 const sam={x:100,y:280,cd:0,t:null};
 const NEED=12,fm=f=>area==TOWER?Math.pow(1.3,f):1+.3*Math.min(f,4);
-function roll(){const P=M[area].pool,m=(1+S.it.glove*.25)*(1+opt('rare')/100),w=P.map((p,i)=>i?p[1]*m:p[1]);let r=Math.random()*w.reduce((a,b)=>a+b);for(let i=0;i<P.length;i++){r-=w[i];if(r<=0)return P[i][0]}return P[0][0]}
+function roll(){const P=M[area].pool,m=(1+S.it.glove*.25)*(1+opt('rare')/100),fk=1+Math.min(floor,10)*.45,w=P.map((p,i)=>i?p[1]*m*Math.pow(fk,i):p[1]);let r=Math.random()*w.reduce((a,b)=>a+b);for(let i=0;i<P.length;i++){r-=w[i];if(r<=0)return P[i][0]}return P[0][0]}
 let lastArea=-1;const VX=120,INK='#4a2f22',vis=()=>{const a=[];let nx=false;for(let i=0;i<N;i++){if(unlocked(i))a.push(i);else if(i<MAIN&&!nx){a.push(i);nx=true}}return a},gatePos=i=>{const k=Math.max(0,vis().indexOf(i));return[k%2?156:84,122+Math.floor(k/2)*56]},villageH=()=>Math.max((typeof VH=='number'&&VH||470)-44,122+Math.floor((vis().length-1)/2)*56+(vis().length>6?200:96));
 function crop(o){const v=roll();o.v=v;o.gold=Math.random()<(wx==3?.075:.025);o.max=o.hp=Math.ceil(Math.pow(V[v].p/100,1.5)*(area==0?4.6:6.4)*fm(floor)*(wx==2?1.4:1)*(o.gold?4:1));o.dead=0;return o}
 function go(a,f){H=a<0?580:330;area=a;floor=f;objs=[];got=0;boss=null;pops=[];bits=[];me.target=null;combo=0;
