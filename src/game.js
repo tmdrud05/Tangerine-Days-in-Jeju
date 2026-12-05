@@ -75,10 +75,7 @@ if(!S.cutm){S.cut=Math.max(S.cut,...(S.shears||[]).map(x=>x.g*2),0);S.shears=[];
 S.lift=Array.from({length:16},(_,i)=>(S.lift||[])[i]||(S.badge[i]?5:0));
 if(S.tut==0&&(total()>3||S.re>0||S.badge.some(b=>b)))S.tut=3;
 let AC;
-function tone(f,t=.07,type='square',vol=.05,to,delay=0){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();
- const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}}
-const sfx={chop:()=>tone(150+Math.random()*40,.05,'square',.03,70),pop:c=>tone(420+Math.min(c,30)*22,.1,'triangle',.09,900+c*20),
- gold:()=>[660,880,1100,1320].forEach((f,i)=>tone(f,.12,'square',.05,null,i*.07)),boom:()=>tone(220,.4,'sawtooth',.09,40),buy:()=>{tone(520,.07);tone(780,.1,'square',.05,null,.07)}};
+const sfx={};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const QS=[{k:'h',n:'귤나무 100그루 수확',need:100,seed:15},{k:'b',n:'보스 2번 이기기',need:2,seed:20},{k:'g',n:'황금 나무·보물 상자 3번',need:3,seed:15}];
 function daily(){const t=today();if(S.day==t&&S.q)return null;const y=new Date(Date.now()-864e5);S.streak=S.day==`${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`?S.streak+1:1;S.day=t;S.q={h:0,b:0,g:0,got:{}};const n=5+Math.min(7,S.streak)*2;S.seed+=n;return`${S.streak}일째 접속! 귤씨 +${n}`}
@@ -819,29 +816,10 @@ const marimba=(bus,f,at=0,v=.13)=>{voice(bus,f,{t:.32,v,at});voice(bus,f*3.93,{t
 const bell=(bus,f,at=0,v=.07)=>{voice(bus,f,{t:.55,v,at});voice(bus,f*2.76,{t:.3,v:v*.3,at})};
 const note=s=>523.25*Math.pow(2,s/12),PENTA=[0,2,4,7,9,12,14,16,19,21,24];
 const LAST={};const play=(k,gap,fn)=>{if(S.mute)return;const m=audio();if(!m)return;smpLoad();const n=performance.now();if(n-(LAST[k]||0)<gap)return;LAST[k]=n;try{fn(m.fx)}catch(e){}};
-Object.assign(sfx,{
- chop:()=>play('chop',70,b=>{hiss(b,{t:.045,v:.2,f:5200+Math.random()*900,q:2.5});hiss(b,{t:.035,v:.12,f:3600,q:3,at:.035});voice(b,190+Math.random()*30,{t:.07,v:.07,to:90,type:'triangle'})}),
- pop:c=>play('pop',45,b=>{const s=PENTA[Math.min(PENTA.length-1,(c||1)-1)%PENTA.length];marimba(b,note(s),0,.14);marimba(b,note(s+12),.055,.06);hiss(b,{t:.12,v:.06,f:1400,q:.7})}),
- coin:()=>play('coin',70,b=>{bell(b,note(19+Math.random()*.3),0,.028)}),
- gold:()=>play('gold',200,b=>[0,4,7,12,16,19].forEach((s,i)=>bell(b,note(s+12),i*.065,.075))),
- boom:()=>play('boom',120,b=>{voice(b,150,{t:.5,v:.3,to:42});hiss(b,{t:.45,v:.18,f:900,to:120,type:'lowpass'})}),
- buy:()=>play('buy',55,b=>{marimba(b,note(7),0,.12);marimba(b,note(14),.06,.1)}),
- shear:()=>play('shear',200,b=>{hiss(b,{t:.09,v:.26,f:6800,q:4});hiss(b,{t:.09,v:.26,f:5600,q:4,at:.13});[0,7,12,16,19,24].forEach((s,i)=>{marimba(b,note(s),.26+i*.075,.13);bell(b,note(s+12),.26+i*.075,.04)})}),
- click:()=>play('click',60,b=>voice(b,880,{t:.05,v:.07,to:620,type:'triangle'})),
- open:()=>play('open',100,b=>{hiss(b,{t:.16,v:.07,f:600,to:2600,q:1});marimba(b,note(4),.02,.06)}),
- deny:()=>play('deny',180,b=>{voice(b,220,{t:.1,v:.1,type:'triangle'});voice(b,175,{t:.14,v:.1,type:'triangle',at:.09})}),
- warn:()=>play('warn',200,b=>{voice(b,392,{t:.12,v:.09,type:'square'});voice(b,523,{t:.18,v:.09,type:'square',at:.13})}),
- slam:()=>play('slam',90,b=>{voice(b,110,{t:.22,v:.24,to:45});hiss(b,{t:.18,v:.14,f:500,type:'lowpass'})}),
- hurt:()=>play('hurt',150,b=>{voice(b,330,{t:.25,v:.18,to:110,type:'sawtooth'});hiss(b,{t:.1,v:.15,f:1200})}),
- hole:()=>play('hole',300,b=>{hiss(b,{t:.6,v:.1,f:300,to:3000,q:3});[0,7,12,19].forEach((s,i)=>bell(b,note(s),.1+i*.1,.07))}),
- down:()=>play('down',200,b=>{hiss(b,{t:.35,v:.12,f:2400,to:260,q:1.4});voice(b,520,{t:.3,v:.07,to:180})}),
- win:()=>play('win',500,b=>{[[0,0],[4,.12],[7,.24],[12,.36],[7,.54],[12,.66],[16,.78]].forEach(([s,t])=>{marimba(b,note(s),t,.16);voice(b,note(s-12),{t:.3,v:.07,at:t,type:'triangle'})});[12,16,19,24].forEach(s=>bell(b,note(s),.95,.06))}),
- lose:()=>play('lose',500,b=>[7,4,0,-5].forEach((s,i)=>voice(b,note(s-12),{t:.4,v:.13,at:i*.2,type:'triangle'})))});
-tone=function(){};
-/* recorded UI sounds replace the synth ones once decoded (synth stays as fallback) */
-const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.6,200],deny:[.45,180],hurt:[.45,150],lose:[.6,500],win:[.6,500]};let smpState=0;
+/* all sound effects are recorded samples (src/snd.js); rate varies pitch */
+const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.6,200],deny:[.45,180],hurt:[.45,150],lose:[.6,500],win:[.6,500],chop:[.5,70,()=>.92+Math.random()*.2],pop:[.5,45,c=>Math.pow(2,PENTA[Math.min(5,(c||1)-1)]/12)],shear:[.7,200],boom:[.8,120],slam:[.8,90],hole:[.6,300],down:[.6,200],warn:[.4,200]};let smpState=0;
 function smpLoad(){if(smpState||!AC)return;smpState=1;for(const k in SND)try{const s=atob(SND[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);AC.decodeAudioData(u.buffer,b=>{SB[k]=b},()=>{})}catch(e){}}
-for(const k in SMP){const syn=sfx[k],[g,gap]=SMP[k];sfx[k]=(...a)=>{if(!SB[k])return syn(...a);play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];gn.gain.value=g;s.connect(gn);gn.connect(b);s.start()})}}
+for(const k in SMP){const [g,gap,rt]=SMP[k];sfx[k]=a=>{if(!SB[k])return;play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];if(rt)s.playbackRate.value=rt(a);gn.gain.value=g;s.connect(gn);gn.connect(b);s.start()})}}
 /* soundtrack: gentle pentatonic loop in the fields, quicker minor loop for bosses */
 const TUNES={calm:{bpm:92,mel:[7,-1,9,7,4,-1,2,-1, 4,-1,7,-1,9,12,9,-1, 12,-1,14,12,9,-1,7,-1, 4,7,4,2,0,-1,-1,-1],bass:[0,-3,-7,-5],pad:[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]]},
  sea:{bpm:76,mel:[12,-1,-1,9,-1,7,-1,-1, 4,-1,7,-1,-1,-1,2,-1, 9,-1,-1,7,-1,4,-1,-1, 2,-1,4,-1,0,-1,-1,-1],bass:[-7,-3,-5,0],pad:[[-7,-3,0],[-3,0,4],[-5,-1,2],[0,4,7]]},
