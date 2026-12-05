@@ -236,6 +236,19 @@ html,body,button,input,select,textarea{font-family:var(--font)}
 #tbg{position:absolute;inset:0;width:100%;height:100%;z-index:0}#splash .tl{position:relative;z-index:1}
 .tcl{position:absolute;left:0;z-index:0;opacity:.92;pointer-events:none;animation:drift linear infinite}@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(600px)}}
 #thint{position:absolute;bottom:12px;left:0;right:0;text-align:center;z-index:1;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(40,20,0,.7);animation:beat 1.2s infinite;pointer-events:none}#thint[hidden]{display:none}
+/* title polish */
+#splash .tl{display:flex;flex-direction:column;align-items:center;padding-bottom:26px}
+#splash .tl::before{content:'';position:absolute;inset:-30px -34px 38% -34px;background:radial-gradient(closest-side,rgba(255,250,235,.7),rgba(255,250,235,0));z-index:-1;pointer-events:none}
+#sfruit{width:98px;height:110px;margin-bottom:-6px;position:relative;z-index:1}
+#splash .logo{display:flex;flex-direction:column;align-items:center}
+#splash .logo small{font-size:20px;font-weight:900;letter-spacing:3px;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink);margin:0 0 -6px}
+#splash .logo b{display:block;margin:0;font-size:64px;line-height:1.12;font-weight:900;letter-spacing:3px;color:transparent;background:linear-gradient(#ffe27a,#ffa21f 52%,#f06a0c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(0 7px 0 rgba(74,47,34,.45))}
+#splash .logo span{margin-top:8px;font-size:12px;padding:3px 16px;letter-spacing:.4px}
+#tmenu{width:min(262px,76vw);margin-top:20px;padding:15px 15px 11px;gap:9px;background:rgba(255,246,226,.93);border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink),0 16px 30px rgba(40,25,10,.32);animation:tpop .5s cubic-bezier(.2,1.6,.4,1) 2s backwards}
+#tmenu button{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 0;font-size:17px;background:#fff;box-shadow:0 3px 0 var(--ink);animation-delay:calc(2.2s + var(--i)*.13s)}
+#tmenu button svg{width:18px;height:18px;flex:none}
+#tmenu button.pri{background:linear-gradient(#ffb23c,#f87a14);color:#fff;text-shadow:0 1px 0 rgba(74,47,34,.55)}
+#tmenu button:disabled{background:#efe3cc;color:#a28d76;box-shadow:0 3px 0 rgba(74,47,34,.4);opacity:1}
 </style>
 </head>
 <body>
@@ -252,7 +265,7 @@ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!doc
 <div id="iris"></div>
 <canvas id="trans" hidden></canvas>
 <button id="goal" hidden><b></b><span id="goaltx"></span><i id="goalgo"></i></button>
-<div id="splash"><canvas id="tbg"></canvas><div class="tl"><img id="sfruit" alt=""><b>제주도에서 귤따기</b><span>Tangerine Days in Jeju</span><div id="tmenu"><button data-m="new" style="--i:0">새게임</button><button data-m="cont" id="cont" style="--i:1">이어하기</button><button data-m="set" style="--i:2">설정</button><button data-m="cred" style="--i:3">크레딧</button></div></div><div id="tmodal" hidden><div class="tbox"></div></div><div id="thint" hidden>화면을 터치하면 음악이 나와요</div><i id="blk"></i></div>
+<div id="splash"><canvas id="tbg"></canvas><div class="tl"><img id="sfruit" alt=""><div class="logo"><small>제주도에서</small><b>귤따기</b><span>Tangerine Days in Jeju</span></div><div id="tmenu"><button data-m="new" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>새게임</button><button data-m="cont" id="cont" style="--i:1"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>이어하기</button><button data-m="set" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>설정</button><button data-m="cred" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5 5.4.7-4 3.7 1 5.4L12 16l-4.8 2.8 1-5.4-4-3.7 5.4-.7z"/></svg>크레딧</button></div></div><div id="tmodal" hidden><div class="tbox"></div></div><div id="thint" hidden>화면을 터치하면 음악이 나와요</div><i id="blk"></i></div>
 <div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>

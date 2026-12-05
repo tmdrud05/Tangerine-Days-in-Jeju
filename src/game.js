@@ -983,6 +983,7 @@ function titleBg(){const c=$('tbg'),sp=$('splash'),W=sp.clientWidth||390,H=sp.cl
  const har=(x,y,s)=>{orb(g,x,y-14*s,12*s,13*s,'#8a8a94',.5);orb(g,x,y-34*s,10*s,10*s,'#9d9da8',.5);el(g,x,y-41*s,15*s,3.4*s,'#6c6c76');orb(g,x,y-46*s,8*s,6*s,'#7a7a84',.5);el(g,x-3.6*s,y-34*s,1.5*s,2*s,'#26262c');el(g,x+3.6*s,y-34*s,1.5*s,2*s,'#26262c');el(g,x,y-29*s,3.6*s,2*s,'#74747e');ln(g,'#7a7a84',4*s,[x-10*s,y-20*s,x-4*s,y-8*s]);ln(g,'#7a7a84',4*s,[x+10*s,y-20*s,x+4*s,y-8*s])};
  har(W*.1,H*.985,1.5);har(W*.9,H*.985,1.5);
  for(let i=0;i<70;i++){const x=rn()<.5?rn()*W*.28:W*(.72+rn()*.28),y=H*(.9+rn()*.1);el(g,x,y,2,2,'#ffe34d')}
+ g.fillStyle=lg(H*.55,H,'rgba(20,50,20,0)','rgba(20,40,20,.34)');g.fillRect(0,H*.55,W,H*.45);g.fillStyle=lg(0,H*.3,'rgba(30,70,120,.16)','rgba(30,70,120,0)');g.fillRect(0,0,W,H*.3);
  // clouds that drift
  for(const e of sp.querySelectorAll('.tcl'))e.remove();const cc=document.createElement('canvas');cc.width=240;cc.height=90;const cg=cc.getContext('2d');for(const [x,y,r] of [[70,52,32],[110,40,40],[150,52,34],[100,60,34],[185,58,26]])el(cg,x,y,r,r*.62,'rgba(255,255,255,.95)');const u=cc.toDataURL();
  [[.08,-5,.9],[.2,-38,.7],[.31,-18,1]].forEach(([y,dl,sz])=>{const im=document.createElement('img');im.className='tcl';im.src=u;im.style.cssText=`top:${H*y}px;width:${150*sz}px;animation-delay:${dl}s;animation-duration:${60+sz*30}s`;c.after(im)})}
@@ -992,7 +993,7 @@ const tm=$('tmodal'),tbox=tm.firstElementChild,modal=h=>{tbox.innerHTML=h;tm.hid
 function titleGo(){sfx.open();$('splash').classList.add('off')}
 function newGame(){const keep={mute:S.mute,nobgm:S.nobgm};try{localStorage.removeItem('gyul2');localStorage.removeItem('gyul1')}catch(e){}S=Object.assign(fresh(),keep);ult=0;HAS_SAVE=true;$('splash').classList.add('off');daily();go(-1,0);tabs(true);render();guide();save();sfx.open()}
 const setModal=()=>modal(`<h4>설정</h4><div class="tb col"><button data-x="snd">${S.mute?'효과음 꺼짐':'효과음 켜짐'}</button><button data-x="bgm">${S.nobgm?'음악 꺼짐':'음악 켜짐'}</button><button data-x="no" class="hot">닫기</button></div>`);
-$('cont').disabled=!HAS_SAVE;
+$('cont').disabled=!HAS_SAVE;document.querySelector(`#tmenu [data-m=${HAS_SAVE?'cont':'new'}]`).classList.add('pri');
 $('tmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;audio();sfx.click();const m=b.dataset.m;
  if(m=='cont')titleGo();
  else if(m=='new')HAS_SAVE?modal(`<h4>새로 시작할까요?</h4><p>저장된 게임이 지워져요.</p><div class="tb"><button data-x="no">취소</button><button data-x="yes" class="hot">새로 시작</button></div>`):newGame();
