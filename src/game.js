@@ -463,7 +463,6 @@ function bgSheet(){const key=area+'_'+W+'_'+H;if(BG.key==key)return BG.c;const T
  if(D=='coral')for(let i=0;i<22*n;i++){const x=side(i),y=40+i*11%(H-50),col=['#ff7fa0','#ffab68','#c490ee'][i%3];ln(g,col,3,[x,y,x-1,y-6,x,y-13]);ln(g,col,2.2,[x,y-5,x-5,y-6,x-6,y-11]);ln(g,col,2.2,[x,y-7,x+5,y-8,x+6,y-14]);el(g,x,y+1,6,2,'rgba(20,40,70,.2)')}
  if(D=='wall')for(let y=70;y<H-30;y+=92)for(const x of [20,W-20])drop(hareubang(),x,y+(x>100?36:0),9);
  if(D=='village'){drop(hareubang(),VX-36,74,9);drop(hareubang(),VX+36,74,9)}
- if(D=='house'){el(g,36,54,36,8,'rgba(30,40,60,.18)');put(choga(),36,58)}
  /* low stone fence */
  const sea=D=='sea'||D=='sunrise';
  if(!sea&&D!='falls')for(let x=2;x<W+8;x+=13)put(stoneS(x%5),x,13);
@@ -844,15 +843,21 @@ const TUNES={calm:{bpm:92,mel:[7,-1,9,7,4,-1,2,-1, 4,-1,7,-1,9,12,9,-1, 12,-1,14
  boss:{bpm:138,mel:[9,9,-1,12,9,-1,7,4, 9,9,-1,14,12,-1,9,-1, 5,5,-1,9,5,-1,4,2, 4,4,8,-1,11,8,4,-1],bass:[-3,-3,-7,-8],pad:[[-3,0,4],[-3,0,4],[-7,-3,0],[-8,-4,-1]]}};
 let step=0,nextAt=0,tune='';
 /* soundtrack: recorded tracks in audio/ (title, town, field, boss, event=singer concert); the synth TUNES above only play if a file fails to load */
-const TRK={title:'audio/title.mp3',town:'audio/town.mp3',field:'audio/field.mp3',boss:'audio/boss.mp3',event:'audio/event.mp3'},MV=.5,TE={},CON={on:false};let MFAIL=false,mTry=0;
+const TRK={title:'audio/title.mp3',town:'audio/town.mp3',field:'audio/field.mp3',boss:'audio/boss.mp3',event:'audio/event.mp3'},MV=.5,TE={},CON={on:false};let MFAIL=false,mTry=0,mHeld=false;
 for(const k in TRK){const a=new Audio();a.preload=k=='title'||k=='town'?'auto':'metadata';a.loop=k!='event';a.volume=0;a.src=TRK[k];a.addEventListener('error',()=>{MFAIL=true});TE[k]=a}
 TE.event.addEventListener('ended',()=>concertEnd());
 const musicWant=()=>!$('splash').classList.contains('off')?'title':boss?'boss':CON.on?'event':area<0?'town':'field';
-setInterval(()=>{const want=musicWant(),off=S.nobgm||document.hidden||MFAIL;
+setInterval(()=>{const want=musicWant(),off=S.nobgm||document.hidden||MFAIL||mHeld;
  for(const k in TE){const a=TE[k],tg=!off&&k==want?MV:0;
   if(a.volume<tg)a.volume=Math.min(tg,a.volume+.06);else if(a.volume>tg)a.volume=Math.max(tg,a.volume-.06);
   if(tg>0&&a.paused&&performance.now()>mTry){mTry=performance.now()+800;a.play().catch(()=>{})}
   else if(tg==0&&a.volume==0&&!a.paused)a.pause()}},100);
+/* in-app browsers (Instagram etc.): unlock Web Audio on every kind of gesture (iOS only accepts touchend/click), and stop music as soon as the page is hidden or closed */
+function unlockAudio(){mHeld=false;try{if(navigator.audioSession)navigator.audioSession.type='playback';const m=audio();if(!m)return;if(AC.state!='running')AC.resume();smpLoad();const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}catch(e){}}
+for(const e of ['touchstart','touchend','pointerup','click','keydown'])document.addEventListener(e,unlockAudio,{passive:true,capture:true});
+function musicHold(){mHeld=true;for(const k in TE){TE[k].pause();TE[k].volume=0}try{if(AC&&AC.state=='running')AC.suspend()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicHold();else unlockAudio()});
+addEventListener('pagehide',musicHold);addEventListener('pageshow',()=>{mHeld=false});document.addEventListener('freeze',musicHold);
 function concertStart(){if(S.nobgm){toast('음악을 켜면 공연을 볼 수 있어요');return}
  if(MFAIL){toast('공연 음악을 불러오지 못했어요');return}
  if(CON.on){CON.on=false;TE.event.pause();toast('공연을 멈췄어요');return}
