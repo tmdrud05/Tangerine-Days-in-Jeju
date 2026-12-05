@@ -19,7 +19,7 @@
 - 메뉴 도움말(`helpHtml`)의 숫자는 규칙을 바꾸면 같이 고칠 것.
 - 귤 96종: `FL` 표(모양/껍질/꼭지/색, 정확히 96줄), `drawFruit`. **귤에 얼굴·모자·소품을 붙이지 말 것** (v17b에서 LOOK 캐릭터 층 제거, 모양·무늬·꼭지·색만으로 구분). `expr()`은 보스 부하 전용.
 - 보스: `ATK`(모양별 고정 패턴) + `GIM`(지역별 기믹: mob, counter, homing, wind, safe, orb, dark), HP 66%/34%에서 페이즈 상승.
-- 소리: Web Audio 합성(`sfx`), 배경음악 `TUNES`. 저장: localStorage `gyul2` (사용자 세이브를 임의로 지우지 말 것).
+- 소리: `sfx`는 샘플(`src/snd.js`), 음악은 `audio/`. 저장: localStorage `gyul2` (사용자 세이브를 임의로 지우지 말 것).
 
 ## 사용자 요구사항 (유지)
 - 지역 여러 개, 지역마다 귤 6품종, 품종마다 개성 있는 그래픽
@@ -33,7 +33,7 @@
 ## 추가 시스템 (v19)
 - 가공: `S.fac`(칸·속도 강화), `SLOTS()`, `procTime()`, 오프라인 완성은 `jobsTick()`이 알림. 마을 이웃 NPC `NPCS`는 열린 밭 4·8·12·16개일 때 등장, 도전과제 `S.ach`/`S.stat`(보상 귤씨).
 - 펫 삼춘(`sam`)은 플레이어와 무관하게 화면 밖 나무도 독자적으로 수확. 무한 오름(TOWER)은 `roll()`이 도감에 발견한 귤만 뽑음.
-- 효과음: 전부 `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds + Qvantor Cartoon Sound Effects · 둘 다 CC0) 샘플만 사용. **합성 효과음 금지**(사용자 요구). `SMP` 표에서 이름→게인·간격·음높이 함수. 배경음악 `TUNES`만 합성.
+- 효과음: 전부 `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds + Qvantor Cartoon Sound Effects · 둘 다 CC0) 샘플만 사용. **합성 효과음 금지**(사용자 요구). `SMP` 표에서 이름→게인·간격·음높이 함수. 배경음악은 `audio/*.mp3`(사용자 제작곡: title·town·field·boss·event)를 `<audio>`로 재생(`musicWant()`가 상황별 선택, 페이드). 합성 `TUNES`는 파일 로딩 실패(`MFAIL`) 때만 폴백. 마을의 가수 이건희(`type:'npc',singer`)를 터치하면 공연(`CON`)이 시작되고 event 곡은 공연 전용(끝나면 20분 간격으로 귤씨 +5).
 - 시작 시 sessionStorage로 1회 자동 새로고침 (webdriver 제외).
 
 ## 현재 상태 (v18, 2026-12-05)

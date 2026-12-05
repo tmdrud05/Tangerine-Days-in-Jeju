@@ -32,7 +32,7 @@ let S=fresh();
 try{const o=JSON.parse(localStorage.getItem('gyul2'));
  if(o&&o.st){if(o.ver!=2){const b=Array(16).fill(0);(o.badge||[]).forEach((c,i)=>b[[0,1,2,11,12,13,14][i]]=c);o.badge=b;o.open=Math.min(4,o.open||1);o.ver=2}S=Object.assign(fresh(),o)}
  else{const p=JSON.parse(localStorage.getItem('gyul1'));if(p&&p.lv){S.money=p.money||0;S.dex=p.dex||{};S.open=p.open||1;S.it.glove=Math.min(10,p.lv.glove||0);S.it.boot=Math.min(10,p.lv.boot||0);S.st.pow=1+2*(p.lv.shear||0)}}}catch(e){}
-S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0},S.pet);S.mat=S.mat||{};S.jars=S.jars||[];S.stat=Object.assign({h:0,jack:0,gold:0,rare:0,combo:0,ult:0,proc:0,m:0},S.stat);S.ach=S.ach||{};S.fac=Object.assign({slot:0,spd:0},S.fac);if(S.jar){S.jars.push(S.jar);S.jar=null}if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
+S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0},S.pet);S.mat=S.mat||{};S.jars=S.jars||[];S.stat=Object.assign({h:0,jack:0,gold:0,rare:0,combo:0,ult:0,proc:0,m:0},S.stat);S.ach=S.ach||{};S.conAt=S.conAt||0;S.fac=Object.assign({slot:0,spd:0},S.fac);if(S.jar){S.jars.push(S.jar);S.jar=null}if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
 const MATP=.2,MATN=10,matUnit=i=>V[i].p/4*skillMul()*.9,PROCM=[3,6];
 /* processing upgrades */
 const SLOT_MAX=6,SPD_MAX=10,slotCost=l=>[15,30,50,80,120,170][l],spdCost=l=>Math.round(3000*Math.pow(1.9,l)/100)*100;
@@ -55,7 +55,13 @@ let achPrev=-1;
 function jobsTick(){if(performance.now()<3200)return;const now=Date.now(),f=S.jars.filter(j=>now>=j.end&&!j.nt);
  if(f.length){f.forEach(j=>j.nt=1);S.news.proc=1;toast(f.length>1?`가공 ${f.length}개 완성!`:`${f[0].n} 완성!`);sfx.gold();tabs()}
  const r=achReady();if(achPrev<0)achPrev=r;if(r>achPrev){S.news.ach=1;tabs()}achPrev=r}
-function npcDraw(o){const N=NPCS[o.i],x=o.x,y=o.y,r=npcReady(o.i);shadow(x,y+1,9);inked(x,y,()=>chibi(x,y+3,{k:.95,body:N.body,hat:N.hat,mask:N.mask,acc:N.acc,face:me.x>=x?1:-1,moving:false,swing:0,blade:0,tool:false}));text(N.n+(r?' !':''),x,y-38,r?'#ffe23d':'#fff')}
+function singerDraw(o){const x=o.x,y=o.y,t=performance.now(),on=CON.on;shadow(x,y+1,10);
+ if(on){const a=.35+Math.sin(t/220)*.1,g=X.createRadialGradient(x,y-12,2,x,y-12,40);g.addColorStop(0,`rgba(255,230,120,${a})`);g.addColorStop(1,'rgba(255,230,120,0)');X.fillStyle=g;X.beginPath();X.arc(x,y-12,40,0,7);X.fill()}
+ inked(x,y,()=>chibi(x,y+3,{k:1,body:'#3a5aa0',hat:'#2b2b33',face:me.x>=x?1:-1,moving:false,swing:0,blade:0,tool:false}));
+ if(on)for(let k=0;k<3;k++){const ph=((t/25+k*26)%78)/78;X.globalAlpha=1-ph;text(k%2?'♫':'♪',x+(k-1)*13+Math.sin(t/300+k)*4,y-34-ph*26,'#ffe23d',11);X.globalAlpha=1}
+ const el=on&&TE.event.duration?Math.max(0,TE.event.duration-TE.event.currentTime)|0:0;
+ text('가수 이건희',x,y-40,'#fff');if(on)text(`공연 중 ${Math.floor(el/60)}:${String(el%60).padStart(2,'0')}`,x,y-51,'#ffe23d',9)}
+function npcDraw(o){if(o.singer){singerDraw(o);return}const N=NPCS[o.i],x=o.x,y=o.y,r=npcReady(o.i);shadow(x,y+1,9);inked(x,y,()=>chibi(x,y+3,{k:.95,body:N.body,hat:N.hat,mask:N.mask,acc:N.acc,face:me.x>=x?1:-1,moving:false,swing:0,blade:0,tool:false}));text(N.n+(r?' !':''),x,y-38,r?'#ffe23d':'#fff')}
 
 const save=()=>{try{S.seen=Date.now();localStorage.setItem('gyul2',JSON.stringify(S))}catch(e){}};
 const bonus=()=>S.badge.reduce((a,c,i)=>a+c*(1+Math.floor(i/3)),0);
@@ -182,7 +188,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='jar'){const [kd,iv]=k.split('-').map(Number),n=Math.min(MATN,S.mat[iv]||0);if(!n||S.jars.length>=SLOTS())return;S.jars.push({id:Date.now()+Math.random(),n:`${kd?'귤 초콜릿':'귤청'} · ${V[iv].n} ${n}개`,pay:Math.round(n*matUnit(iv)*PROCM[kd?1:0]),end:Date.now()+procTime(kd?300:60)*1000});S.mat[iv]-=n;if(!S.mat[iv])delete S.mat[iv];sfx.buy()}
  if(t=='take'||t=='takeall'){const now=Date.now(),ok=S.jars.filter(j=>now>=j.end&&(t=='takeall'||String(j.id)==k));if(!ok.length)return;const sum=ok.reduce((a,j)=>a+j.pay,0);S.money+=sum;S.stat.proc+=ok.length;S.jars=S.jars.filter(j=>!ok.includes(j));toast(ok.length>1?`${ok.length}개 판매! +${fmt(sum)}원`:`${ok[0].n} 판매! +${fmt(sum)}원`);sfx.gold()}
  if(t=='tower'){go(TOWER,0)}
- if(t=='re'){if(total()<100)return;if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,seed:S.seed,shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,cutm:1,tut:3,tabs:S.tabs,news:S.news,ach:S.ach,stat:S.stat,fac:S.fac,soul:S.soul+Math.floor(total()/20),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast('환생했어요! 감귤정의 힘이 깃들어요')}
+ if(t=='re'){if(total()<100)return;if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,seed:S.seed,shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,cutm:1,tut:3,tabs:S.tabs,news:S.news,ach:S.ach,conAt:S.conAt,stat:S.stat,fac:S.fac,soul:S.soul+Math.floor(total()/20),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast('환생했어요! 감귤정의 힘이 깃들어요')}
  if(t=='wipe'){if(!wipeArm){wipeArm=true;render();return}wipeArm=false;S=fresh();tab='map';daily();go(-1,0)}
  save();head();render();guide()});
 /* ===== graphics v3: smooth soft-shaded vector art ===== */
@@ -643,9 +649,9 @@ const clampX=x=>Math.max(16,Math.min(W-16,x)),clampY=y=>Math.max(40,Math.min(H-1
 function go(a,f){const isBoss=a>=0&&a!=TOWER&&f>=FLOORS;W=a<0||isBoss?240:480;H=a<0?villageH():isBoss?Math.max(330,(VH||0)-82):640;BG.key='';
  area=a;floor=f;objs=[];got=0;boss=null;pops=[];bits=[];me.target=null;combo=0;haz=[];queue=[];atk='';php=100;inv=0;
  const from=lastArea;lastArea=a<0?from:a;
- me.x=me.tx=a<0?VX:W/2;me.y=me.ty=a<0?(from>=0&&from<N?gatePos(from)[1]+26:96):isBoss?270:H-40;sam.x=me.x-22;sam.y=me.y;sam.t=null;petsPlace();
+ me.x=me.tx=a<0?VX:W/2;me.y=me.ty=a<0?(from>=0&&from<N?gatePos(from)[1]+26:124):isBoss?270:H-40;sam.x=me.x-22;sam.y=me.y;sam.t=null;petsPlace();
  if(a>=0&&a<N&&f>S.lift[a])S.lift[a]=Math.min(f,FLOORS);
- if(a<0){for(const i of vis()){const [x,y]=gatePos(i);objs.push({type:'gate',x,y,to:i})}objs.push({type:'store',x:120,y:56});for(let i=0;i<NPCS.length;i++)if(npcOpen(i))objs.push({type:'npc',i,x:NPCS[i].x,y:NPCS[i].y})}
+ if(a<0){for(const i of vis()){const [x,y]=gatePos(i);objs.push({type:'gate',x,y,to:i})}objs.push({type:'store',x:120,y:56});objs.push({type:'npc',singer:1,i:-1,x:120,y:92});for(let i=0;i<NPCS.length;i++)if(npcOpen(i))objs.push({type:'npc',i,x:NPCS[i].x,y:NPCS[i].y})}
  else if(!isBoss){for(let r=0;r<9;r++)for(let c=0;c<7;c++){const x=45+c*65+Math.random()*18-9,y=82+r*65+Math.random()*14-7;if(Math.random()<.12||x>W-28||y>H-24||Math.abs(x-W/2)<46&&y>H-110)continue;objs.push(crop({type:'crop',x,y}))}}
  else{boss={type:'boss',x:120,y:120,hp:AREA[a].hp,max:AREA[a].hp,t:100,dir:1,stun:0,cd:1.6,pi:0,charge:null};objs=[boss];sfx.boom()}
  head();render();if(isBoss){atk=`${AREA[a].boss} 등장`;atkT=1.5;$('toast').classList.remove('on')}else $('toast').classList.remove('on')}
@@ -672,7 +678,7 @@ function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')
 function arrive(o){if(o.type=='gate'){if(unlocked(o.to))go(o.to,0);else{toast(o.to<MAIN?`${AREA[o.to-1].boss}부터 이겨야 열려요`:`숨은 밭 조건: ${HID[o.to-MAIN].t}`);me.target=null}}
  else if(o.type=='next'){if(area==TOWER){S.best=Math.max(S.best,floor+1);if((floor+1)%5==0){S.seed+=10;toast('5층 돌파! 귤씨 +10')}}go(area,floor+1);save()}
  else if(o.type=='chest')openChest(o)
- else if(o.type=='npc'){me.target=null;openSheet('ach')}
+ else if(o.type=='npc'){me.target=null;if(o.singer)concertStart();else openSheet('ach')}
  else if(o.type=='store'){me.target=null;if(S.tabs.proc)openSheet('proc');else toast('세 번째 밭이 열리면 쓸 수 있어요')}}
 function nearest(){let best=null,bd=1e9;for(const o of objs){if(o.type=='gate'||o.type=='store'||o.type=='npc'||o.dead)continue;if(o.type=='next'||o.type=='chest')return o;const d=Math.hypot(o.x-me.x,o.y-me.y);if(d<bd){bd=d;best=o}}return best}
 
@@ -825,7 +831,23 @@ const TUNES={calm:{bpm:92,mel:[7,-1,9,7,4,-1,2,-1, 4,-1,7,-1,9,12,9,-1, 12,-1,14
  sea:{bpm:76,mel:[12,-1,-1,9,-1,7,-1,-1, 4,-1,7,-1,-1,-1,2,-1, 9,-1,-1,7,-1,4,-1,-1, 2,-1,4,-1,0,-1,-1,-1],bass:[-7,-3,-5,0],pad:[[-7,-3,0],[-3,0,4],[-5,-1,2],[0,4,7]]},
  boss:{bpm:138,mel:[9,9,-1,12,9,-1,7,4, 9,9,-1,14,12,-1,9,-1, 5,5,-1,9,5,-1,4,2, 4,4,8,-1,11,8,4,-1],bass:[-3,-3,-7,-8],pad:[[-3,0,4],[-3,0,4],[-7,-3,0],[-8,-4,-1]]}};
 let step=0,nextAt=0,tune='';
-setInterval(()=>{if(!AC||!MIX||S.nobgm||document.hidden||AC.state!='running')return;const want=boss?'boss':area>=0&&/sea|coral|falls|sunrise/.test(TH[area].deco)?'sea':'calm';if(want!=tune){tune=want;step=0;nextAt=0}
+/* soundtrack: recorded tracks in audio/ (title, town, field, boss, event=singer concert); the synth TUNES above only play if a file fails to load */
+const TRK={title:'audio/title.mp3',town:'audio/town.mp3',field:'audio/field.mp3',boss:'audio/boss.mp3',event:'audio/event.mp3'},MV=.5,TE={},CON={on:false};let MFAIL=false,mTry=0;
+for(const k in TRK){const a=new Audio();a.preload=k=='title'||k=='town'?'auto':'metadata';a.loop=k!='event';a.volume=0;a.src=TRK[k];a.addEventListener('error',()=>{MFAIL=true});TE[k]=a}
+TE.event.addEventListener('ended',()=>concertEnd());
+const musicWant=()=>!$('splash').classList.contains('off')?'title':boss?'boss':CON.on?'event':area<0?'town':'field';
+setInterval(()=>{const want=musicWant(),off=S.nobgm||document.hidden||MFAIL;
+ for(const k in TE){const a=TE[k],tg=!off&&k==want?MV:0;
+  if(a.volume<tg)a.volume=Math.min(tg,a.volume+.06);else if(a.volume>tg)a.volume=Math.max(tg,a.volume-.06);
+  if(tg>0&&a.paused&&performance.now()>mTry){mTry=performance.now()+800;a.play().catch(()=>{})}
+  else if(tg==0&&a.volume==0&&!a.paused)a.pause()}},100);
+function concertStart(){if(S.nobgm){toast('음악을 켜면 공연을 볼 수 있어요');return}
+ if(MFAIL){toast('공연 음악을 불러오지 못했어요');return}
+ if(CON.on){CON.on=false;TE.event.pause();toast('공연을 멈췄어요');return}
+ TE.event.currentTime=0;CON.on=true;toast('이건희 공연 시작!')}
+function concertEnd(){if(!CON.on)return;CON.on=false;const now=Date.now(),wait=20*60000-(now-S.conAt);
+ if(wait<=0){S.conAt=now;S.seed+=5;toast('공연 끝! 귤씨 +5');sfx.gold()}else toast(`공연 끝! 다음 보상은 ${Math.ceil(wait/60000)}분 뒤`);save()}
+setInterval(()=>{if(!MFAIL||!AC||!MIX||S.nobgm||document.hidden||AC.state!='running')return;const want=boss?'boss':area>=0&&/sea|coral|falls|sunrise/.test(TH[area].deco)?'sea':'calm';if(want!=tune){tune=want;step=0;nextAt=0}
  const T=TUNES[tune],beat=60/T.bpm/2,now=AC.currentTime;if(nextAt<now)nextAt=now+.05;
  while(nextAt<now+.35){const at=nextAt-now,i=step%32,bar=(step/8|0)%4,m=T.mel[i];
   if(m!=-1&&!(tune!='boss'&&(step/32|0)%4==3))marimba(MIX.mu,note(m),at,.085);
@@ -892,7 +914,9 @@ function inked(x,y,fn){SG.setTransform(1,0,0,1,0,0);SG.clearRect(0,0,SCR.width,S
 
 /* boss strip and floor dots */
 $('bgm').onclick=()=>{S.nobgm=!S.nobgm;sndIcon();save()};
-$('splash').addEventListener('pointerdown',e=>{e.preventDefault();audio();sfx.win();$('splash').classList.add('off')});
+$('splash').addEventListener('pointerdown',e=>{e.preventDefault();audio();
+ if(TE.title.paused&&!S.nobgm&&!MFAIL&&!$('splash').dataset.arm){$('splash').dataset.arm=1;TE.title.play().catch(()=>{});$('splash').querySelector('em').textContent='한 번 더 터치하면 시작';return}
+ sfx.win();$('splash').classList.add('off')});
 $('sfruit').src=fruitSprite(4,16).toDataURL();
 
 function grove(){const k='gv'+BG.base;return sheet(k,96,96,g=>{g.fillStyle=dim(BG.base,.13);g.fillRect(0,0,96,96);const R_=rng(41);
