@@ -34,6 +34,7 @@
 - 가공: `S.fac`(칸·속도 강화), `SLOTS()`, `procTime()`, 오프라인 완성은 `jobsTick()`이 알림. 마을 이웃 NPC `NPCS`는 열린 밭 4·8·12·16개일 때 등장, 도전과제 `S.ach`/`S.stat`(보상 귤씨).
 - 펫 삼춘(`sam`)은 플레이어와 무관하게 화면 밖 나무도 독자적으로 수확. 무한 오름(TOWER)은 `roll()`이 도감에 발견한 귤만 뽑음.
 - 효과음: 전부 `src/snd.js`(base64 mp3, SignatureSoundsOrg UI Game Menu Sounds + Qvantor Cartoon Sound Effects · 둘 다 CC0) 샘플만 사용. **합성 효과음 금지**(사용자 요구). `SMP` 표에서 이름→게인·간격·음높이 함수. 배경음악은 `audio/*.mp3`(사용자 제작곡: title·town·field·boss·event)를 `<audio>`로 재생(`musicWant()`가 상황별 선택, 페이드). 합성 `TUNES`는 파일 로딩 실패(`MFAIL`) 때만 폴백. 마을의 가수 이건희(`type:'npc',singer`)를 터치하면 공연(`CON`)이 시작되고 event 곡은 공연 전용(끝나면 20분 간격으로 귤씨 +5).
+- 하루 시계: 실제 5분=1일(새벽·낮·일몰·밤), `S.t0` 기준 `dayT()`(오프라인에도 흐름). `skyTint()`가 화면 색을 입힘. 가수 이건희(`singerHere()`)는 날짜 해시로 하루 10% 확률 등장.
 - 시작 시 sessionStorage로 1회 자동 새로고침 (webdriver 제외).
 
 ## 현재 상태 (v18, 2026-12-05)
