@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#35283f;--sub:#8a8098;--card:#fff;--bg:#f7f4f8;--tan:#ff8a2a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#2c2438;color:var(--ink);font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
+body{background:#2c2438;color:var(--ink);font-family:var(--font);display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
 #app{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;overflow:hidden;background:#8fcf68}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none}
 [hidden]{display:none!important}
@@ -212,6 +212,30 @@ header{top:calc(6px + env(safe-area-inset-top))}#place{padding:3px 12px 4px;min-
 #app.fight #combo{top:calc(100px + env(safe-area-inset-top))}
 #toast{top:calc(64px + env(safe-area-inset-top))}#app.fight #toast{top:calc(124px + env(safe-area-inset-top))}
 .cash em{font-style:normal;font-size:.8em;font-weight:800;color:var(--sub)}
+:root{--font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
+html,body,button,input,select,textarea{font-family:var(--font)}
+/* v20: compact sheets, grouped lists */
+#box{max-height:90%}#bh,#panel{zoom:.8}#panel{padding:2px 12px calc(14px + env(safe-area-inset-bottom))}
+.row{gap:8px;padding:7px 9px;margin-bottom:6px;border-radius:14px;box-shadow:0 2px 0 rgba(74,47,34,.3);font-size:13px}
+.row small{font-size:11px;line-height:1.35}
+.row button,#panel p button:not(#wipe){min-width:60px;padding:7px 8px;font-size:12px;border-radius:10px;box-shadow:0 2px 0 rgba(74,47,34,.38)}
+.ico{width:30px;height:33px}p.note{margin:2px 2px 6px;font-size:11px}h3{margin:8px 2px 5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.g2 .row{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "b b";gap:5px 7px;margin:0;padding:8px;align-items:center}
+.g2 .row>.ico,.g2 .row>.dot,.g2 .row>.cut{grid-area:i}.g2 .row>.t{grid-area:t;font-size:12.5px}
+.g2 .row>button,.g2 .row>.bt{grid-area:b;width:100%}.g2 .bt{display:flex}.g2 .bt button{flex:1}
+.chips{display:flex;gap:6px;margin:2px 0 6px}.chips span{flex:1;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:5px 6px;font-size:11px;font-weight:800;text-align:center;color:var(--sub)}.chips b{color:var(--ink);font-size:13px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:10px 0 5px;padding:4px 10px;border-radius:10px;border:2px solid var(--ink);font-size:12px;font-weight:900;color:#fff}.sh i{font-style:normal;font-weight:700;opacity:.92;font-size:11px}
+.sh.run{background:#f08a2a}.sh.done{background:#3fa55a}.sh.mk{background:#8a6a4a}.sh.up{background:#7a6e8a}
+.job{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:7px 9px;margin-bottom:5px;box-shadow:0 2px 0 rgba(74,47,34,.3)}
+.job .jt b{font-size:13px;display:block}.job small{font-size:11px;color:var(--sub);font-weight:700}
+.job .pg{grid-column:1/-1;height:8px;background:#e8d4b0;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden}.job .pg i{display:block;height:100%;background:linear-gradient(#ffb838,#f08a2a)}
+.job.fin{background:#e9f7dc}.job button,.all{background:linear-gradient(#5cc06e,#35a050);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 14px;font-weight:900;font-size:12px;box-shadow:0 2px 0 rgba(74,47,34,.38)}.all{width:100%;margin:0 0 6px}
+.empty{margin:2px 4px 6px;font-size:11px;color:var(--sub);font-weight:700;text-align:center}
+/* title scene */
+#tbg{position:absolute;inset:0;width:100%;height:100%;z-index:0}#splash .tl{position:relative;z-index:1}
+.tcl{position:absolute;left:0;z-index:0;opacity:.92;pointer-events:none;animation:drift linear infinite}@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(600px)}}
+#thint{position:absolute;bottom:12px;left:0;right:0;text-align:center;z-index:1;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(40,20,0,.7);animation:beat 1.2s infinite;pointer-events:none}#thint[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -228,7 +252,7 @@ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!doc
 <div id="iris"></div>
 <canvas id="trans" hidden></canvas>
 <button id="goal" hidden><b></b><span id="goaltx"></span><i id="goalgo"></i></button>
-<div id="splash"><div class="tl"><img id="sfruit" alt=""><b>제주도에서 귤따기</b><span>Tangerine Days in Jeju</span><div id="tmenu"><button data-m="new" style="--i:0">새게임</button><button data-m="cont" id="cont" style="--i:1">이어하기</button><button data-m="set" style="--i:2">설정</button><button data-m="cred" style="--i:3">크레딧</button></div></div><div id="tmodal" hidden><div class="tbox"></div></div><i id="blk"></i></div>
+<div id="splash"><canvas id="tbg"></canvas><div class="tl"><img id="sfruit" alt=""><b>제주도에서 귤따기</b><span>Tangerine Days in Jeju</span><div id="tmenu"><button data-m="new" style="--i:0">새게임</button><button data-m="cont" id="cont" style="--i:1">이어하기</button><button data-m="set" style="--i:2">설정</button><button data-m="cred" style="--i:3">크레딧</button></div></div><div id="tmodal" hidden><div class="tbox"></div></div><div id="thint" hidden>화면을 터치하면 음악이 나와요</div><i id="blk"></i></div>
 <div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>
