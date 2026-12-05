@@ -78,7 +78,7 @@ const opt=k=>{const g=gear();return g&&g.o==k?g.v:0};
 const dexMul=()=>1+Object.values(S.dex).reduce((a,d)=>a+.01+Math.min(5,Math.floor(d.c/50))*.005,0);
 const dmg=()=>(eff('pow')+2)*Math.pow(1.035,eff('pow'))*soulMul()*CUT[S.cut].m;
 const swing=()=>Math.max(.1,.65/(1+(eff('spd')-1)*.055)/(1+opt('speed')/100));
-const skillMul=()=>(1+(eff('skl')-1)*.09)*soulMul()*dexMul()*(1+opt('money')/100+S.pet.pig*.03);
+const skillMul=()=>(1+(eff('skl')-1)*.09)*soulMul()*dexMul()*(1+opt('money')/100+S.pet.pig*.03)*(S.conDay===dayNo()?1.2:1);
 const income=l=>l*l*10;
 const stCost=k=>Math.round(40*Math.pow(1.27,S.st[k]-1));
 const total=()=>S.st.pow+S.st.spd+S.st.skl;
@@ -885,8 +885,8 @@ function concertStart(){if(S.nobgm){toast('음악이 꺼져 있어요');return}
  if(MFAIL){toast('공연 음악 로딩 실패');return}
  if(CON.on){CON.on=false;TE.event.pause();toast('공연 종료');return}
  TE.event.currentTime=0;CON.on=true;toast('이건희 공연 시작!')}
-function concertEnd(){if(!CON.on)return;CON.on=false;const now=Date.now(),wait=20*60000-(now-S.conAt);
- if(wait<=0){S.conAt=now;S.seed+=5;toast('공연 끝! 귤씨 +5');sfx.gold()}else toast(`공연 끝! 다음 보상은 ${Math.ceil(wait/60000)}분 뒤`);save()}
+function concertEnd(){if(!CON.on)return;CON.on=false;S.conDay=dayNo();const now=Date.now(),wait=20*60000-(now-S.conAt);
+ if(wait<=0){S.conAt=now;S.seed+=5;toast('공연 끝! 귤씨 +5 · 오늘 수익 +20%');sfx.gold()}else toast(`공연 끝! 오늘 수익 +20% · 귤씨는 ${Math.ceil(wait/60000)}분 뒤`);save()}
 setInterval(()=>{if(!MFAIL||!AC||!MIX||S.nobgm||document.hidden||AC.state!='running')return;const want=boss?'boss':area>=0&&/sea|coral|falls|sunrise/.test(TH[area].deco)?'sea':'calm';if(want!=tune){tune=want;step=0;nextAt=0}
  const T=TUNES[tune],beat=60/T.bpm/2,now=AC.currentTime;if(nextAt<now)nextAt=now+.05;
  while(nextAt<now+.35){const at=nextAt-now,i=step%32,bar=(step/8|0)%4,m=T.mel[i];

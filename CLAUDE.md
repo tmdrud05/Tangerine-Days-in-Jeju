@@ -47,4 +47,5 @@
 - 마을에서 지역이 7곳 이상 열리면 아래쪽 왼편 입구가 강화 버튼에 가려질 수 있음(걸어 내려가면 화면이 따라감).
 - claude.ai 아티팩트: https://claude.ai/artifact/Qe9j6YoTxKzsoHB6iB1E4W (Claude Code에서는 이 파일들이 기준)
 
+- 공연을 끝까지 보면(`concertEnd`, 곡이 자연 종료될 때만) `S.conDay=dayNo()` → 그날 `skillMul()` ×1.2.
 - 설정(v20): `setModal()`(타이틀 설정 + 게임 메뉴 `#opt`), `S.vol{bgm,har,bat,ui}` 슬라이더(효과음 분류는 `UIK`/`BATK`, 나머지는 수확), `S.noshake`, 저장 내보내기/불러오기(`GYUL1:`+base64 JSON, `exportSave/importSave`). `#tmodal`은 `#splash` 밖(z-index 40).
