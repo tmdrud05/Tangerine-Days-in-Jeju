@@ -471,9 +471,6 @@ function bgSheet(){const key=area+'_'+W+'_'+H;if(BG.key==key)return BG.c;const T
  if(!sea&&D!='falls')for(let x=2;x<W+8;x+=13)put(stoneS(x%5),x,13);
  for(let y=22;y<H;y+=10){if(sea&&y<80||D=='falls'&&y<108)continue;put(stoneS(y%5),4,y);put(stoneS((y+3)%5),W-4,y)}
  for(let x=2;x<W+8;x+=13)put(stoneS((x+2)%5),x,H+2);
- /* outside the map: same ground, dimmed, with a clear border line */
- g.fillStyle='rgba(30,36,24,.3)';g.beginPath();g.rect(-MG,-MG,W+2*MG,H+2*MG);g.rect(0,0,W,H);g.fill('evenodd');
- g.lineJoin='miter';g.strokeStyle='rgba(255,246,220,.55)';g.lineWidth=1;g.strokeRect(1.8,1.8,W-3.6,H-3.6);g.strokeStyle=INK;g.lineWidth=2.4;g.strokeRect(0,0,W,H);g.lineJoin='round';
  BG.key=key;BG.c=c;BG.base=base;return c}
 function ground(){X.drawImage(bgSheet(),-MG,-MG,W+2*MG,H+2*MG);const D=area<0?'village':TH[area].deco,t=performance.now();
  if(D=='sea')for(let i=0;i<18;i++){const a=Math.sin(t/500+i*2);if(a>0)ln(X,`rgba(255,255,255,${a*.7})`,1.2,[10+(i*37+t/300)%(W-24),8+(i*11)%30,18+(i*37+t/300)%(W-24),8+(i*11)%30])}

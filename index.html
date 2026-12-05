@@ -267,7 +267,7 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 </head>
 <body>
 <script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
-<script>/*BUILD:1796461689*/(function(){const cur='1796461689';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796461716*/(function(){const cur='1796461716';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:2px solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:2px solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -799,9 +799,6 @@ function bgSheet(){const key=area+'_'+W+'_'+H;if(BG.key==key)return BG.c;const T
  if(!sea&&D!='falls')for(let x=2;x<W+8;x+=13)put(stoneS(x%5),x,13);
  for(let y=22;y<H;y+=10){if(sea&&y<80||D=='falls'&&y<108)continue;put(stoneS(y%5),4,y);put(stoneS((y+3)%5),W-4,y)}
  for(let x=2;x<W+8;x+=13)put(stoneS((x+2)%5),x,H+2);
- /* outside the map: same ground, dimmed, with a clear border line */
- g.fillStyle='rgba(30,36,24,.3)';g.beginPath();g.rect(-MG,-MG,W+2*MG,H+2*MG);g.rect(0,0,W,H);g.fill('evenodd');
- g.lineJoin='miter';g.strokeStyle='rgba(255,246,220,.55)';g.lineWidth=1;g.strokeRect(1.8,1.8,W-3.6,H-3.6);g.strokeStyle=INK;g.lineWidth=2.4;g.strokeRect(0,0,W,H);g.lineJoin='round';
  BG.key=key;BG.c=c;BG.base=base;return c}
 function ground(){X.drawImage(bgSheet(),-MG,-MG,W+2*MG,H+2*MG);const D=area<0?'village':TH[area].deco,t=performance.now();
  if(D=='sea')for(let i=0;i<18;i++){const a=Math.sin(t/500+i*2);if(a>0)ln(X,`rgba(255,255,255,${a*.7})`,1.2,[10+(i*37+t/300)%(W-24),8+(i*11)%30,18+(i*37+t/300)%(W-24),8+(i*11)%30])}
