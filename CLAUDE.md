@@ -49,3 +49,4 @@
 
 - 공연을 끝까지 보면(`concertEnd`, 곡이 자연 종료될 때만) `S.conDay=dayNo()` → 그날 `skillMul()` ×1.2.
 - 설정(v20): `setModal()`(타이틀 설정 + 게임 메뉴 `#opt`), `S.vol{bgm,sfx}` 슬라이더(음악·효과음 둘뿐; 켜기/끄기는 설정에만, 게임 메뉴에는 없음), `S.noshake`, 저장 내보내기/불러오기(`GYUL1:`+base64 JSON, `exportSave/importSave`). `#tmodal`은 `#splash` 밖(z-index 40).
+- 보스 패턴(v21): `ATK`(모양별 고정 3종) + 공용 `SH`(11종, 지역마다 다른 조각) → `pickAtk()`가 페이즈별 풀에서 최근 2개 제외 랜덤 선택. SH는 `SOFT`로 피해 ×0.78·예고 +0.2초. 일일 이벤트 `DEV`/`evId()`(날짜 해시, 약 55% 확률 7종).

@@ -738,13 +738,13 @@ const AN=()=>Math.atan2(me.y-boss.y,me.x-boss.x),ray=(a,w=10)=>addL(boss.x,boss.
 const SH0=[
  ['부채꼴',()=>{const a=AN();for(const d of [-.5,-.25,0,.25,.5])ray(a+d)}],
  ['회전 광선',()=>{const a0=Math.random()*3;for(let i=0;i<4;i++)ray(a0+i*1.571);later(warnT()+.5,()=>{for(let i=0;i<4;i++)ray(a0+.785+i*1.571)})}],
- ['추격 연타',()=>{for(let i=0;i<4;i++)later(i*.55,()=>addC(me.x,me.y,20,{warn:warnT()*.8}))}],
+ ['추격 연타',()=>{for(let i=0;i<4;i++)later(i*.65,()=>addC(me.x,me.y,18))}],
  ['가두리',()=>{const x=me.x,y=me.y;for(let i=0;i<8;i++)addC(x+Math.cos(i*.785)*52,y+Math.sin(i*.785)*52,17)}],
  ['빈틈 가로줄',()=>{const gap=ri(5);for(let i=0;i<6;i++)if(i!=gap&&i!=gap+1)addL(0,70+i*44,240,70+i*44,17)}],
  ['세로 레이저',()=>{const gap=ri(4);for(let i=0;i<5;i++)if(i!=gap&&i!=gap+1)addL(24+i*48,30,24+i*48,H-16,16)}],
  ['지뢰밭',()=>{for(let i=0;i<5;i++){const [x,y]=far(30,170);addC(x,y,20,{dur:3.2,dmg:12,pool:1})}}],
- ['이중 고리',()=>{addR(boss.x,boss.y,0,52);later(warnT()*.6,()=>addR(boss.x,boss.y,64,120))}],
- ['내려찍기 삼연타',()=>{for(let i=0;i<3;i++)later(i*.7,()=>addR(me.x,me.y,0,34+i*12,{warn:warnT()*.75}))}],
+ ['이중 고리',()=>{addR(boss.x,boss.y,0,48);later(warnT()*.9,()=>addR(boss.x,boss.y,72,120))}],
+ ['내려찍기 연타',()=>{for(let i=0;i<2;i++)later(i*1.1,()=>addR(me.x,me.y,0,28+i*8,{warn:warnT()}))}],
  ['번개 줄',()=>{const x=me.x;for(let i=-1;i<=1;i++)later(Math.abs(i)*.45,()=>addL(clampX(x+i*58),30,clampX(x+i*58),H-16,12))}],
  ['X자 베기',()=>{addL(boss.x-170,boss.y-170,boss.x+170,boss.y+170,13);addL(boss.x-170,boss.y+170,boss.x+170,boss.y-170,13);later(warnT()+.5,charge)}]];
 const SH=SH0.map(([n,f])=>[n,()=>{SOFT=1;try{f()}finally{SOFT=0}}]);
