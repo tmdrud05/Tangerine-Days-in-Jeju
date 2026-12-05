@@ -6,13 +6,13 @@ const GR=[{n:'일반',m:1,c:'#b9b2a4'},{n:'고급',m:1.2,c:'#6fbf5a'},{n:'희귀
 const OPT={money:'판매값',speed:'속도',rare:'귀한 품종'};
 /* m: damage multiplier, rx/ry: reach (fraction of view), wave: sea-wave effect, stun: seconds the boss freezes, acc: extra look */
 const COS=[{n:'갈옷',cost:0,body:'#b8682c',hat:'#f2cf6a',ult:'큰 휘두르기',d:'주변을 크게 휘둘러요',m:1,rx:.34,ry:.2},
- {n:'해녀복',cost:80,body:'#26303e',hat:'#e8442a',mask:1,ult:'파도 부르기',d:'밭 전체를 파도로 쓸어요',m:.65,rx:.5,ry:.35,wave:1},
- {n:'돌하르방 탈',cost:200,body:'#6a6a72',hat:'#8a8a94',mask:2,ult:'하르방 호령',d:'강한 일격, 보스는 2초 멈춤',m:1.4,rx:.25,ry:.15,stun:2},
- {n:'한라산 등반복',cost:320,body:'#3a6a8a',hat:'#ffd23a',acc:'pack',ult:'정상 돌파',d:'좁지만 가장 센 일격',m:2.2,rx:.16,ry:.1},
+ {n:'해녀복',cost:80,body:'#26303e',hat:'#e8442a',mask:1,ult:'파도 부르기',d:'밭 전체를 파도로 쓸어요',m:.8,rx:.5,ry:.35,wave:1},
+ {n:'돌하르방 탈',cost:200,body:'#6a6a72',hat:'#8a8a94',mask:2,ult:'하르방 호령',d:'강한 일격, 보스는 2초 멈춤',m:1.3,rx:.25,ry:.15,stun:2},
+ {n:'한라산 등반복',cost:320,body:'#3a6a8a',hat:'#ffd23a',acc:'pack',ult:'정상 돌파',d:'좁지만 가장 센 일격',m:1.7,rx:.16,ry:.1},
  {n:'조랑말 기수',cost:480,body:'#8a5a34',hat:'#3a2a20',acc:'rider',ult:'말발굽 질주',d:'가로로 길게 쓸어요',m:.9,rx:.55,ry:.1},
- {n:'유채꽃 한복',cost:650,body:'#f2c81c',hat:'#7ab84a',acc:'flower',ult:'꽃바람',d:'넓게 휘감고 보스를 1초 멈춰요',m:.7,rx:.45,ry:.3,stun:1},
+ {n:'유채꽃 한복',cost:650,body:'#f2c81c',hat:'#7ab84a',acc:'flower',ult:'꽃바람',d:'넓게 휘감고 보스를 1초 멈춰요',m:.8,rx:.45,ry:.3,stun:1},
  {n:'용왕 갑옷',cost:850,body:'#2a4aa8',hat:'#ffd830',acc:'horn',ult:'용의 포효',d:'파도와 함께 넓고 세게, 보스는 2초 멈춤',m:1.1,rx:.38,ry:.24,wave:1,stun:2},
- {n:'귤 요정',cost:1100,body:'#ff8a1f',hat:'#7ac850',acc:'wing',ult:'귤 폭죽',d:'가장 넓고 세게 터뜨려요',m:1.5,rx:.5,ry:.35}];
+ {n:'귤 요정',cost:1100,body:'#ff8a1f',hat:'#7ac850',acc:'wing',ult:'귤 폭죽',d:'가장 넓고 세게 터뜨려요',m:1.3,rx:.5,ry:.35}];
 const PET=[{k:'sam',n:'삼춘',max:20,base:30000,g:1.85,d:l=>`함께 수확 (내 힘의 ${l*3+7}%)`},
  {k:'horse',n:'조랑말',max:10,base:5000,g:1.9,d:l=>`걷는 속도 +${l*8}%`},
  {k:'pig',n:'흑돼지',max:10,base:8000,g:1.9,d:l=>`보물 상자를 더 자주 찾고 판매값 +${l*3}%`}];
@@ -25,7 +25,7 @@ const SHOP=[
  {k:'boot',n:'장화',max:10,base:300,g:2,d:l=>`걷는 속도 ${50+l*8}`},
  {k:'glove',n:'장갑',max:10,base:800,g:2,d:l=>`귀한 품종 확률 ×${(1+l*.25).toFixed(2)}`},
  {k:'safe',n:'돌하르방 금고',max:30,base:1500,g:1.45,d:l=>`가만히 있어도 초당 ${fmt(income(l))}원`},
- {k:'ulv',n:'삼춘의 비법',max:10,base:2000,g:2.1,d:l=>`필살기 위력 ×${15+l*5}`}];
+ {k:'ulv',n:'삼춘의 비법',max:10,base:2000,g:2.1,d:l=>`필살기 위력 ×${(1.2+l*.3).toFixed(1)}`}];
 const fmt=n=>{n=Math.floor(n);return n>=1e8?(n/1e8).toFixed(2)+'억':n>=1e5?(n/1e4).toFixed(1)+'만':n.toLocaleString()};
 const fresh=()=>({money:0,st:{pow:1,spd:1,skl:1},it:{boot:0,glove:0,safe:0,ulv:0},dex:{},open:1,badge:Array(16).fill(0),ver:2,tut:0,tabs:{map:1},news:{},cut:0,cutm:0,lift:Array(16).fill(0),soul:0,re:0,seed:10,shears:[],eq:-1,cos:[1,0,0],wear:0,pet:{sam:0,horse:0,pig:0},raw:0,jar:null,day:'',streak:0,q:null,best:0,mute:false,seen:0});
 let S=fresh();
@@ -102,9 +102,9 @@ cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e);let best=null,bd=28;for(
 cv.addEventListener('pointermove',e=>{if(drag)walk(...pt(e))});
 ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=false));
 $('home').onclick=()=>{if(area>=0)go(-1,0)};$('snd').onclick=()=>{S.mute=!S.mute;sndIcon();save()};
-$('ult').onclick=()=>{if(ult>0||area<0)return;ult=90;const C=COS[S.wear],d=dmg()*(2+S.it.ulv*.5)*C.m;me.swing=.3;sfx.boom();quake=.4;if(C.wave)wave=.8;else flash=.2;
+$('ult').onclick=()=>{if(ult>0||area<0)return;ult=90;const C=COS[S.wear],d=ult1();me.swing=.3;sfx.boom();quake=.4;if(C.wave)wave=.8;else flash=.2;
  if(C.stun&&boss)boss.stun=C.stun;
- for(const o of [...objs])if((o.type=='crop'||o.type=='boss')&&Math.abs(o.x-me.x)<VW*C.rx&&Math.abs(o.y-me.y)<VH*C.ry)hit(o,o.type=='boss'?Math.min(d,o.max*.08):d,true)};
+ for(const o of [...objs])if((o.type=='crop'||o.type=='boss')&&Math.abs(o.x-me.x)<VW*C.rx&&Math.abs(o.y-me.y)<VH*C.ry)hit(o,d,true)};
 let tab='map',arm=false;
 const row=(l,t,s,btn)=>`<div class="row">${l}<div class="t">${t}<small>${s}</small></div>${btn||''}</div>`;
 const btn=(a,label,cost)=>`<button data-a="${a}"${cost!=null?` data-c="${cost}"`:''}${cost!=null&&S.money<cost?' disabled':''}>${label}</button>`;
@@ -579,7 +579,8 @@ function render2(){if(area<0&&!boss&&H!=villageH()){H=villageH();BG.key=''}scene
 function comboPill(){const e=$('combo'),on=combo>1&&area>=0;if(e.hidden==on)e.hidden=!on;if(on){const s=`${combo}콤보 +${Math.min(100,(combo-1)*2)}%`;if(e.dataset.s!=s){e.dataset.s=s;e.firstChild.textContent=s}e.style.setProperty('--t',Math.max(0,Math.min(1,comboT/3.5)))}}
 
 /* ===== first minutes: tutorial, goal line, menu unlocking, boss forecast, hold-to-buy ===== */
-const ult1=()=>dmg()*(2+S.it.ulv*.5)*COS[S.wear].m;
+/* ultimate damage: no boss cap; the base coefficient is lowered instead (was 2+ulv*.5) */
+const ult1=()=>dmg()*(1.2+S.it.ulv*.3)*COS[S.wear].m;
 const TABS={map:()=>true,help:()=>true,up:()=>S.tut>=1,dex:()=>Object.keys(S.dex).length>=3,gear:()=>S.badge.some(b=>b),pet:()=>S.badge.some(b=>b)&&S.money>=2000||S.pet.sam>0,job:()=>S.open>=3,re:()=>total()>=60||S.re>0};
 function tabs(quiet){let fresh_=null;for(const k in TABS){if(!S.tabs[k]&&TABS[k]()){S.tabs[k]=1;if(k!='map'&&!quiet){S.news[k]=1;fresh_=k}}}
  document.querySelectorAll('nav button').forEach(b=>{const k=b.dataset.tab;b.hidden=!S.tabs[k];b.classList.toggle('new',!!S.news[k])});
@@ -709,7 +710,7 @@ function hud(){const o=objs.find(o=>o.type=='next');
  if(o){const x=o.x-cam.x,y=o.y-cam.y;if(x<0||y<0||x>VW||y>VH){const a=Math.atan2(y-VH/2,x-VW/2),ex=Math.max(18,Math.min(VW-18,x)),ey=Math.max(64,Math.min(VH*.54,y));X.save();X.translate(ex,ey);X.rotate(a);X.fillStyle='#ffd21d';X.strokeStyle='#3a1c10';X.lineWidth=1.5;X.beginPath();X.moveTo(12,0);X.lineTo(-5,-9);X.lineTo(-1,0);X.lineTo(-5,9);X.closePath();X.stroke();X.fill();X.restore();text('입구',ex,ey+22,'#ffe23d')}}
  if(boss){const x=me.x-cam.x,y=me.y-cam.y;bar(x,y+11,40,Math.max(0,Math.min(100,php))/100,php>35?'#4ecb52':'#f0402c');text(`${Math.max(0,Math.ceil(php))}`,x,y+27,'#fff',9);if(atkT>0)text(`${atk}!`,VW/2,112,'#ffb09a',13)}
  if(hurtT>0){const f_=X.createRadialGradient(VW/2,VH/2,VW*.2,VW/2,VH/2,VH*.62);f_.addColorStop(0,'rgba(230,30,20,0)');f_.addColorStop(1,`rgba(230,30,20,${Math.min(.75,hurtT*2.2)})`);X.fillStyle=f_;X.fillRect(0,0,VW,VH)}}
-function bossTime(a,extra=0){S.st.pow+=extra;const d=dmg(),dps=d/swing()+(S.pet.sam?d*(S.pet.sam*.03+.07)/.9:0),t=Math.max(0,AREA[a].hp-Math.min(ult1(),AREA[a].hp*.08))/dps/.65+1.5;S.st.pow-=extra;return t}
+function bossTime(a,extra=0){S.st.pow+=extra;const d=dmg(),dps=d/swing()+(S.pet.sam?d*(S.pet.sam*.03+.07)/.9:0),t=Math.max(0,AREA[a].hp-ult1())/dps/.65+1.5;S.st.pow-=extra;return t}
 function forecast(a){const t=bossTime(a);if(t<35)return{k:'easy',s:'보스: 쉬움'};if(t<=52)return{k:'ok',s:'보스: 해볼 만함'};let n=1;while(n<200&&bossTime(a,n)>50)n++;return{k:'hard',s:`보스: 힘 +${n} 필요`,n}}
 function goal(){const f=Math.min(S.open-1,MAIN-1);
  if(S.tut==0)return area<0?{s:'반짝이는 문을 터치해 텃밭에 들어가요',w:'gate'}:{s:'귤나무를 터치해 수확해요',w:'tree'};
@@ -738,7 +739,8 @@ function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note
  +sec('귤씨','귤씨는 <b>코스튬</b>을 사는 데 써요. (80~1100개, 옷마다 필살기가 달라요) 얻는 방법:','· 보스를 이기면 (지역이 뒤일수록 많이)','· 황금 나무, 보물 상자','· 매일 \'할 일\' 보상','· 무한 오름 5층마다 10개')
  +sec('능력치','<b>힘</b> 한 번 가위질할 때 주는 데미지예요. 높을수록 나무와 보스를 빨리 베어요.','<b>속도</b> 가위질 속도예요. 같은 시간에 더 많이 휘둘러요.','<b>기술</b> 귤을 팔 때 받는 돈의 배율이에요. 레벨마다 +9%.',
    '<b>가위</b> 데미지에 곱해지는 배율 장비예요. 단계마다 모양이 달라져요.','<b>징표</b> 보스를 이기면 받고, 모든 능력치가 올라요.')
- +sec('그 밖에','<b>필살기</b> 화면 아래 가운데 버튼. 한 번 쓰면 90초 뒤에 다시 쓸 수 있어요. 코스튬마다 달라요.','<b>도감</b> 귤을 처음 따면 기록돼요. 발견한 품종마다 판매값 +1%, 50개를 딸 때마다 별이 하나씩 붙어요.',
+ +sec('가공장 (귤청·귤 초콜릿)','귤을 팔 때마다 판매가의 30%가 <b>재료</b>로 따로 쌓여요. \'할 일\' 메뉴의 가공장에 맡기면 시간이 지난 뒤 <b>보너스 돈</b>으로 돌려받아요.','· <b>귤청</b> 60초 뒤 재료의 2배','· <b>귤 초콜릿</b> 5분 뒤 재료의 4배','맡기면 재료는 0이 되고, 하나가 끝나야 다음을 맡길 수 있어요. 판매 수익은 그대로 받고, 그 위에 얹히는 보너스예요.')
+ +sec('그 밖에','<b>필살기</b> 화면 아래 가운데 버튼. 한 번 쓰면 90초 뒤에 다시 쓸 수 있어요. 코스튬마다 범위·위력이 달라요. 보스에게도 그대로 들어가요.','<b>도감</b> 귤을 처음 따면 기록돼요. 발견한 품종마다 판매값 +1%, 50개를 딸 때마다 별이 하나씩 붙어요.',
    '<b>보스전</b> 제한시간은 100초이고 체력은 회복되지 않아요. 보스가 보여 주는 기믹 안내를 잘 보세요.','<b>환생</b> 능력치 합이 100을 넘으면 처음부터 다시 시작하고 <b>감귤정</b>을 받아요. 감귤정 하나마다 힘과 판매값 +10%. 코스튬·귤씨·도감·징표는 남아요.')}
 function openSheet(k){tab=k;arm=wipeArm=false;opened=true;S.news[k]=0;$('sheet').hidden=false;$('bt').textContent=SHEETN[k];render();$('panel').scrollTop=0;drag=false;guide();sheetHead()}
 function closeSheet(){opened=false;$('sheet').hidden=true;stopRep();guide()}
