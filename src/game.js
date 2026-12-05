@@ -27,12 +27,12 @@ const SHOP=[
  {k:'safe',n:'돌하르방 금고',max:30,base:1500,g:1.45,d:l=>`가만히 있어도 초당 ${fmt(income(l))}원`},
  {k:'ulv',n:'삼춘의 비법',max:10,base:2000,g:2.1,d:l=>`필살기 위력 ×${(1.2+l*.3).toFixed(1)}`}];
 const fmt=n=>{n=Math.floor(n);return n>=1e8?(n/1e8).toFixed(2)+'억':n>=1e5?(n/1e4).toFixed(1)+'만':n.toLocaleString()};
-const fresh=()=>({money:0,st:{pow:1,spd:1,skl:1},it:{boot:0,glove:0,safe:0,ulv:0},dex:{},open:1,badge:Array(16).fill(0),ver:2,tut:0,tabs:{map:1},news:{},cut:0,cutm:0,lift:Array(16).fill(0),soul:0,re:0,seed:10,shears:[],eq:-1,cos:[1,0,0],wear:0,pet:{sam:0,horse:0,pig:0},raw:0,mat:{},jar:null,day:'',streak:0,q:null,best:0,mute:false,seen:0});
+const fresh=()=>({money:0,st:{pow:1,spd:1,skl:1},it:{boot:0,glove:0,safe:0,ulv:0},dex:{},open:1,badge:Array(16).fill(0),ver:2,tut:0,tabs:{map:1},news:{},cut:0,cutm:0,lift:Array(16).fill(0),soul:0,re:0,seed:10,shears:[],eq:-1,cos:[1,0,0],wear:0,pet:{sam:0,horse:0,pig:0},raw:0,mat:{},jars:[],day:'',streak:0,q:null,best:0,mute:false,seen:0});
 let S=fresh();
 try{const o=JSON.parse(localStorage.getItem('gyul2'));
  if(o&&o.st){if(o.ver!=2){const b=Array(16).fill(0);(o.badge||[]).forEach((c,i)=>b[[0,1,2,11,12,13,14][i]]=c);o.badge=b;o.open=Math.min(4,o.open||1);o.ver=2}S=Object.assign(fresh(),o)}
  else{const p=JSON.parse(localStorage.getItem('gyul1'));if(p&&p.lv){S.money=p.money||0;S.dex=p.dex||{};S.open=p.open||1;S.it.glove=Math.min(10,p.lv.glove||0);S.it.boot=Math.min(10,p.lv.boot||0);S.st.pow=1+2*(p.lv.shear||0)}}}catch(e){}
-S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0},S.pet);S.mat=S.mat||{};if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
+S.badge=Array.from({length:16},(_,i)=>S.badge[i]||0);S.pet=Object.assign({sam:0,horse:0,pig:0},S.pet);S.mat=S.mat||{};S.jars=S.jars||[];if(S.jar){S.jars.push(S.jar);S.jar=null}if(S.raw>0){S.money+=Math.round(S.raw*2);S.raw=0}
 const MATP=.2,MATN=10,matUnit=i=>V[i].p/4*skillMul()*.6;
 const save=()=>{try{S.seen=Date.now();localStorage.setItem('gyul2',JSON.stringify(S))}catch(e){}};
 const bonus=()=>S.badge.reduce((a,c,i)=>a+c*(1+Math.floor(i/3)),0);
@@ -125,9 +125,10 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  if(tab=='pet')h=PET.map(i=>row('',`${i.n} ${S.pet[i.k]?'Lv.'+S.pet[i.k]:'(아직 없음)'}`,i.d(Math.max(1,S.pet[i.k])),buy('p',i,S.pet[i.k]))).join('');
  if(tab=='job'){h=note(`오늘의 할 일 · ${S.streak}일 연속 접속`)+QS.map(q=>{const n=S.q?S.q[q.k]:0,done=S.q&&S.q.got[q.k];return row('',q.n,`${Math.min(n,q.need)}/${q.need} · 보상 귤씨 ${q.seed}`,`<button data-a="q:${q.k}"${done||n<q.need?' disabled':''}>${done?'완료':'받기'}</button>`)}).join('')
   +note('도전')+row('','만장굴 (무한)',`최고 ${S.best}층 · 5층마다 귤씨 10`,'<button data-a="tower">1층부터</button>');}
- if(tab=='proc'){const j=S.jar,left=j?Math.max(0,Math.ceil((j.end-Date.now())/1000)):0,mats=Object.keys(S.mat).map(Number).sort((a,b)=>V[b].p-V[a].p);
-  h=note(`재료는 귤을 딸 때 가끔 쌓여요 · 품종당 ${MATN}개씩`)+(j?row('',j.n,left?`${left}초 남음`:'완성!',`<button data-a="take"${left?' disabled':''}>${fmt(j.pay)}원</button>`):'')
-  +(mats.length?mats.map(i=>{const n=S.mat[i],b=Math.min(MATN,n);return row(ico(i,true),`${V[i].n} ×${n}`,`귤청 ${fmt(b*matUnit(i)*3)}원 · 60초<br>초콜릿 ${fmt(b*matUnit(i)*6)}원 · 5분`,j?'':`<span class="bt"><button data-a="jar:0-${i}">귤청</button><button data-a="jar:1-${i}">초콜릿</button></span>`)}).join(''):note('재료 없음'))}
+ if(tab=='proc'){const now=Date.now(),mats=Object.keys(S.mat).map(Number).sort((x,y)=>V[y].p-V[x].p),done=S.jars.filter(j=>now>=j.end);
+  h=note(`재료는 귤을 딸 때 가끔 쌓여요 · 품종당 ${MATN}개씩 · 동시에 여러 개 가능`)
+  +(S.jars.length?S.jars.map(j=>{const left=Math.max(0,Math.ceil((j.end-now)/1000));return row('',j.n,left?`${left>=60?Math.floor(left/60)+'분':''}${left%60?(left>=60?' ':'')+left%60+'초':''} 남음`:'완성!',`<button data-a="take:${j.id}"${left?' disabled':''}>${fmt(j.pay)}원</button>`)}).join('')+(done.length>1?row('',`완성 ${done.length}개`,'',`<button data-a="takeall">모두 받기</button>`):''):'')
+  +(mats.length?mats.map(i=>{const n=S.mat[i],b=Math.min(MATN,n);return row(ico(i,true),`${V[i].n} ×${n}`,`귤청 ${fmt(b*matUnit(i)*3)}원 · 60초<br>초콜릿 ${fmt(b*matUnit(i)*6)}원 · 5분`,`<span class="bt"><button data-a="jar:0-${i}">귤청</button><button data-a="jar:1-${i}">초콜릿</button></span>`)}).join(''):note('재료 없음'))}
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}%`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='help')h=helpHtml();
  if(tab=='re'){const ok=total()>=100,n=Math.floor(total()/20);h=row('','환생',`능력치 합 ${total()}/100<br>코스튬·귤씨·도감·징표만 남아요`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?`감귤정 +${n}`:'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
@@ -151,8 +152,8 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='cos'){const c=COS[k];if(S.seed<c.cost)return;S.seed-=c.cost;S.cos[k]=1;S.wear=+k;sfx.gold()}
  if(t=='wear')S.wear=+k;
  if(t=='q'){const q=QS.find(q=>q.k==k);if(S.q.got[k]||S.q[k]<q.need)return;S.q.got[k]=1;S.seed+=q.seed;sfx.gold()}
- if(t=='jar'){const [kd,iv]=k.split('-').map(Number),n=Math.min(MATN,S.mat[iv]||0);if(!n||S.jar)return;S.jar={n:`${kd?'귤 초콜릿':'귤청'} · ${V[iv].n} ${n}개`,pay:Math.round(n*matUnit(iv)*(kd?6:3)),end:Date.now()+(kd?300:60)*1000};S.mat[iv]-=n;if(!S.mat[iv])delete S.mat[iv];sfx.buy()}
- if(t=='take'){if(!S.jar||Date.now()<S.jar.end)return;S.money+=S.jar.pay;toast(`${S.jar.n} 판매! +${fmt(S.jar.pay)}원`);S.jar=null;sfx.gold()}
+ if(t=='jar'){const [kd,iv]=k.split('-').map(Number),n=Math.min(MATN,S.mat[iv]||0);if(!n)return;S.jars.push({id:Date.now()+Math.random(),n:`${kd?'귤 초콜릿':'귤청'} · ${V[iv].n} ${n}개`,pay:Math.round(n*matUnit(iv)*(kd?6:3)),end:Date.now()+(kd?300:60)*1000});S.mat[iv]-=n;if(!S.mat[iv])delete S.mat[iv];sfx.buy()}
+ if(t=='take'||t=='takeall'){const now=Date.now(),ok=S.jars.filter(j=>now>=j.end&&(t=='takeall'||String(j.id)==k));if(!ok.length)return;const sum=ok.reduce((a,j)=>a+j.pay,0);S.money+=sum;S.jars=S.jars.filter(j=>!ok.includes(j));toast(ok.length>1?`${ok.length}개 판매! +${fmt(sum)}원`:`${ok[0].n} 판매! +${fmt(sum)}원`);sfx.gold()}
  if(t=='tower'){go(TOWER,0)}
  if(t=='re'){if(total()<100)return;if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,seed:S.seed,shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,cutm:1,tut:3,tabs:S.tabs,news:S.news,soul:S.soul+Math.floor(total()/20),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast('환생했어요! 감귤정의 힘이 깃들어요')}
  if(t=='wipe'){if(!wipeArm){wipeArm=true;render();return}wipeArm=false;S=fresh();tab='map';daily();go(-1,0)}
