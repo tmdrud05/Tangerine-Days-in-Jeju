@@ -13,7 +13,10 @@ const COS=[{n:'갈옷',cost:0,body:'#b8682c',hat:'#f2cf6a',ult:'큰 휘두르기
  {n:'조랑말 기수',cost:480,body:'#8a5a34',hat:'#3a2a20',acc:'rider',ult:'말발굽 질주',d:'가로로 길게',m:.9,rx:.55,ry:.1},
  {n:'유채꽃 한복',cost:650,body:'#f2c81c',hat:'#7ab84a',acc:'flower',ult:'꽃바람',d:'넓게 · 보스 1초 정지',m:.8,rx:.45,ry:.3,stun:1},
  {n:'용왕 갑옷',cost:850,body:'#2a4aa8',hat:'#ffd830',acc:'horn',ult:'용의 포효',d:'넓고 세게 · 보스 2초 정지',m:1.1,rx:.38,ry:.24,wave:1,stun:2},
- {n:'귤 요정',cost:1100,body:'#ff8a1f',hat:'#7ac850',acc:'wing',ult:'귤 폭죽',d:'가장 넓고 세게',m:1.3,rx:.5,ry:.35}];
+ {n:'귤 요정',cost:1100,body:'#ff8a1f',hat:'#7ac850',acc:'wing',ult:'귤 폭죽',d:'가장 넓고 세게',m:1.3,rx:.5,ry:.35},
+ {n:'억새 바람막이',cost:0,re:1,body:'#c9a86a',hat:'#8a6a3a',acc:'scarf',ult:'억새 바람',d:'세로로 길게 · 보스 1초 정지',m:1,rx:.2,ry:.4,stun:1},
+ {n:'한라 눈옷',cost:0,re:2,body:'#dcecff',hat:'#6aa8e0',acc:'frost',ult:'눈보라',d:'넓게 · 보스 1.5초 정지',m:.7,rx:.5,ry:.3,stun:1.5},
+ {n:'노을 선장복',cost:0,re:3,body:'#b8402a',hat:'#f2c24a',acc:'captain',ult:'노을 일격',d:'좁고 센 일격 · 파도',m:1.4,rx:.22,ry:.14,wave:1}];
 const PET=[{k:'sam',o:2,n:'삼춘',max:20,base:30000,g:1.85,d:l=>`함께 수확 (내 힘의 ${l*3+7}%)`},
  {k:'dog',o:8,n:'누렁이',max:10,base:12000,g:1.9,d:l=>`콤보 유지 시간 +${(l*.25).toFixed(2)}초`},
  {k:'gull',o:10,n:'갈매기',max:10,base:20000,g:1.9,d:l=>`필살기 재사용 시간 −${l*4}%`},
@@ -67,7 +70,7 @@ function singerDraw(o){const x=o.x,y=o.y,t=performance.now(),on=CON.on;shadow(x,
  if(on)for(let k=0;k<3;k++){const ph=((t/25+k*26)%78)/78;X.globalAlpha=1-ph;X.font=`900 12px ${FONT}`;X.textAlign='center';X.fillStyle='#ffe23d';X.strokeStyle=INK;X.lineWidth=2.6;X.strokeText(k%2?'♫':'♪',x+(k-1)*13+Math.sin(t/300+k)*4,y-34-ph*26);X.fillText(k%2?'♫':'♪',x+(k-1)*13+Math.sin(t/300+k)*4,y-34-ph*26);X.globalAlpha=1}
  const el=on&&TE.event.duration?Math.max(0,TE.event.duration-TE.event.currentTime)|0:0;
  text('가수 이건희',x,y-40,'#fff',8.2);if(on)text(`공연 중 ${Math.floor(el/60)}:${String(el%60).padStart(2,'0')}`,x,y-50,'#ffe23d',7.6)}
-function npcDraw(o){if(o.singer){singerDraw(o);return}const N=NPCS[o.i],x=o.x,y=o.y,r=npcReady(o.i);shadow(x,y+1,9);inked(x,y,()=>chibi(x,y+3,{k:.95,body:N.body,hat:N.hat,mask:N.mask,acc:N.acc,face:me.x>=x?1:-1,moving:false,swing:0,blade:0,tool:false}));text(N.n.replace('돌하르방 ','')+(r?' !':''),x,y-38,r?'#ffe23d':'#fff',8.2)}
+function npcDraw(o){if(o.singer){singerDraw(o);return}const N=NPCS[o.i],x=o.x,y=o.y,r=npcReady(o.i);shadow(x,y+1,9);inked(x,y,()=>chibi(x,y+3,{k:.95,body:N.body,hat:N.hat,mask:N.mask,acc:N.acc,face:me.x>=x?1:-1,moving:false,swing:0,blade:0,tool:false}));const gf=giftReady();text(N.n.replace('돌하르방 ','')+(r?' !':'')+(gf?' · 선물':''),x,y-38,r||gf?'#ffe23d':'#fff',8.2)}
 
 const save=()=>{if(!HAS_SAVE&&!$('splash').classList.contains('off'))return;try{S.seen=Date.now();localStorage.setItem('gyul2',JSON.stringify(S))}catch(e){}};
 const bonus=()=>S.badge.reduce((a,c,i)=>a+c*(1+Math.floor(i/3)),0);
@@ -156,7 +159,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  if(tab=='up'){h=cutRow()+(S.even?'<div class="evenlink">':'')+ST.map(s=>row('',`${s.n} Lv.${S.st[s.k]}${bonus()?` (+${bonus()})`:''}`,s.d(),btn('s:'+s.k,fmt(evenCost(s.k))+'원',evenCost(s.k)))).join('')+(S.even?'</div>':'')+note(`징표: ${AREA.map((a,i)=>S.badge[i]?`${a.badge} ${S.badge[i]}/5`:'').filter(Boolean).join(', ')||'아직 없음'}`)}
  if(tab=='boss')h=bossHtml();if(tab=='inv')h=invHtml();
  if(tab=='gear'){const can=[0,1,2,3].find(g=>S.shears.filter(x=>x.g==g).length>=3);
-  h=''+'<div class="g2">'+COS.map((c,i)=>row(cosIco(i),c.n,`${c.ult} · ${c.d}`,S.wear==i?'<button disabled>입는 중</button>':S.cos[i]?`<button data-a="wear:${i}">입기</button>`:sb('cos:'+i,c.cost+'귤씨',c.cost))).join('')+'</div>'}
+  h=''+'<div class="g2">'+COS.map((c,i)=>row(cosIco(i),c.n,`${c.ult} · ${c.d}`,S.wear==i?'<button disabled>입는 중</button>':!S.cos[i]&&c.re&&S.re<c.re?`<button disabled>환생 ${c.re}회 필요</button>`:S.cos[i]?`<button data-a="wear:${i}">입기</button>`:sb('cos:'+i,c.cost?c.cost+'귤씨':'받기',c.cost))).join('')+'</div>'}
  if(tab=='pet')h='<div class="g2">'+PET.slice().sort((a,b)=>a.o-b.o).map(i=>{const lock=S.open<i.o&&!S.pet[i.k];return row(icoSG('pet_'+i.k,PETICO[i.k]),`${i.n}${S.pet[i.k]?' Lv.'+S.pet[i.k]:''}`,lock?`${i.o}지역 개방시`:i.d(Math.max(1,S.pet[i.k])),lock?'<button disabled>잠김</button>':buy('p',i,S.pet[i.k]))}).join('')+'</div>';
  if(tab=='proc'){const now=Date.now(),slots=SLOTS(),full=S.jars.length>=slots,sp=S.fac.spd,n=Math.min(S.mat,CAP()),fin=S.jars.filter(j=>now>=j.end).length;
   const cells=Array.from({length:slots},(_,i)=>{const j=S.jars[i];if(!j)return '<div class="slot"><small>빈 칸</small></div>';
@@ -165,7 +168,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
   h=`<div class="slots">${cells}</div><div class="mline"><span>재료 <b>${fmt(S.mat)}</b> · 1회 최대 ${fmt(CAP())}</span>${fin>1?'<button data-a="takeall">모두 받기</button>':''}</div>`
   +REC.map((r,i)=>{const lock=S.open<r.o;return row('',r.n,lock?`${r.o}지역 개방시`:`${fmtSec(procTime(r.s))} · ${fmt(n*matUnit()*r.m)}원`,`<button data-a="jar:${i}"${lock||full||n<1?' disabled':''}>${lock?'잠김':'만들기'}</button>`)}).join('')
   +row('',`가공 속도 Lv.${sp}`,`시간 −${sp*6}%`+(sp<SPD_MAX?` → −${(sp+1)*6}%`:''),sp<SPD_MAX?btn('fac:spd',fmt(spdCost(sp))+'원',spdCost(sp)):'<button disabled>최대</button>')}
- if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${N.say}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
+ if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${npcSay(i)}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}% · ★ 그 품종 50개 수확마다 1개 (최대 5)`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='help')h=helpHtml();
  if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>이후 나무 체력 +${(S.re+1)*15}% · 보스 피해 +${(S.re+1)*6}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
@@ -186,7 +189,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='boss'){if(S.lift[+k]>=FLOORS)go(+k,FLOORS)}
  if(t=='go'){if(unlocked(+k))go(+k,0)}
  if(t=='eq')S.eq=+k;
- if(t=='cos'){const c=COS[k];if(S.seed<c.cost)return;S.seed-=c.cost;S.cos[k]=1;S.wear=+k;sfx.gold()}
+ if(t=='cos'){const c=COS[k];if(S.seed<c.cost||c.re&&S.re<c.re)return;S.seed-=c.cost;S.cos[k]=1;S.wear=+k;sfx.gold()}
  if(t=='wear')S.wear=+k;
 
  if(t=='fac'){if(true){const c=spdCost(S.fac.spd);if(S.fac.spd>=SPD_MAX||S.money<c)return;S.money-=c;S.fac.spd++}sfx.gold()}
@@ -556,9 +559,12 @@ function chibi(x,y,o){const g=SG,t=performance.now(),m=o.moving,sw=m?Math.sin(t/
  el(g,-5.6,-25.4,3.4,5,'#7a4a34',.35);
  el(g,0,-27.2,12.4,3.9,dim(o.hat,.2),-.06);el(g,0,-28,12.2,3.5,o.hat,-.06);orb(g,-.3,-30.6,7.2,5,o.hat,.55);ln(g,'#d8643a',1.7,[-6.8,-29.2,0,-27.6,6.6,-30]);
  if(o.acc=='flower'){for(let k=0;k<5;k++)el(g,-5+Math.cos(k*1.257)*2.3,-31+Math.sin(k*1.257)*2.3,1.5,1.5,'#fff6d0');el(g,-5,-31,1.3,1.3,'#ff9a3a')}
+ if(o.acc=='frost'){for(const [x,y] of [[-5,-31],[0,-33],[5,-31]])el(g,x,y,1.3,1.3,'#fff')}
+ if(o.acc=='captain'){ln(g,'#fff2b0',1.6,[-6,-28,0,-26.6,6,-28]);el(g,0,-30,1.8,1.8,'#fff2b0')}
  if(o.acc=='horn')for(const s of [-1,1])poly(g,'#ffe27a',[[s*5,-29],[s*9,-37],[s*8.4,-28]]);
  if(o.acc=='rider'){ln(g,'#e8e0d0',1.2,[-6.6,-28.6,0,-27,6.4,-29.6]);ln(g,'#c83a2a',2,[-4.8,-15.6,0,-14.4,4.8,-15.6])}
  if(o.acc=='pack'){ln(g,'#e8442a',1.6,[-4.4,-15.5,0,-14.2,4.4,-15.5])}
+ if(o.acc=='scarf'){ln(g,'#7a9a4a',2.4,[-4.8,-15.6,0,-14.2,4.8,-15.6]);ln(g,'#7a9a4a',2,[3.6,-14.6,4.6,-10.8])}
  if(o.tool!==false){g.save();g.translate(7.4,-11);if(o.swing>0){const p=1-Math.min(1,o.swing/.14);g.rotate(.3+p*1.9);g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=3.2*(1-p)+.4;g.beginPath();g.arc(0,0,15,-1.9,-1.9+p*1.4+.5);g.stroke()}else g.rotate(.55);g.scale(1.22,1.22);SHW=.6*OLU/(1.22*(o.k||1));shears(g,0,-3.4,o.blade);SHW=.6;g.restore()}
  ln(g,o.body,3.2,[3.8,-13.4,6,-11.5,7.4,-11]);orb(g,7.6,-11,2,2,'#ffd9b0',.4);g.restore()}
 const movingMe=()=>Math.hypot(me.tx-me.x,me.ty-me.y)>1;
@@ -657,6 +663,17 @@ const phaseName=f=>f<.18?'새벽':f<.58?'낮':f<.72?'일몰':'밤';
 const hr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 /* daily event: about half of all days have one (hash of the day number) */
 const DEV=[['풍년','수익 +15%'],['황금 아침','황금 나무 ×2'],['보물의 날','보물상자 자주'],['장날','재료 ×1.5'],['숙성의 날','가공 시간 -30%'],['귤씨 바람','귤씨 보상 +50%'],['삼춘 응원','삼춘 힘 ×2']];
+const EVSAY=[['풍년이라 나무가 휘었네','오늘은 값이 좋다더라','복이 넘치는 날이로다','큰 파도 같은 풍년이오'],
+ ['아침 햇살에 황금 나무가 번쩍!','황금 나무 놓치지 마라','금빛은 복의 빛이니라','바닷속에도 금빛이 비쳤소'],
+ ['오늘은 보물상자가 잘 열려','땅속에 뭔가 묻혀 있대','숨은 보물이 눈뜨는 날','용궁 보물도 들썩이오'],
+ ['장날이라 재료가 잘 팔려','장 구경 다녀왔니?','장터에도 복이 모이는구나','바다 장터가 열렸소'],
+ ['오늘은 숙성이 빨라지는 날','항아리가 잘 익겠구나','익는 것도 복이로다','바다 소금이 잘 듭니다'],
+ ['바람 타고 귤씨가 날아와','바람 좋다! 귤씨 줍자','바람에도 복이 실렸네','물결에 씨앗이 실려 왔소'],
+ ['삼춘이 오늘 힘이 넘치네','삼춘 응원하러 왔구나','삼춘께도 복을 내리노라','삼춘 소문이 바다에 닿았소']];
+const npcSay=i=>evId()>=0&&EVSAY[evId()]?EVSAY[evId()][i]:NPCS[i].say,giftReady=()=>evId()>=0&&S.evGift!==dayNo();
+function giftTake(){if(!giftReady())return;S.evGift=dayNo();const e=evId(),m=Math.round(V[M[Math.max(0,Math.min(S.open-1,MAIN-1))].pool[0][0]].p*3*skillMul());let t;
+ if(e==0||e==6){S.money+=m;t=`${fmt(m)}원`}else if(e==3){const q=Math.ceil(CAP()*.25);S.mat+=q;t=`가공 재료 ${fmt(q)}`}else if(e==4){S.jars.forEach(j=>j.end-=600000);t='가공 10분 단축'}else{const q=[0,3,4,0,0,5][e];S.seed+=q;t=`귤씨 ${q}`}
+ toast(`${DEV[e][0]} 선물 · ${t}`);sfx.gold();head();save()}
 let evC=[-9,-1];const evId=()=>{const d=dayNo();if(evC[0]!=d)evC=[d,hr(d*3.77+5.1)<.4?Math.floor(hr(d*9.13+2.2)*DEV.length):-1];return evC[1]};
 const singerHere=()=>CON.on||hr(dayNo()*7.31+(S.t0||0)%9973)<.1;
 let lastDay=-1;
@@ -726,7 +743,7 @@ function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')
 function arrive(o){if(o.type=='gate'){if(unlocked(o.to))go(o.to,0);else{toast(o.to<MAIN?`${AREA[o.to-1].boss} 격파시 개방`:`숨은 밭 조건: ${HID[o.to-MAIN].t}`);me.target=null}}
  else if(o.type=='next'){if(area==TOWER){S.best=Math.max(S.best,floor+1);if((floor+1)%5==0){S.seed+=10;toast('5층 돌파! 귤씨 +10')}}go(area,floor+1);save()}
  else if(o.type=='chest')openChest(o)
- else if(o.type=='npc'){me.target=null;if(o.singer)concertStart();else openSheet('ach')}
+ else if(o.type=='npc'){me.target=null;if(o.singer)concertStart();else{giftTake();openSheet('ach')}}
  else if(o.type=='store'){me.target=null;if(S.tabs.proc)openSheet('proc');else toast('3지역 개방시')}}
 function nearest(){let best=null,bd=1e9;for(const o of objs){if(o.type=='gate'||o.type=='store'||o.type=='npc'||o.dead)continue;if(o.type=='next'||o.type=='chest')return o;const d=Math.hypot(o.x-me.x,o.y-me.y);if(d<bd){bd=d;best=o}}return best}
 
