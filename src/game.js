@@ -149,7 +149,7 @@ $('home').onclick=()=>{if(area>=0)go(-1,0)};$('opt').onclick=()=>setModal();
 $('ult').onclick=()=>{if(ult>0||area<0)return;ult=90*(1-S.pet.gull*.04);S.stat.ult++;const C=COS[S.wear],d=ult1();me.swing=.3;sfx.boom();quake=.4;if(C.wave)wave=.8;else flash=.2;
  if(C.stun&&boss)boss.stun=C.stun;
  for(const o of [...objs])if((o.type=='crop'||o.type=='boss')&&Math.abs(o.x-me.x)<VW*C.rx&&Math.abs(o.y-me.y)<VH*C.ry)hit(o,d,true)};
-let tab='map',arm=false;
+let tab='map',arm=false,dsub=0;
 const row=(l,t,s,btn)=>`<div class="row">${l}<div class="t">${t}<small>${s}</small></div>${btn||''}</div>`;
 const btn=(a,label,cost)=>`<button data-a="${a}"${cost!=null?` data-c="${cost}"`:''}${cost!=null&&S.money<cost?' disabled':''}>${label}</button>`;
 function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==tab));let h='';
@@ -157,7 +157,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  const note=s=>`<p class="note">${s}</p>`,sb=(a,label,n)=>`<button data-a="${a}"${S.seed<n?' disabled':''}>${label}</button>`;
  if(tab=='map')h=note(`지역 ${M.slice(0,N).filter((m,i)=>unlocked(i)).length}/${N} 열림`)+'<div class="g2">'+M.slice(0,N).map((m,i)=>{const ok=unlocked(i),secret=!ok&&i>=MAIN;return row(secret?`<span class="dot" style="background:#8d8478"></span>`:ico(m.pool[0][0],ok),secret?'??? 숨은 밭':m.n,ok?`품종 ${found(i)}/6 · ${AREA[i].boss}`:secret?HID[i-MAIN].t:'이전 보스 격파시',`<span class="bt"><button data-a="go:${i}"${ok?'':' disabled'}>${ok?'1층':'잠김'}</button>${ok&&S.lift[i]>=FLOORS?`<button data-a="boss:${i}">보스</button>`:''}</span>`)}).join('')+(S.open>=5?row(ico(M[TOWER].pool[0][0],true),'무한 오름',`최고 ${S.best}층`,'<span class="bt"><button data-a="go:16">입장</button></span>'):'')+'</div>';
  if(tab=='up'){h=cutRow()+(S.even?'<div class="evenlink">':'')+ST.map(s=>row('',`${s.n} Lv.${S.st[s.k]}${bonus()?` (+${bonus()})`:''}`,s.d(),btn('s:'+s.k,fmt(evenCost(s.k))+'원',evenCost(s.k)))).join('')+(S.even?'</div>':'')+note(`징표: ${AREA.map((a,i)=>S.badge[i]?`${a.badge} ${S.badge[i]}/5`:'').filter(Boolean).join(', ')||'아직 없음'}`)}
- if(tab=='boss')h=bossHtml();if(tab=='inv')h=invHtml();
+ if(tab=='inv')h=invHtml();
  if(tab=='gear'){const can=[0,1,2,3].find(g=>S.shears.filter(x=>x.g==g).length>=3);
   h=''+'<div class="g2">'+COS.map((c,i)=>row(cosIco(i),c.n,`${c.ult} · ${c.d}`,S.wear==i?'<button disabled>입는 중</button>':!S.cos[i]&&c.re&&S.re<c.re?`<button disabled>환생 ${c.re}회 필요</button>`:S.cos[i]?`<button data-a="wear:${i}">입기</button>`:sb('cos:'+i,c.cost?c.cost+'귤씨':'받기',c.cost))).join('')+'</div>'}
  if(tab=='pet')h='<div class="g2">'+PET.slice().sort((a,b)=>a.o-b.o).map(i=>{const lock=S.open<i.o&&!S.pet[i.k];return row(icoSG('pet_'+i.k,PETICO[i.k]),`${i.n}${S.pet[i.k]?' Lv.'+S.pet[i.k]:''}`,lock?`${i.o}지역 개방시`:i.d(Math.max(1,S.pet[i.k])),lock?'<button disabled>잠김</button>':buy('p',i,S.pet[i.k]))}).join('')+'</div>';
@@ -170,6 +170,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
   +row('',`가공 속도 Lv.${sp}`,`시간 −${sp*6}%`+(sp<SPD_MAX?` → −${(sp+1)*6}%`:''),sp<SPD_MAX?btn('fac:spd',fmt(spdCost(sp))+'원',spdCost(sp)):'<button disabled>최대</button>')}
  if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${npcSay(i)}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}% · ★ 그 품종 50개 수확마다 1개 (최대 5) · 판매값 +0.5%씩`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
+ if(tab=='dex')h=`<div class="dseg"><button data-a="dsub:0"${dsub?'':' class="on"'}>귤</button><button data-a="dsub:1"${dsub?' class="on"':''}>보스</button></div>`+(dsub?bossHtml():h);
  if(tab=='help')h=helpHtml();
  if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>이후 나무 체력 +${(S.re+1)*15}% · 보스 피해 +${(S.re+1)*6}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
  const y=$('panel').scrollTop;$('panel').innerHTML=h;$('panel').scrollTop=y}
@@ -186,6 +187,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='pull'){if(S.seed<10)return;if(S.shears.length>=40){toast('가위 가득 · 합성 필요');return}S.seed-=10;const x=pull();S.shears.push(x);S.eq=bestEq();toast(`${GR[x.g].n} 가위! ${OPT[x.o]} +${x.v}%`);if(x.g>=2){flash=.3;sfx.gold()}else sfx.buy()}
  if(t=='mix'){const g=[0,1,2,3].find(g=>S.shears.filter(x=>x.g==g).length>=3);if(g==null)return;const use=S.shears.filter(x=>x.g==g).sort((a,b)=>a.v-b.v).slice(0,3);S.shears=S.shears.filter(x=>!use.includes(x));const x=pull(g+1);S.shears.push(x);S.eq=bestEq();toast(`합성 성공! ${GR[x.g].n} 가위`);sfx.gold()}
  if(t=='cut'){const n=CUT[S.cut+1];if(!n||S.open<S.cut+1||S.money<n.c)return;S.money-=n.c;S.seed-=n.s;S.cut++;if(S.tut==1)S.tut=2;toast(`${n.n} 장착! 배율 ×${n.m}`);flash=.2;sfx.gold()}
+ if(t=='dsub'){dsub=+k}
  if(t=='boss'){if(S.lift[+k]>=FLOORS)go(+k,FLOORS)}
  if(t=='go'){if(unlocked(+k))go(+k,0)}
  if(t=='eq')S.eq=+k;
@@ -688,7 +690,7 @@ function comboPill(){const e=$('combo'),on=combo>1&&area>=0;if(e.hidden==on)e.hi
 /* ===== first minutes: tutorial, goal line, menu unlocking, boss forecast, hold-to-buy ===== */
 /* ultimate damage: no boss cap; the base coefficient is lowered instead (was 2+ulv*.5) */
 const ult1=()=>dmg()*(1.2+S.it.ulv*.3)*COS[S.wear].m;
-const TABS={boss:()=>S.badge.some(b=>b),inv:()=>S.tut>=1,map:()=>true,help:()=>true,ach:()=>S.tut>=1,up:()=>S.tut>=1,dex:()=>Object.keys(S.dex).length>=3,gear:()=>S.badge.some(b=>b),pet:()=>S.badge.some(b=>b)&&S.money>=2000||S.pet.sam>0,proc:()=>S.open>=3,re:()=>total()>=60||S.re>0};
+const TABS={inv:()=>S.tut>=1,map:()=>true,help:()=>true,ach:()=>S.tut>=1,up:()=>S.tut>=1,dex:()=>Object.keys(S.dex).length>=3||S.badge.some(b=>b),gear:()=>S.badge.some(b=>b),pet:()=>S.badge.some(b=>b)&&S.money>=2000||S.pet.sam>0,proc:()=>S.open>=3,re:()=>total()>=60||S.re>0};
 function tabs(quiet){let fresh_=null;for(const k in TABS){if(!S.tabs[k]&&TABS[k]()){S.tabs[k]=1;if(k!='map'&&!quiet){S.news[k]=1;fresh_=k}}}
  document.querySelectorAll('nav button').forEach(b=>{const k=b.dataset.tab;b.hidden=!S.tabs[k];b.classList.toggle('new',!!S.news[k])});
  if(fresh_)sfx.gold()}
@@ -882,7 +884,7 @@ function cutRow(){const c=CUT[S.cut],n=CUT[S.cut+1];if(!n)return row(`<span clas
  return row(`<span class="cut">✂</span>`,`가위 · ${c.n}`,`배율 ×${c.m} → <b>×${n.m}</b> (${n.n})${n.s?`<br>귤씨 ${n.s}개 필요 (보유 ${S.seed})`:''}`,`<button data-a="cut"${S.seed>=n.s?` data-c="${n.c}"`:''}${S.seed<n.s||S.money<n.c?' disabled':''}>${fmt(n.c)}원</button>`)}
 
 /* ===== v7: popup menus ===== */
-const SHEETN={boss:'보스 도감',inv:'기록',map:'지도',help:'도움말',ach:'도전과제',up:'강화',gear:'코스튬',pet:'동료',proc:'가공',dex:'도감',re:'환생'};
+const SHEETN={inv:'기록',map:'지도',help:'도움말',ach:'도전과제',up:'강화',gear:'코스튬',pet:'동료',proc:'가공',dex:'도감',re:'환생'};
 
 /* ===== v25: boss dex, trophies, inventory ===== */
 const TRT=50,TRS=[0,10,15],STAR5='12,2 15,9 22,9.5 16.5,14 18.5,21.5 12,17.5 5.5,21.5 7.5,14 2,9.5 9,9';
