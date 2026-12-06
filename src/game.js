@@ -508,7 +508,7 @@ const SHD=[
  {c:'#fff2b0',e:'#e89a10',h:'wing',hc:'#ff8a3c',pts:[[-1.6,0],[-1,-13],[0,-20],[3,-15],[2.4,-12],[4.8,-9],[2.4,-6],[2.2,0]],x:'god'}];
 let SHW=.6,SHG=true;function shears(g,x,y,t){const d=SHD[Math.max(0,Math.min(12,t|0))],star=(a,b,r,c)=>{const p=[];for(let i=0;i<10;i++){const q=i*.628-1.571,l=i%2?r*.45:r;p.push([a+Math.cos(q)*l,b+Math.sin(q)*l])}poly(g,c,p)};
  g.save();g.translate(x,y);g.lineCap=g.lineJoin='round';
- if(SHG&&(d.x=='glow'||d.x=='star'||d.x=='god')){const c=d.x=='glow'?'190,100,255':d.x=='star'?'110,180,255':'255,200,60',f=g.createRadialGradient(0,-7,0,0,-7,14);f.addColorStop(0,`rgba(${c},.75)`);f.addColorStop(1,`rgba(${c},0)`);el(g,0,-7,14,14,f)}
+ if(false){const c=d.x=='glow'?'190,100,255':d.x=='star'?'110,180,255':'255,200,60',f=g.createRadialGradient(0,-7,0,0,-7,14);f.addColorStop(0,`rgba(${c},.75)`);f.addColorStop(1,`rgba(${c},0)`);el(g,0,-7,14,14,f)}
  for(const s of [-1,1]){g.save();g.rotate(s*.25);g.scale(s,1);
   g.beginPath();d.pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.strokeStyle=d.e;g.lineWidth=SHW;g.stroke();g.fillStyle=d.c;g.fill();
   ln(g,'rgba(255,255,255,.8)',.4,[-.3,-1.5,-.2,-10]);

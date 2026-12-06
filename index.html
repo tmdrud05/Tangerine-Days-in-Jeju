@@ -306,7 +306,7 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 <body>
 <script>try{const n=Date.now(),l=+localStorage.gyulR||0;if(!navigator.webdriver&&n-l>30000){localStorage.gyulR=n;location.reload()}}catch(e){}
 addEventListener('error',e=>{try{if(document.getElementById('errbox'))return;const d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#fff;color:#a00;border:2px solid #a00;border-radius:10px;padding:8px;font:12px/1.4 sans-serif;word-break:break-all';d.textContent='오류: '+(e.message||'')+' ('+(e.lineno||0)+')';document.body.appendChild(d)}catch(x){}})</script>
-<script>/*BUILD:1796521747*/(function(){const cur='1796521747';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796523165*/(function(){const cur='1796523165';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:var(--ol) solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:var(--ol) solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -876,7 +876,7 @@ const SHD=[
  {c:'#fff2b0',e:'#e89a10',h:'wing',hc:'#ff8a3c',pts:[[-1.6,0],[-1,-13],[0,-20],[3,-15],[2.4,-12],[4.8,-9],[2.4,-6],[2.2,0]],x:'god'}];
 let SHW=.6,SHG=true;function shears(g,x,y,t){const d=SHD[Math.max(0,Math.min(12,t|0))],star=(a,b,r,c)=>{const p=[];for(let i=0;i<10;i++){const q=i*.628-1.571,l=i%2?r*.45:r;p.push([a+Math.cos(q)*l,b+Math.sin(q)*l])}poly(g,c,p)};
  g.save();g.translate(x,y);g.lineCap=g.lineJoin='round';
- if(SHG&&(d.x=='glow'||d.x=='star'||d.x=='god')){const c=d.x=='glow'?'190,100,255':d.x=='star'?'110,180,255':'255,200,60',f=g.createRadialGradient(0,-7,0,0,-7,14);f.addColorStop(0,`rgba(${c},.75)`);f.addColorStop(1,`rgba(${c},0)`);el(g,0,-7,14,14,f)}
+ if(false){const c=d.x=='glow'?'190,100,255':d.x=='star'?'110,180,255':'255,200,60',f=g.createRadialGradient(0,-7,0,0,-7,14);f.addColorStop(0,`rgba(${c},.75)`);f.addColorStop(1,`rgba(${c},0)`);el(g,0,-7,14,14,f)}
  for(const s of [-1,1]){g.save();g.rotate(s*.25);g.scale(s,1);
   g.beginPath();d.pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.strokeStyle=d.e;g.lineWidth=SHW;g.stroke();g.fillStyle=d.c;g.fill();
   ln(g,'rgba(255,255,255,.8)',.4,[-.3,-1.5,-.2,-10]);
