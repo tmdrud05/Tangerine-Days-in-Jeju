@@ -447,7 +447,7 @@ const choga=()=>sheet('house',72,52,g=>{rr(g,13,24,46,25,4,vg(g,24,49,'#fbeccb',
 function house(x,y){shadow(x,y+17,34,7);blit(choga(),x,y+20)}
 function bgSheet(){const key=area+'_'+W+'_'+H;if(BG.key==key)return BG.c;const T=area<0?{g:'#8fcf68',g2:'#74b556',fl:'#ffe34d',path:'#ecd7a8',deco:'village'}:TH[area],D=T.deco,c=document.createElement('canvas'),q=3;c.width=(W+2*MG)*q;c.height=(H+2*MG)*q;const g=c.getContext('2d');g.scale(q,q);g.translate(MG,MG);g.lineCap=g.lineJoin='round';const R_=rng(area*131+floor*7+977);
  const base=mix(T.g,'#cfe6b0',D=='coral'||D=='forest'?0:.14),n=W*H/79200,n2=(W+2*MG)*(H+2*MG)/79200,RX=()=>R_()*(W+2*MG)-MG,RY=()=>R_()*(H+2*MG)-MG;g.fillStyle=base;g.fillRect(-MG,-MG,W+2*MG,H+2*MG);
- for(let i=0;i<46*n2;i++){const x=RX(),y=RY(),r=14+R_()*34,col=i%2?lite(base,.16):mix(base,T.g2,.7),f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col);f.addColorStop(.6,col+'99');f.addColorStop(1,col+'00');el(g,x,y,r,r*.7,f);}
+ for(let i=0;i<46*n2;i++){const x=RX(),y=RY(),r=14+R_()*34,col=i%2?lite(base,.12):mix(base,T.g2,.32);g.globalAlpha=.5;el(g,x,y,r,r*.7,col);g.globalAlpha=1}
  const path=mix(T.path,'#fff0d0',.2);
  const road=(pts,w)=>{for(const [col,k] of [[mix(path,base,.55),w+7],[mix(path,base,.2),w+2],[path,w-3]]){g.strokeStyle=col;g.lineWidth=k;g.beginPath();g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[x,y]=pts[i];g.quadraticCurveTo(a,b,(a+x)/2,(b+y)/2)}g.lineTo(...pts[pts.length-1]);g.stroke()}};
  const wob=(x,y0,y1)=>{const p=[];for(let y=y0;y<=y1+60;y+=60)p.push([x+Math.sin(y/70)*5,y]);return p};
