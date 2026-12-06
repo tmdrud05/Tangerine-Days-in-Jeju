@@ -80,10 +80,10 @@ const dmg=()=>(eff('pow')+2)*Math.pow(1.035,eff('pow'))*soulMul()*CUT[S.cut].m;
 const swing=()=>Math.max(.1,.65/(1+(eff('spd')-1)*.055)/(1+opt('speed')/100));
 const skillMul=()=>(1+(eff('skl')-1)*.09)*soulMul()*dexMul()*(1+opt('money')/100+S.pet.pig*.03)*(S.conDay===dayNo()?1.2:1)*(evId()==0?1.15:1);
 const income=l=>l*l*10;
-const stCost=k=>Math.round(40*Math.pow(1.27,S.st[k]-1));
+const stCost=k=>Math.round(40*Math.pow(1.27,S.st[k]-1)),STK=['pow','spd','skl'],evenCost=k=>S.even?STK.reduce((a,x)=>a+stCost(x),0):stCost(k),stBuy=k=>{const c=evenCost(k);if(S.money<c)return false;S.money-=c;for(const x of S.even?STK:[k])S.st[x]++;return true};
 const total=()=>S.st.pow+S.st.spd+S.st.skl;
-/* rebirth tiers: each run needs more, pays more (감귤정 ×1/1.6/2.2.., 귤씨 30/80/150..) and makes the next run harder (trees +30% HP, boss damage +12% per rebirth) */
-const reT=()=>Math.min(S.re,3),reNeed=()=>100+90*reT(),reSoul=()=>Math.floor(total()/20*(1+.6*reT())),reSeed=()=>[30,80,150,220][reT()],reHard=()=>1+S.re*.3;
+/* rebirth tiers: each run needs more, pays more (감귤정 ×1/1.6/2.2.., 귤씨 70/170/300..) and makes the next run harder (trees +15% HP, boss damage +6% per rebirth) */
+const reT=()=>Math.min(S.re,3),reNeed=()=>100+90*reT(),reSoul=()=>Math.floor(total()/20*(1+.6*reT())),reSeed=()=>[70,170,300,440][reT()],reHard=()=>1+S.re*.15;
 const level=()=>total()+bonus()*3;
 if(!S.cutm){S.cut=Math.max(S.cut,...(S.shears||[]).map(x=>x.g*2),0);S.shears=[];S.eq=-1;S.it={boot:0,glove:0,safe:0,ulv:0};S.cutm=1}
 S.lift=Array.from({length:16},(_,i)=>(S.lift||[])[i]||(S.badge[i]?5:0));
@@ -99,7 +99,7 @@ const me={x:120,y:260,tx:120,ty:260,target:null,cd:0,swing:0,face:1,walk:0};
 let area=-1,floor=0,objs=[],got=0,boss=null,pops=[],bits=[],ult=0,drag=false,combo=0,comboT=0,quake=0,flash=0,chestT=20,wave=0;
 const sam={x:100,y:280,cd:0,t:null};
 /* horse / pig: trail the player instead of standing at a fixed offset */
-const hurtK=()=>(1-S.pet.hare*.04)*(1+S.re*.12),FOL=['horse','pig','dog','hare','gull'],FOFF={horse:2,pig:7,dog:5,hare:11,gull:-2},FPL={horse:[-26,2],pig:[30,9],dog:[-44,7],hare:[46,13],gull:[14,-2]};
+const hurtK=()=>(1-S.pet.hare*.04)*(1+S.re*.06),FOL=['horse','pig','dog','hare','gull'],FOFF={horse:2,pig:7,dog:5,hare:11,gull:-2},FPL={horse:[-26,2],pig:[30,9],dog:[-44,7],hare:[46,13],gull:[14,-2]};
 const PETPOS={horse:{x:100,y:280,f:1,m:false,R:25},pig:{x:100,y:290,f:1,m:false,R:34},dog:{x:100,y:290,f:1,m:false,R:44},hare:{x:100,y:290,f:1,m:false,R:52},gull:{x:100,y:290,f:1,m:false,R:30}};
 function petsPlace(){for(const k of FOL){const p=PETPOS[k],o=FPL[k];p.x=me.x+o[0];p.y=me.y+o[1];p.m=false}}
 function petsUpdate(dt){if(area<0)return;const on=FOL.filter(k=>S.pet[k]);for(const k of on){const p=PETPOS[k],dx=me.x-p.x,dy=me.y+FOFF[k]-p.y,d=Math.hypot(dx,dy)||1;
@@ -124,7 +124,7 @@ function hitGimmick(o,d,quiet){
 function hitFx(o,d,quiet){if(o.type=='crop'&&!o.dead){addW({k:'slash',x:o.x+rnd(-6,6),y:o.y-24+rnd(-6,6),a:rnd(-2.6,-.6),life:.2});leaves(o.x,o.y-30,quiet?1:3)}else if(o.type=='boss'&&boss){addW({k:'slash',x:o.x+rnd(-14,14),y:o.y-10+rnd(-14,10),a:rnd(-2.6,-.6),life:.2});sparks(o.x+rnd(-12,12),o.y-8+rnd(-12,8),quiet?2:5,'#fff2a0',80)}}
 function hit(o,d,quiet){if(hitGimmick(o,d,quiet))return;hitFx(o,d,quiet);hitBase(o,d,quiet)}
 function openChest(o){objs.splice(objs.indexOf(o),1);if(me.target==o)me.target=null;const seed=3+Math.floor(Math.random()*6),m=Math.round(V[M[area].pool[0][0]].p*3*skillMul());S.seed+=seed;S.money+=m;quest('g');pop(`귤씨 +${seed}`,o.x,o.y-20,'#b8ff8a');pop(`+${fmt(m)}`,o.x,o.y-6,'#ffe23d');burst(o.x,o.y-8,14,null,'#ffd21d');sfx.gold();head();save()}
-function win(){const a=area,A=AREA[a],pay=Math.round(A.reward*skillMul()*.3),seed=Math.round((8+Math.min(a,11)*2)*(evId()==5?1.5:1));boss=null;objs=[];me.target=null;S.money+=pay;S.seed+=seed;quest('b');
+function win(){const a=area,A=AREA[a],pay=Math.round(A.reward*skillMul()*.3*1.15),seed=Math.round((8+Math.min(a,11)*2)*(evId()==5?1.5:1));boss=null;objs=[];me.target=null;S.money+=pay;S.seed+=seed;quest('b');
  let msg=`${A.boss} 퇴치! +${fmt(pay)}원 · 귤씨 +${seed}`;
  if(S.badge[a]<5){S.badge[a]++;msg+=` · ${A.badge}`}
  if(a<MAIN-1&&S.open==a+1){S.open++;msg+=` · ${M[a+1].n} 개방`}
@@ -153,7 +153,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  const buy=(a,i,l)=>l>=i.max?'<button disabled>최고</button>':btn(a+':'+i.k,fmt(itCost2(i,l))+'원',itCost2(i,l));
  const note=s=>`<p class="note">${s}</p>`,sb=(a,label,n)=>`<button data-a="${a}"${S.seed<n?' disabled':''}>${label}</button>`;
  if(tab=='map')h=note(`지역 ${M.slice(0,N).filter((m,i)=>unlocked(i)).length}/${N} 열림`)+'<div class="g2">'+M.slice(0,N).map((m,i)=>{const ok=unlocked(i),secret=!ok&&i>=MAIN;return row(secret?`<span class="dot" style="background:#8d8478"></span>`:ico(m.pool[0][0],ok),secret?'??? 숨은 밭':m.n,ok?`품종 ${found(i)}/6 · ${AREA[i].boss}`:secret?HID[i-MAIN].t:'이전 보스 격파시',`<span class="bt"><button data-a="go:${i}"${ok?'':' disabled'}>${ok?'1층':'잠김'}</button>${ok&&S.lift[i]>=FLOORS?`<button data-a="boss:${i}">보스</button>`:''}</span>`)}).join('')+(S.open>=5?row(ico(M[TOWER].pool[0][0],true),'무한 오름',`최고 ${S.best}층`,'<span class="bt"><button data-a="go:16">입장</button></span>'):'')+'</div>';
- if(tab=='up'){h=cutRow()+ST.map(s=>row('',`${s.n} Lv.${S.st[s.k]}${bonus()?` (+${bonus()})`:''}`,s.d(),btn('s:'+s.k,fmt(stCost(s.k))+'원',stCost(s.k)))).join('')+note(`징표: ${AREA.map((a,i)=>S.badge[i]?`${a.badge} ${S.badge[i]}/5`:'').filter(Boolean).join(', ')||'아직 없음'}`)}
+ if(tab=='up'){h=cutRow()+(S.even?'<div class="evenlink">':'')+ST.map(s=>row('',`${s.n} Lv.${S.st[s.k]}${bonus()?` (+${bonus()})`:''}`,s.d(),btn('s:'+s.k,fmt(evenCost(s.k))+'원',evenCost(s.k)))).join('')+(S.even?'</div>':'')+note(`징표: ${AREA.map((a,i)=>S.badge[i]?`${a.badge} ${S.badge[i]}/5`:'').filter(Boolean).join(', ')||'아직 없음'}`)}
  if(tab=='gear'){const can=[0,1,2,3].find(g=>S.shears.filter(x=>x.g==g).length>=3);
   h=''+'<div class="g2">'+COS.map((c,i)=>row(cosIco(i),c.n,`${c.ult} · ${c.d}`,S.wear==i?'<button disabled>입는 중</button>':S.cos[i]?`<button data-a="wear:${i}">입기</button>`:sb('cos:'+i,c.cost+'씨앗',c.cost))).join('')+'</div>'}
  if(tab=='pet')h='<div class="g2">'+PET.slice().sort((a,b)=>a.o-b.o).map(i=>{const lock=S.open<i.o&&!S.pet[i.k];return row(icoSG('pet_'+i.k,PETICO[i.k]),`${i.n}${S.pet[i.k]?' Lv.'+S.pet[i.k]:''}`,lock?`${i.o}지역 개방시`:i.d(Math.max(1,S.pet[i.k])),lock?'<button disabled>잠김</button>':buy('p',i,S.pet[i.k]))}).join('')+'</div>';
@@ -167,7 +167,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
  if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${N.say}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
  if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}%`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='help')h=helpHtml();
- if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>이후 나무 체력 +${(S.re+1)*30}% · 보스 피해 +${(S.re+1)*12}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
+ if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>이후 나무 체력 +${(S.re+1)*15}% · 보스 피해 +${(S.re+1)*6}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
  const y=$('panel').scrollTop;$('panel').innerHTML=h;$('panel').scrollTop=y}
 const itCost2=(i,l)=>Math.round(i.base*Math.pow(i.g,l)/10)*10;
 let wipeArm=false;
@@ -177,7 +177,7 @@ function refresh(){$('panel').querySelectorAll('[data-c]').forEach(b=>b.disabled
 let held=false;$('panel').addEventListener('pointerdown',()=>held=true);['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>setTimeout(()=>held=false,50)));
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;arm=wipeArm=false;$('panel').scrollTop=0;render()}};
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.a)return;const [t,k]=b.dataset.a.split(':');
- if(t=='s'){const c=stCost(k);if(S.money<c)return;S.money-=c;S.st[k]++;if(S.tut==1)S.tut=2;sfx.buy()}
+ if(t=='s'){if(!stBuy(k))return;if(S.tut==1)S.tut=2;sfx.buy()}
  if(t=='i'||t=='p'){const i=(t=='i'?SHOP:PET).find(i=>i.k==k),box=t=='i'?S.it:S.pet,c=itCost2(i,box[k]);if(S.money<c||box[k]>=i.max||(t=='p'&&S.open<i.o&&!box[k]))return;S.money-=c;box[k]++;sfx.buy()}
  if(t=='pull'){if(S.seed<10)return;if(S.shears.length>=40){toast('가위 가득 · 합성 필요');return}S.seed-=10;const x=pull();S.shears.push(x);S.eq=bestEq();toast(`${GR[x.g].n} 가위! ${OPT[x.o]} +${x.v}%`);if(x.g>=2){flash=.3;sfx.gold()}else sfx.buy()}
  if(t=='mix'){const g=[0,1,2,3].find(g=>S.shears.filter(x=>x.g==g).length>=3);if(g==null)return;const use=S.shears.filter(x=>x.g==g).sort((a,b)=>a.v-b.v).slice(0,3);S.shears=S.shears.filter(x=>!use.includes(x));const x=pull(g+1);S.shears.push(x);S.eq=bestEq();toast(`합성 성공! ${GR[x.g].n} 가위`);sfx.gold()}
@@ -193,16 +193,18 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='jar'){const r=REC[+k],n=Math.min(S.mat,CAP());if(!r||S.open<r.o||n<1||S.jars.length>=SLOTS())return;S.jars.push({id:Date.now()+Math.random(),st:Date.now(),n:`${r.n} · ${fmt(n)}`,pay:Math.round(n*matUnit()*r.m),end:Date.now()+procTime(r.s)*1000});S.mat-=n;sfx.buy()}
  if(t=='take'||t=='takeall'){const now=Date.now(),ok=S.jars.filter(j=>now>=j.end&&(t=='takeall'||String(j.id)==k));if(!ok.length)return;const sum=ok.reduce((a,j)=>a+j.pay,0);S.money+=sum;S.stat.proc+=ok.length;S.jars=S.jars.filter(j=>!ok.includes(j));toast(ok.length>1?`${ok.length}개 판매! +${fmt(sum)}원`:`${ok[0].n} 판매! +${fmt(sum)}원`);sfx.gold()}
  if(t=='tower'){go(TOWER,0)}
- if(t=='re'){if(total()<reNeed())return;const gained=reSoul();if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,seed:S.seed+reSeed(),shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,vol:S.vol,noshake:S.noshake,nobgm:S.nobgm,t0:S.t0,conDay:S.conDay,cutm:1,tut:3,tabs:S.tabs,news:S.news,ach:S.ach,conAt:S.conAt,stat:S.stat,fac:S.fac,soul:S.soul+reSoul(),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast(`환생 ${S.re}회 완료 · 감귤정 +${gained}`)}
+ if(t=='re'){if(total()<reNeed())return;const gained=reSoul();if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,seed:S.seed+reSeed(),shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,vol:S.vol,noshake:S.noshake,even:S.even,nobgm:S.nobgm,t0:S.t0,conDay:S.conDay,cutm:1,tut:3,tabs:S.tabs,news:S.news,ach:S.ach,conAt:S.conAt,stat:S.stat,fac:S.fac,soul:S.soul+reSoul(),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast(`환생 ${S.re}회 완료 · 감귤정 +${gained}`)}
  if(t=='wipe'){if(!wipeArm){wipeArm=true;render();return}wipeArm=false;S=fresh();tab='map';daily();go(-1,0)}
  save();head();render();guide()});
 /* ===== graphics v3: smooth soft-shaded vector art ===== */
 const SC=3,CACHE=new Map(),BG={};
+/* one outline for everything: OLPX screen pixels, colour INK. OLU = that thickness in world units (follows the canvas scale) */
+const OLPX=2,ICOW=30;let OLU=1.25;
 const rng=s=>()=>{s=(s*16807+11)%2147483647;return s/2147483647};
 const hex=c=>{if(c.length==4)c='#'+[...c.slice(1)].map(x=>x+x).join('');return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
 const mix=(a,b,k)=>{const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const lite=(c,k)=>mix(c,'#fff8e0',k),dim=(c,k)=>mix(c,'#33224e',k);
-function sheet(key,w,h,fn,q=SC){let c=CACHE.get(key);if(c)return c;c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.wu=w;c.hu=h;const g=c.getContext('2d');g.scale(q,q);g.lineCap=g.lineJoin='round';fn(g);if(/^(boss|chest|house|har|t\d|stump|rk|pine)/.test(key))ink(c,q*(/^boss/.test(key)?1.15:.8));CACHE.set(key,c);return c}
+function sheet(key,w,h,fn,q=SC){let c=CACHE.get(key);if(c)return c;c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.wu=w;c.hu=h;const g=c.getContext('2d');g.scale(q,q);g.lineCap=g.lineJoin='round';fn(g);if(/^(boss|chest|house|har|t\d|stump|rk|pine|gate|st\d|bu|f\d)/.test(key))ink(c,q*OLU);CACHE.set(key,c);return c}
 function ink(c,d){const s=document.createElement('canvas');s.width=c.width;s.height=c.height;const a=s.getContext('2d');a.drawImage(c,0,0);a.globalCompositeOperation='source-in';a.fillStyle='#4a2f22';a.fillRect(0,0,s.width,s.height);const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-over';for(let i=0;i<8;i++)g.drawImage(s,Math.cos(i*.785)*d,Math.sin(i*.785)*d);g.restore()}
 const el=(g,x,y,rx,ry,c,rot=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.abs(rx),Math.abs(ry),rot,0,7);g.fill()};
 function orb(g,x,y,rx,ry,c,k=1){const r=Math.max(rx,ry),f=g.createRadialGradient(x-rx*.4,y-ry*.45,r*.08,x,y,r*1.15);f.addColorStop(0,lite(c,.42*k));f.addColorStop(.52,c);f.addColorStop(1,dim(c,.32*k));el(g,x,y,rx,ry,f)}
@@ -437,7 +439,7 @@ const stoneS=n=>sheet('st'+n,18,15,g=>{const R_=rng(n*31+7),c=['#8b8b9c','#7e809
 const pine=snow=>sheet('pine'+snow,26,40,g=>{rr(g,11,30,4,8,1.5,'#7a5240');for(let k=2;k>=0;k--){const y=4+k*9,w=6.5+k*2.8;poly(g,vg(g,y,y+14,'#4c9a78','#2c6a60'),[[13,y-2],[13+w,y+13],[13,y+15],[13-w,y+13]]);poly(g,'rgba(20,40,70,.16)',[[13,y-2],[13+w,y+13],[13,y+15]]);if(snow)poly(g,'#fff',[[13,y-2],[13+w*.5,y+5.5],[13+w*.15,y+4],[13-w*.15,y+6.5],[13-w*.5,y+5.5]])}});
 const rock=n=>sheet('rk'+n,30,22,g=>{orb(g,13,13,11,8,'#a09a96',.7);orb(g,22,16,7,5,'#8f8a8c',.7);el(g,9,7.5,6,2.2,'#8cc66a',-.15);el(g,12,7,3,1.2,'#b4e088')});
 const bush=(c,n)=>sheet('bu'+c+n,24,18,g=>{for(const [x,y,r] of [[8,11,6],[16,11,6],[12,8,6.5]])orb(g,x,y,r,r*.85,c,.7);if(n)for(const [x,y] of [[7,9],[14,6],[18,12]])el(g,x,y,1.3,1.3,'#fff2a8')});
-const hareubang=()=>sheet('har',20,32,g=>{const c='#8d8c9a';rr(g,4,15,12,16,5,vg(g,15,31,c,dim(c,.25)));orb(g,10,13,6.6,7,c,.65);el(g,10,7,8.2,2.6,dim(c,.18));orb(g,10,5,5,3.8,c,.65);for(const x of [7.4,12.6]){el(g,x,11.8,2.1,2,'#d4d3dc');el(g,x,12,1,1.1,'#383646')}orb(g,10,15.2,1.8,2.4,lite(c,.15),.5);ln(g,'#4c4a5a',.8,[7.8,18.6,10,19.4,12.2,18.6]);ln(g,'#6c6b7a',2,[5,22,9,23,12,21.5]);ln(g,'#6c6b7a',2,[15,26,11,27,8,25.5])});
+const hareubang=()=>sheet('har',20,38,g=>{g.translate(0,6);const c='#8d8c9a';rr(g,4,15,12,16,5,vg(g,15,31,c,dim(c,.25)));orb(g,10,13,6.6,7,c,.65);el(g,10,7,8.2,2.6,dim(c,.18));orb(g,10,5,5,3.8,c,.65);for(const x of [7.4,12.6]){el(g,x,11.8,2.1,2,'#d4d3dc');el(g,x,12,1,1.1,'#383646')}orb(g,10,15.2,1.8,2.4,lite(c,.15),.5);ln(g,'#4c4a5a',.8,[7.8,18.6,10,19.4,12.2,18.6]);ln(g,'#6c6b7a',2,[5,22,9,23,12,21.5]);ln(g,'#6c6b7a',2,[15,26,11,27,8,25.5])});
 const choga=()=>sheet('house',72,52,g=>{rr(g,13,24,46,25,4,vg(g,24,49,'#fbeccb','#e8cfa4'));for(let i=0;i<12;i++){const x=(i%2?15:45)+(i*7)%12,y=40+(i*5)%8;el(g,x,y,3,2.2,i%3?'#b7aca8':'#d0c6bc')}
  rr(g,30,31,12,18,[6,6,0,0],'#9a6444');rr(g,31.5,33,9,16,[5,5,0,0],'#b57e54');el(g,39,41,.9,.9,'#ffd870');for(const x of [18,46]){rr(g,x,30,8,8,2.5,'#8a5a40');rr(g,x+1,31,6,6,2,'#ffe9a0');ln(g,'#8a5a40',.8,[x+4,31,x+4,37])}
  g.fillStyle=vg(g,3,30,'#f0cd7a','#c4913e');g.beginPath();g.moveTo(3,28);g.bezierCurveTo(6,8,20,3,36,3);g.bezierCurveTo(52,3,66,8,69,28);g.quadraticCurveTo(36,22,3,28);g.fill();
@@ -531,7 +533,7 @@ function shears(g,x,y,t){const d=SHD[Math.max(0,Math.min(12,t|0))],star=(a,b,r,c
  else if(d.x=='god'){star(0,0,3.4,'#ffcf30');el(g,0,0,1.2,1.2,'#ff4a30');g.strokeStyle='#ffe870';g.lineWidth=.8;g.beginPath();g.ellipse(0,-21,4.6,1.6,0,0,7);g.stroke()}
  else{el(g,0,0,1.1,1.1,'#5a5a6a');if(d.x=='bolt')el(g,0,0,.45,.45,'#e8e8f0')}
  g.restore()}
-const SICO={};function shearIco(t){if(!SICO[t]){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.scale(3,3);g.translate(16,21.5);shears(g,0,0,t);SICO[t]=c.toDataURL()}return SICO[t]}
+const SICO={};function shearIco(t){if(!SICO[t]){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.scale(3,3);g.translate(16,21.5);shears(g,0,0,t);ink(c,OLPX*c.width/42);SICO[t]=c.toDataURL()}return SICO[t]}
 const BLADE=['#c8b4a4','#c8ced8','#dde6f0','#e8a878','#eef6ff','#ffd860','#a8ecc0','#6a6486','#ff9c94','#ffeef8','#8ad4ff','#fff4a8','#d8b0ff'];
 let SG;
 function chibi(x,y,o){const g=SG,t=performance.now(),m=o.moving,sw=m?Math.sin(t/85):0,bob=m?-Math.abs(Math.sin(t/85))*1.4:Math.sin(t/420)*.45,f=o.face<0?-1:1;
@@ -578,18 +580,18 @@ function petDraw(k){const p=PETPOS[k];inked(p.x,p.y+1,()=>PETART[k](p.x,p.y+1,p.
 const ICOS={};
 function icoSG(key,fn){if(!ICOS[key]){SG.setTransform(1,0,0,1,0,0);SG.clearRect(0,0,SCR.width,SCR.height);SG.setTransform(SC,0,0,SC,45*SC,62*SC);SG.lineCap=SG.lineJoin='round';X.save();X.globalAlpha=0;fn();X.restore();
   const w=40*SC,h=46*SC,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),s=SIL.getContext('2d');s.globalCompositeOperation='source-over';s.clearRect(0,0,SIL.width,SIL.height);s.drawImage(SCR,0,0);s.globalCompositeOperation='source-in';s.fillStyle=INK;s.fillRect(0,0,SIL.width,SIL.height);
-  const d=.85*SC;
+  const d=OLPX*w/ICOW,ring=[0,1,2,3,4,5,6,7].map(k=>[Math.cos(k*.785)*d,Math.sin(k*.785)*d]);
   if(key.startsWith('pet_')){/* pets: crop to the drawn pixels and scale to one common size so no icon looks tiny */
    const im=SCR.getContext('2d').getImageData(0,0,SCR.width,SCR.height),D=im.data,Wd=SCR.width;let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let y=0;y<SCR.height;y++)for(let x=0;x<Wd;x++)if(D[(y*Wd+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-   if(x1>=0){const bw=x1-x0+1,bh=y1-y0+1,k=Math.min((w-5*SC)/bw,(h-5*SC)/bh,1.7),dw=bw*k,dh=bh*k,dx=(w-dw)/2,dy=(h-dh)/2;g.imageSmoothingQuality='high';for(const [i,j] of [[-d,0],[d,0],[0,-d],[0,d]])g.drawImage(SIL,x0,y0,bw,bh,dx+i,dy+j,dw,dh);g.drawImage(SCR,x0,y0,bw,bh,dx,dy,dw,dh)}}
-  else{for(const [i,j] of [[-d,0],[d,0],[0,-d],[0,d]])g.drawImage(SIL,25*SC,20*SC,w,h,i,j,w,h);g.drawImage(SCR,25*SC,20*SC,w,h,0,0,w,h)}ICOS[key]=c.toDataURL()}
+   if(x1>=0){const bw=x1-x0+1,bh=y1-y0+1,k=Math.min((w-2*d-2)/bw,(h-2*d-2)/bh,1.7),dw=bw*k,dh=bh*k,dx=(w-dw)/2,dy=(h-dh)/2;g.imageSmoothingQuality='high';for(const [i,j] of ring)g.drawImage(SIL,x0,y0,bw,bh,dx+i,dy+j,dw,dh);g.drawImage(SCR,x0,y0,bw,bh,dx,dy,dw,dh)}}
+  else{for(const [i,j] of ring)g.drawImage(SIL,25*SC,24*SC,w,h,i,j,w,h);g.drawImage(SCR,25*SC,24*SC,w,h,0,0,w,h)}ICOS[key]=c.toDataURL()}
  return`<img class="ico" alt="" src="${ICOS[key]}">`}
 const PETICO={sam:()=>chibi(0,3,{k:.82,body:'#5a86cc',hat:'#f27a56',face:1,moving:false,swing:0,blade:1}),horse:()=>pony(0,1,1,false),pig:()=>piggy(0,1,1,false),dog:()=>dogArt(0,1,1,false),hare:()=>hareArt(0,1,1,false),gull:()=>gullArt(0,12,1,false)};
 const cosIco=i=>icoSG('cos'+i,()=>{const c=COS[i];chibi(0,3,{k:1,body:c.body,hat:c.hat,mask:c.mask,acc:c.acc,face:1,moving:false,swing:0,blade:0,tool:false})});
 
 /* bosses */
 const TINT={7:'#38b0a0',8:'#e8764a',9:'#d84a60',10:'#6aa04a',13:'#e8b058',15:'#8270e0'};
-function bossSprite(a){return sheet('boss'+a,112,100,g=>{const L=AREA[a].look,T=c=>TINT[a]?mix(c,TINT[a],.62):c;
+function bossSprite(a){return sheet('boss'+a,168,118,g=>{g.translate(26,10);const L=AREA[a].look,T=c=>TINT[a]?mix(c,TINT[a],.62):c;
  const eye=(x,y,s,i='#2a1830')=>{el(g,x,y,s,s*1.08,'#fff');el(g,x+s*.14,y+s*.12,s*.62,s*.7,i);el(g,x-s*.16,y-s*.22,s*.24,s*.26,'#fff')};
  const brow=(x,y,d)=>ln(g,'#2a1630',3.2,[x,y,x+d*6,y+1.4,x+d*12,y+5]),blush=(x,y)=>el(g,x,y,5,2.8,'rgba(255,110,130,.38)');
  if(L==0){const B=T('#4a4a72');for(const s of [-1,1]){for(let k=3;k>=0;k--)orb(g,56+s*(28+k*5.5),52+k*6,13-k,6.5,B,.6);orb(g,56+s*33,55,12,5.5,'#e8eefa',.4)}for(const [x,r] of [[50,-.5],[57,0],[64,.5]])el(g,x,18,3.6,13,'#3c78c8',r);orb(g,56,56,29,31,B,.7);orb(g,56,70,20,18,'#f4f6ff',.35);eye(45,45,8.5);eye(68,45,8.5);brow(34,31,1);brow(79,31,-1);poly(g,'#ffb030',[[45,56],[56,52],[68,56],[56,69]]);ln(g,'#c87018',1.4,[47,58,56,60,66,58]);for(const x of [44,68])ln(g,'#f09828',3.4,[x,85,x,93,x-5,95])}
@@ -623,7 +625,7 @@ function drawO(o){if(o.type=='crop'&&(o.x<cam.x-36||o.x>cam.x+VW+36||o.y<cam.y-1
  else if(o.type=='chest'){shadow(x,y+4,12);const b=Math.abs(Math.sin(now/260))*3;blit(chestSprite(),x,y+5-b);spark(x+12,y-15-b,2+Math.sin(now/150),'#fff6b0');text('보물',x,y-22-b,'#ffe23d',8.2)}
  else if(o.type=='gate'){const lock=!unlocked(o.to),secret=lock&&o.to>=MAIN;blit(gateSprite(o.to,lock,secret),x,y+14+(lock?0:Math.sin(now/500+o.to)*.6));if(!lock&&(now/400+o.to|0)%4==0)spark(x+13,y-14,1.6,'#fff');text(secret?'??? 숨은 밭':M[o.to].n,x,y-21,lock?'#cfc6b8':'#fff',8.2);if(!lock){const n=Math.min(5,S.badge[o.to]);for(let i=0;i<n;i++){const sx_=x+(i-(n-1)/2)*8;spark(sx_,y+16,3.1,'#4a2f22');spark(sx_,y+16,2.1,'#ffd23a')}}}
  else if(o.type=='next'){drawHole(x,y)}
- else if(o.type=='boss'){const br=Math.sin(now/240),sp=bossSprite(area);shadow(x,y+21,29,8);X.save();X.translate(x,y+23);X.scale((o.dir<0?-1:1)*(1-br*.025),1+br*.035);X.drawImage(sp,-43,-74+(AREA[area].look==5?br*2:0),86,76.8);X.restore();
+ else if(o.type=='boss'){const br=Math.sin(now/240),sp=bossSprite(area);shadow(x,y+21,29,8);X.save();X.translate(x,y+23);X.scale((o.dir<0?-1:1)*(1-br*.025),1+br*.035);X.drawImage(sp,-43-26*.768,-74-10*.768+(AREA[area].look==5?br*2:0),168*.768,118*.768);X.restore();
   if(o.shake){const f=X.createRadialGradient(x,y-6,2,x,y-6,32);f.addColorStop(0,'rgba(255,255,230,.5)');f.addColorStop(1,'rgba(255,255,230,0)');disc(f,x,y-6,32)}
   if(o.stun)for(let i=0;i<3;i++){const a=now/200+i*2.1;spark(x+Math.cos(a)*18,y-38+Math.sin(a)*4,3,'#9fe0ff')}
   }}
@@ -707,7 +709,7 @@ function headBars(){$('app').classList.toggle('fight',!!boss);$('app').classList
  $('sub').textContent=area<0?'':boss?'':area==TOWER?`지하 ${floor+1}층`:`남은 나무 ${left()}`}
 function harvest(o){const v=V[o.v];let b=8+Math.random()*5+Math.min(4,eff('skl')*.04);const jack=Math.random()<.04;if(jack)b=18+Math.random()*3;b=Math.round(b*10)/10;
  combo=comboT>0?combo+1:1;comboT=3.5+S.pet.dog*.25;
- const price=Math.round(v.p/4*(area==0?1.2:.9)*fm(floor)*skillMul()*Math.pow(b/11,2)*(jack?3:1)*(o.gold?8:1)*(wx==2?2:1)*(1+Math.min(50,combo-1)*.02));
+ const price=Math.round(v.p/4*(area==0?1.2:.9)*(1.1+Math.min(area,15)*.02)*fm(floor)*skillMul()*Math.pow(b/11,2)*(jack?3:1)*(o.gold?8:1)*(wx==2?2:1)*(1+Math.min(50,combo-1)*.02));
  const d=S.dex[o.v];S.dex[o.v]={c:(d?d.c:0)+1,b:Math.max(d?d.b:0,b),p:Math.max(d?d.p:0,price)};
  S.money+=price;S.stat.h++;S.stat.m+=price;S.stat.combo=Math.max(S.stat.combo,combo);if(jack)S.stat.jack++;if(o.gold)S.stat.gold++;if(M[area].pool.findIndex(p=>p[0]==o.v)>=4)S.stat.rare++;if(Math.random()<MATP){const q=Math.ceil(matQty(o.v)*(evId()==3?1.5:1));S.mat+=q;pop(`재료 +${fmt(q)}`,o.x,o.y-60,'#b8ff8a')}quest('h');pop(`+${fmt(price)}`,o.x,o.y-24,jack||o.gold?'#ffe23d':'#fff');burst(o.x,o.y-18,o.gold?16:6,o.v);sfx.pop(combo);
  if(o.gold){const n=2+Math.floor(Math.random()*4);S.seed+=n;quest('g');quake=.3;flash=.25;sfx.gold();toast(`황금 나무! 귤씨 +${n}`)}
@@ -882,11 +884,11 @@ const UPN={pow:'힘',spd:'속도',skl:'기술'};
 const cutOpen=()=>S.open>=S.cut+1;
 function hudUps(){const set=(k,name,cost,ok)=>{const b=$('ups').querySelector(`[data-u=${k}]`),n=b.querySelector('b'),c=b.querySelector('em');if(n.textContent!=name)n.textContent=name;if(c.textContent!=cost)c.textContent=cost;b.classList.toggle('no',!ok)};
  const nx=CUT[S.cut+1];set('cut',`${CUT[S.cut].n} ×${CUT[S.cut].m}`,nx?(cutOpen()?`${fmt(nx.c)}원`:`${M[S.cut].n} 열면`):'최고',nx&&cutOpen()&&S.money>=nx.c);const ci=$('cutico');if(ci.dataset.t!=S.cut){ci.dataset.t=S.cut;ci.src=shearIco(S.cut)}
- for(const k in UPN){const c=stCost(k);set(k,`${UPN[k]} Lv.${S.st[k]}${bonus()?` +${bonus()}`:''}`,`${fmt(c)}원`,S.money>=c)}
+ $('rows').classList.toggle('even',!!S.even);for(const k in UPN){const c=evenCost(k);set(k,`${UPN[k]} Lv.${S.st[k]}${bonus()?` +${bonus()}`:''}`,`${fmt(c)}원`,S.money>=c)}
  $('totlv').textContent=`강은서 · Lv.${fmt(total())}${bonus()?` +${bonus()*3}`:''}`;$('money').textContent=fmt(S.money)+'원';$('seed').textContent=fmt(S.seed);
  $('rows').hidden=!!boss;$('menubtn').classList.toggle('new',[...document.querySelectorAll('#menu nav button.new')].some(b=>b.dataset.tab!='up'))}
 function hudBuy(k){if(k=='cut'){const n=CUT[S.cut+1];if(!n||!cutOpen()||S.money<n.c)return false;S.money-=n.c;S.seed-=n.s;S.cut++;toast(`${n.n} 장착! 배율 ×${n.m}`);flash=.2;sfx.gold()}
- else{const c=stCost(k);if(S.money<c)return false;S.money-=c;S.st[k]++;sfx.buy()}
+ else{if(!stBuy(k))return false;sfx.buy()}
  if(S.tut==1)S.tut=2;head();hudUps();save();return true}
 let urep=null;const ustop=()=>{clearTimeout(urep);urep=null};
 $('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고 가위':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈 부족');return}
@@ -1003,7 +1005,7 @@ const _buy=hudBuy;hudBuy=function(k){const ok=_buy(k);const row=$('ups').querySe
 const SCR=document.createElement('canvas'),SIL=document.createElement('canvas');SCR.width=SIL.width=90*SC;SCR.height=SIL.height=80*SC;SG=SCR.getContext('2d');
 function inked(x,y,fn){SG.setTransform(1,0,0,1,0,0);SG.clearRect(0,0,SCR.width,SCR.height);SG.setTransform(SC,0,0,SC,(45-x)*SC,(62-y)*SC);SG.lineCap=SG.lineJoin='round';fn();
  const s=SIL.getContext('2d');s.globalCompositeOperation='source-over';s.clearRect(0,0,SIL.width,SIL.height);s.drawImage(SCR,0,0);s.globalCompositeOperation='source-in';s.fillStyle=INK;s.fillRect(0,0,SIL.width,SIL.height);
- const d=.85;for(const [i,j] of [[-d,0],[d,0],[0,-d],[0,d]])X.drawImage(SIL,x-45+i,y-62+j,90,80);X.drawImage(SCR,x-45,y-62,90,80)}
+ const d=OLU;for(let k=0;k<8;k++)X.drawImage(SIL,x-45+Math.cos(k*.785)*d,y-62+Math.sin(k*.785)*d,90,80);X.drawImage(SCR,x-45,y-62,90,80)}
 
 /* boss strip and floor dots */
 
@@ -1049,9 +1051,9 @@ titleBg();addEventListener('resize',titleBg);requestAnimationFrame(titleAnim);
 /* title menu: 새게임 / 이어하기 / 설정 / 크레딧 */
 const tm=$('tmodal'),tbox=tm.firstElementChild,modal=h=>{tbox.classList.remove('wide');tbox.innerHTML=h;tm.hidden=false};
 function titleGo(){sfx.open();$('splash').classList.add('off')}
-function newGame(){const keep={mute:S.mute,nobgm:S.nobgm,vol:S.vol,noshake:S.noshake};try{localStorage.removeItem('gyul2');localStorage.removeItem('gyul1')}catch(e){}S=Object.assign(fresh(),keep);ult=0;HAS_SAVE=true;$('splash').classList.add('off');daily();go(-1,0);tabs(true);render();guide();save();sfx.open()}
+function newGame(){const keep={mute:S.mute,nobgm:S.nobgm,vol:S.vol,noshake:S.noshake,even:S.even};try{localStorage.removeItem('gyul2');localStorage.removeItem('gyul1')}catch(e){}S=Object.assign(fresh(),keep);ult=0;HAS_SAVE=true;$('splash').classList.add('off');daily();go(-1,0);tabs(true);render();guide();save();sfx.open()}
 const VR=[['bgm','음악'],['sfx','효과음']];
-const setModal=(msg)=>{modal(`<h4>설정</h4><div class="sw"><button data-x="snd">${S.mute?'효과음 꺼짐':'효과음 켜짐'}</button><button data-x="bgm">${S.nobgm?'음악 꺼짐':'음악 켜짐'}</button><button data-x="shk">${S.noshake?'흔들림 꺼짐':'흔들림 켜짐'}</button></div>`+VR.map(([k,n])=>`<label class="vr">${n}<input type="range" min="0" max="100" step="5" value="${S.vol[k]}" data-v="${k}"><output>${S.vol[k]}</output></label>`).join('')+`<h5>저장 데이터</h5><textarea id="sav" placeholder="코드 붙여넣기" spellcheck="false">${msg||''}</textarea><div class="sw"><button data-x="exp">내보내기</button><button data-x="imp">불러오기</button></div><div class="tb"><button data-x="no" class="hot">닫기</button></div>`);tbox.classList.add('wide')};
+const setModal=(msg)=>{modal(`<h4>설정</h4><div class="sw"><button data-x="snd">${S.mute?'효과음 꺼짐':'효과음 켜짐'}</button><button data-x="bgm">${S.nobgm?'음악 꺼짐':'음악 켜짐'}</button><button data-x="shk">${S.noshake?'흔들림 꺼짐':'흔들림 켜짐'}</button></div><div class="sw"><button data-x="even">${S.even?'균등 업글 켜짐':'균등 업글 꺼짐'}</button></div>`+VR.map(([k,n])=>`<label class="vr">${n}<input type="range" min="0" max="100" step="5" value="${S.vol[k]}" data-v="${k}"><output>${S.vol[k]}</output></label>`).join('')+`<h5>저장 데이터</h5><textarea id="sav" placeholder="코드 붙여넣기" spellcheck="false">${msg||''}</textarea><div class="sw"><button data-x="exp">내보내기</button><button data-x="imp">불러오기</button></div><div class="tb"><button data-x="no" class="hot">닫기</button></div>`);tbox.classList.add('wide')};
 const saveCode=()=>{S.seen=Date.now();return 'GYUL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))};
 function exportSave(){const c=saveCode(),t=$('sav');t.value=c;t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(c).catch(()=>{})}catch(e){}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/plain'}));a.download='gyul-save.txt';document.body.appendChild(a);a.click();a.remove()}catch(e){}toast('저장 코드 복사')}
 function importSave(){const t=$('sav').value.trim();try{if(t.slice(0,6)!='GYUL1:')throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));if(!o||!o.st||!o.dex)throw 0;if(!confirm('현재 저장 덮어쓰기'))return;localStorage.setItem('gyul2',JSON.stringify(o));location.reload()}catch(e){toast('코드 오류');sfx.deny()}}
@@ -1062,7 +1064,7 @@ $('tmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(m=='set')setModal();
  else if(m=='cred')modal(`<h4>크레딧</h4><p>주인공 · 강은서</p><p>가수 · 이건희</p><p>그림 · 코드: Claude</p><p>음악: 직접 제작한 곡</p><p>효과음: SignatureSoundsOrg, Qvantor (Freesound · CC0)</p><div class="tb"><button data-x="no" class="hot">닫기</button></div>`)});
 tm.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;audio();sfx.click();
- if(x=='yes'){tm.hidden=true;newGame()}else if(x=='snd'){S.mute=!S.mute;sndIcon();save();setModal()}else if(x=='bgm'){S.nobgm=!S.nobgm;sndIcon();save();setModal()}else if(x=='shk'){S.noshake=!S.noshake;save();setModal()}else if(x=='exp')exportSave();else if(x=='imp')importSave();else tm.hidden=true});
+ if(x=='yes'){tm.hidden=true;newGame()}else if(x=='snd'){S.mute=!S.mute;sndIcon();save();setModal()}else if(x=='bgm'){S.nobgm=!S.nobgm;sndIcon();save();setModal()}else if(x=='shk'){S.noshake=!S.noshake;save();setModal()}else if(x=='even'){S.even=!S.even;save();hudUps();render();setModal()}else if(x=='exp')exportSave();else if(x=='imp')importSave();else tm.hidden=true});
 tm.addEventListener('input',e=>{const k=e.target.dataset.v;if(!k)return;S.vol[k]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;save();if(k!='bgm')sfx.chop()});
 $('sfruit').src=fruitSprite(4,16).toDataURL();
 
@@ -1194,7 +1196,7 @@ function trStep(){if(!TR)return;const t=(performance.now()-TR.t0)/1000,W_=TRC.wi
   word(TR.card,24,19,boss_?'#ff8a70':'#fff6e2');if(TR.sub)word(TR.sub,42,10,'#ffc46a');g.restore()}
  requestAnimationFrame(trStep)}
 const AREA_V=()=>area>=0&&M[area]&&M[area].pool?M[area].pool[0][0]:0;
-new ResizeObserver(()=>{const f=$('field'),w=f.clientWidth,h=f.clientHeight;if(!w||!h)return;const s=w/240;VW=240;VH=Math.round(h/s);cv.width=VW*SC;cv.height=VH*SC}).observe($('field'));
+new ResizeObserver(()=>{const f=$('field'),w=f.clientWidth,h=f.clientHeight;if(!w||!h)return;const s=w/240;VW=240;VH=Math.round(h/s);cv.width=VW*SC;cv.height=VH*SC;const n=OLPX*240/w;if(Math.abs(n-OLU)/OLU>.06){OLU=n;CACHE.clear();BG.key='';for(const k in ICOS)delete ICOS[k];for(const k in SICO)delete SICO[k]}}).observe($('field'));
 const away=S.seen?Math.min(8*3600,(Date.now()-S.seen)/1000):0;
 const off=Math.round(away>60?away*(income(S.it.safe)+(S.pet.sam?S.pet.sam*S.pet.sam*1.5:0)):0);S.money+=off;
 const hello=[daily(),off?`자리를 비운 동안 +${fmt(off)}원`:''].filter(Boolean).join(' · ');
