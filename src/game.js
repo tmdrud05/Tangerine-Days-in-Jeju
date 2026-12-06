@@ -215,7 +215,7 @@ const vg=(g,y0,y1,a,b)=>{const f=g.createLinearGradient(0,y0,0,y1);f.addColorSto
 function blit(c,x,y,flip,k=1){const w=c.wu*k,h=c.hu*k;X.save();X.translate(x,y);if(flip)X.scale(-1,1);X.drawImage(c,-w/2,-h,w,h);X.restore()}
 const R=(c,x,y,w,h)=>{X.fillStyle=c;X.fillRect(x,y,w,h)};
 function disc(c,x,y,r){el(X,x,y,r,r,c)}
-const shadow=(x,y,rx,ry=rx*.34)=>{const f=X.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'rgba(30,40,60,.3)');f.addColorStop(.7,'rgba(30,40,60,.2)');f.addColorStop(1,'rgba(30,40,60,0)');X.save();X.translate(x,y);X.scale(rx*1.2,ry*1.2);el(X,0,0,1,1,f);X.restore()};
+const shadow=(x,y,rx,ry=rx*.34)=>el(X,x,y,rx,ry,'rgba(40,36,50,.16)');
 function spark(x,y,s,c='#fff'){if(s<=0)return;X.fillStyle=c;X.beginPath();X.moveTo(x,y-s*1.5);X.quadraticCurveTo(x,y,x+s*1.5,y);X.quadraticCurveTo(x,y,x,y+s*1.5);X.quadraticCurveTo(x,y,x-s*1.5,y);X.quadraticCurveTo(x,y,x,y-s*1.5);X.fill()}
 
 /* fruit */
@@ -824,7 +824,7 @@ function updateWorld(dt){
  else{me.tx=me.x;me.ty=me.y}
  bits=bits.filter(p=>(p.a-=dt)>0);for(const p of bits){p.vy+=240*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
  pops=pops.filter(p=>(p.a-=dt)>0);for(const p of pops)p.y-=20*dt;
- const b=$('ult'),txt=ult>0?`필살기 ${Math.ceil(ult)}초`:COS[S.wear].ult;if(b.textContent!=txt)b.textContent=txt;b.disabled=ult>0||area<0}
+ const b=$('ult');if(b.dataset.w!=S.wear){b.dataset.w=S.wear;cosIco(S.wear);$('uico').src=ICOS['cos'+S.wear]}const nm=COS[S.wear].ult,sc=ult>0?String(Math.ceil(ult)):'';if($('unm').textContent!=nm)$('unm').textContent=nm;if($('usc').textContent!=sc)$('usc').textContent=sc;b.disabled=ult>0||area<0;b.classList.toggle('rdy',ult<=0&&area>=0)}
 /* the scene-transition cover freezes the world while it is closed */
 function update(dt){if(!window.NOTRANS&&trCover())return;updateWorld(dt)}
 
