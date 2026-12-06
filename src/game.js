@@ -633,7 +633,7 @@ function drawO(o){if(o.type=='crop'&&(o.x<cam.x-36||o.x>cam.x+VW+36||o.y<cam.y-1
   else if(V[o.v].shine&&(now/260+o.x|0)%3==0)spark(x+11,y-34,2.2);
   if(o.hp<o.max)bar(x,y-48,26,o.hp/o.max,'#ffb838')}
  else if(o.type=='chest'){shadow(x,y+4,12);const b=Math.abs(Math.sin(now/260))*3;blit(chestSprite(),x,y+5-b);spark(x+12,y-15-b,2+Math.sin(now/150),'#fff6b0');text('보물상자',x,y-22-b,'#ffe23d',8.2)}
- else if(o.type=='gate'){const lock=!unlocked(o.to),secret=lock&&o.to>=MAIN;shadow(x,y+7,22,8);blit(gateSprite(o.to,lock,secret),x,y+14+(lock?0:Math.sin(now/500+o.to)*.6));text(secret?'??? 숨은 밭':M[o.to].n,x,y-21,lock?'#cfc6b8':'#fff',8.2);if(!lock){const n=Math.min(5,S.badge[o.to]);for(let i=0;i<n;i++)star5(x+(i-(n-1)/2)*8,y+16,3.6)}}
+ else if(o.type=='gate'){const lock=!unlocked(o.to),secret=lock&&o.to>=MAIN;shadow(x,y+7,22,8);blit(gateSprite(o.to,lock,secret),x,y+14+(lock?0:Math.sin(now/500+o.to)*.6));text(secret?'??? 숨은 밭':M[o.to].n,x,y-21,lock?'#cfc6b8':'#fff',8.2);if(!lock){const n=Math.min(5,S.badge[o.to]);}}
  else if(o.type=='next'){drawHole(x,y)}
  else if(o.type=='boss'){const br=Math.sin(now/240),sp=bossSprite(area);shadow(x,y+21,29,8);X.save();X.translate(x,y+23);X.scale((o.dir<0?-1:1)*(1-br*.025),1+br*.035);X.drawImage(sp,-43-26*.768,-74-10*.768+(AREA[area].look==5?br*2:0),168*.768,118*.768);X.restore();
   if(o.shake){const f=X.createRadialGradient(x,y-6,2,x,y-6,32);f.addColorStop(0,'rgba(255,255,230,.5)');f.addColorStop(1,'rgba(255,255,230,0)');disc(f,x,y-6,32)}
@@ -882,7 +882,7 @@ function cutRow(){const c=CUT[S.cut],n=CUT[S.cut+1];if(!n)return row(`<span clas
  return row(`<span class="cut">✂</span>`,`가위 · ${c.n}`,`배율 ×${c.m} → <b>×${n.m}</b> (${n.n})${n.s?`<br>귤씨 ${n.s}개 필요 (보유 ${S.seed})`:''}`,`<button data-a="cut"${S.seed>=n.s?` data-c="${n.c}"`:''}${S.seed<n.s||S.money<n.c?' disabled':''}>${fmt(n.c)}원</button>`)}
 
 /* ===== v7: popup menus ===== */
-const SHEETN={boss:'보스 도감',inv:'보관함',map:'지도',help:'도움말',ach:'도전과제',up:'강화',gear:'코스튬',pet:'동료',proc:'가공',dex:'도감',re:'환생'};
+const SHEETN={boss:'보스 도감',inv:'기록',map:'지도',help:'도움말',ach:'도전과제',up:'강화',gear:'코스튬',pet:'동료',proc:'가공',dex:'도감',re:'환생'};
 
 /* ===== v25: boss dex, trophies, inventory ===== */
 const TRT=50,TRS=[0,10,15],STAR5='12,2 15,9 22,9.5 16.5,14 18.5,21.5 12,17.5 5.5,21.5 7.5,14 2,9.5 9,9';
