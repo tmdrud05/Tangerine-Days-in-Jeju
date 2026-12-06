@@ -267,13 +267,13 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 #rows.even .ur[data-u=pow]{border-radius:15px 15px 0 0}#rows.even .ur[data-u=spd]{border-radius:0;margin-top:-5.5px}#rows.even .ur[data-u=skl]{border-radius:0 0 15px 15px;margin-top:-5.5px}
 #rows.even .ur[data-u=pow],#rows.even .ur[data-u=spd],#rows.even .ur[data-u=skl]{background:#ffe9c8;box-shadow:inset 5px 0 0 var(--tan),var(--drop)}
 .evenlink{border-left:5px solid var(--tan);border-radius:8px 0 0 8px;padding-left:4px;margin:3px 0}
-:root{--ol:2px}
+:root{--ol:1.2px}
 .ico,.grid .ico{width:30px;height:33px}
 </style>
 </head>
 <body>
 <script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
-<script>/*BUILD:1796517305*/(function(){const cur='1796517305';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796517396*/(function(){const cur='1796517396';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:var(--ol) solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:var(--ol) solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -285,13 +285,13 @@ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!doc
 <div id="iris"></div>
 <canvas id="trans" hidden></canvas>
 <button id="goal" hidden><b></b><span id="goaltx"></span><i id="goalgo"></i></button>
-<div id="splash"><canvas id="tbg"></canvas><canvas id="tfx"></canvas><div class="tl"><img id="sfruit" alt=""><div class="logo"><small>제주도에서</small><b>귤따기</b><span>Tangerine Days in Jeju</span></div><div id="tmenu"><button data-m="new" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>새게임</button><button data-m="cont" id="cont" style="--i:1"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>이어하기</button><button data-m="set" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>설정</button><button data-m="cred" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5 5.4.7-4 3.7 1 5.4L12 16l-4.8 2.8 1-5.4-4-3.7 5.4-.7z"/></svg>크레딧</button></div></div><div id="thint" hidden>터치하면 음악 시작</div><i id="blk"></i></div><div id="tmodal" hidden><div class="tbox"></div></div>
+<div id="splash"><canvas id="tbg"></canvas><canvas id="tfx"></canvas><div class="tl"><img id="sfruit" alt=""><div class="logo"><small>제주도에서</small><b>귤따기</b><span>Tangerine Days in Jeju</span></div><div id="tmenu"><button data-m="new" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>새게임</button><button data-m="cont" id="cont" style="--i:1"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg>이어하기</button><button data-m="set" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>설정</button><button data-m="cred" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5 5.4.7-4 3.7 1 5.4L12 16l-4.8 2.8 1-5.4-4-3.7 5.4-.7z"/></svg>크레딧</button></div></div><div id="thint" hidden>터치하면 음악 시작</div><i id="blk"></i></div><div id="tmodal" hidden><div class="tbox"></div></div>
 <div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>
-<button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#4a2f22" stroke-width="2" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#4a2f22" stroke-width="2"/></svg></i><span><b></b><em></em></span></button>
-<button class="ur" data-u="spd"><i class="sq"><svg viewBox="0 0 32 32"><path d="M19 3L7 18h8l-3 11 13-17h-8z" fill="#ffe04a" stroke="#4a2f22" stroke-width="2" stroke-linejoin="round"/></svg></i><span><b></b><em></em></span></button>
-<button class="ur" data-u="skl"><i class="sq"><svg viewBox="0 0 32 32"><circle cx="15" cy="18" r="10" fill="#ffb82a" stroke="#4a2f22" stroke-width="2"/><circle cx="15" cy="18" r="6" fill="#ffe27a"/><path d="M24 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="#4a2f22" stroke-width="2"/></svg></i><span><b></b><em></em></span></button></div>
+<button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button>
+<button class="ur" data-u="spd"><i class="sq"><svg viewBox="0 0 32 32"><path d="M19 3L7 18h8l-3 11 13-17h-8z" fill="#ffe04a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/></svg></i><span><b></b><em></em></span></button>
+<button class="ur" data-u="skl"><i class="sq"><svg viewBox="0 0 32 32"><circle cx="15" cy="18" r="10" fill="#ffb82a" stroke="#4a2f22" stroke-width="1.2"/><circle cx="15" cy="18" r="6" fill="#ffe27a"/><path d="M24 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button></div>
 <div class="cash"><i class="c"></i><em>돈</em><span id="money"></span></div><div class="cash"><i class="s"></i><em>귤씨</em><span id="seed"></span></div></div>
 <button class="sq big" id="ult">필살기</button><div id="side"><button class="sq big" id="menubtn" aria-label="메뉴"><s></s><s></s><s></s><s></s></button></div>
 <div id="menu" hidden><div id="mbox"><div class="extra"><button id="home">마을로</button><button id="opt">설정</button></div><nav>
@@ -533,12 +533,12 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* ===== graphics v3: smooth soft-shaded vector art ===== */
 const SC=3,CACHE=new Map(),BG={};
 /* one outline for everything: OLPX screen pixels, colour INK. OLU = that thickness in world units (follows the canvas scale) */
-const OLPX=2,ICOW=30;let OLU=1.25;
+const OLPX=1.2,ICOK=Math.min(30/40,33/46)/3,BOSSK=.768;let OLU=.74;/* ICOK: css px per icon source px (icon 40×46 units at 3px/unit shown in a 30×33 box); BOSSK: boss sheet is drawn at 76.8% */
 const rng=s=>()=>{s=(s*16807+11)%2147483647;return s/2147483647};
 const hex=c=>{if(c.length==4)c='#'+[...c.slice(1)].map(x=>x+x).join('');return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
 const mix=(a,b,k)=>{const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const lite=(c,k)=>mix(c,'#fff8e0',k),dim=(c,k)=>mix(c,'#33224e',k);
-function sheet(key,w,h,fn,q=SC){let c=CACHE.get(key);if(c)return c;c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.wu=w;c.hu=h;const g=c.getContext('2d');g.scale(q,q);g.lineCap=g.lineJoin='round';fn(g);if(/^(boss|chest|house|har|t\d|stump|rk|pine|gate|st\d|bu|f\d)/.test(key))ink(c,q*OLU);CACHE.set(key,c);return c}
+function sheet(key,w,h,fn,q=SC){let c=CACHE.get(key);if(c)return c;c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.wu=w;c.hu=h;const g=c.getContext('2d');g.scale(q,q);g.lineCap=g.lineJoin='round';fn(g);if(/^(boss|chest|house|har|t\d|stump|rk|pine|gate|st\d|bu|f\d)/.test(key))ink(c,q*OLU/(/^boss/.test(key)?BOSSK:1));CACHE.set(key,c);return c}
 function ink(c,d){const s=document.createElement('canvas');s.width=c.width;s.height=c.height;const a=s.getContext('2d');a.drawImage(c,0,0);a.globalCompositeOperation='source-in';a.fillStyle='#4a2f22';a.fillRect(0,0,s.width,s.height);const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-over';for(let i=0;i<8;i++)g.drawImage(s,Math.cos(i*.785)*d,Math.sin(i*.785)*d);g.restore()}
 const el=(g,x,y,rx,ry,c,rot=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.abs(rx),Math.abs(ry),rot,0,7);g.fill()};
 function orb(g,x,y,rx,ry,c,k=1){const r=Math.max(rx,ry),f=g.createRadialGradient(x-rx*.4,y-ry*.45,r*.08,x,y,r*1.15);f.addColorStop(0,lite(c,.42*k));f.addColorStop(.52,c);f.addColorStop(1,dim(c,.32*k));el(g,x,y,rx,ry,f)}
@@ -914,7 +914,7 @@ function petDraw(k){const p=PETPOS[k];inked(p.x,p.y+1,()=>PETART[k](p.x,p.y+1,p.
 const ICOS={};
 function icoSG(key,fn){if(!ICOS[key]){SG.setTransform(1,0,0,1,0,0);SG.clearRect(0,0,SCR.width,SCR.height);SG.setTransform(SC,0,0,SC,45*SC,62*SC);SG.lineCap=SG.lineJoin='round';X.save();X.globalAlpha=0;fn();X.restore();
   const w=40*SC,h=46*SC,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),s=SIL.getContext('2d');s.globalCompositeOperation='source-over';s.clearRect(0,0,SIL.width,SIL.height);s.drawImage(SCR,0,0);s.globalCompositeOperation='source-in';s.fillStyle=INK;s.fillRect(0,0,SIL.width,SIL.height);
-  const d=OLPX*w/ICOW,ring=[0,1,2,3,4,5,6,7].map(k=>[Math.cos(k*.785)*d,Math.sin(k*.785)*d]);
+  const d=OLPX/ICOK,ring=[0,1,2,3,4,5,6,7].map(k=>[Math.cos(k*.785)*d,Math.sin(k*.785)*d]);
   if(key.startsWith('pet_')){/* pets: crop to the drawn pixels and scale to one common size so no icon looks tiny */
    const im=SCR.getContext('2d').getImageData(0,0,SCR.width,SCR.height),D=im.data,Wd=SCR.width;let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let y=0;y<SCR.height;y++)for(let x=0;x<Wd;x++)if(D[(y*Wd+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
    if(x1>=0){const bw=x1-x0+1,bh=y1-y0+1,k=Math.min((w-2*d-2)/bw,(h-2*d-2)/bh,1.7),dw=bw*k,dh=bh*k,dx=(w-dw)/2,dy=(h-dh)/2;g.imageSmoothingQuality='high';for(const [i,j] of ring)g.drawImage(SIL,x0,y0,bw,bh,dx+i,dy+j,dw,dh);g.drawImage(SCR,x0,y0,bw,bh,dx,dy,dw,dh)}}

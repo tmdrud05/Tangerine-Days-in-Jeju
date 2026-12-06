@@ -199,12 +199,12 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* ===== graphics v3: smooth soft-shaded vector art ===== */
 const SC=3,CACHE=new Map(),BG={};
 /* one outline for everything: OLPX screen pixels, colour INK. OLU = that thickness in world units (follows the canvas scale) */
-const OLPX=2,ICOW=30;let OLU=1.25;
+const OLPX=1.2,ICOK=Math.min(30/40,33/46)/3,BOSSK=.768;let OLU=.74;/* ICOK: css px per icon source px (icon 40×46 units at 3px/unit shown in a 30×33 box); BOSSK: boss sheet is drawn at 76.8% */
 const rng=s=>()=>{s=(s*16807+11)%2147483647;return s/2147483647};
 const hex=c=>{if(c.length==4)c='#'+[...c.slice(1)].map(x=>x+x).join('');return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
 const mix=(a,b,k)=>{const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const lite=(c,k)=>mix(c,'#fff8e0',k),dim=(c,k)=>mix(c,'#33224e',k);
-function sheet(key,w,h,fn,q=SC){let c=CACHE.get(key);if(c)return c;c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.wu=w;c.hu=h;const g=c.getContext('2d');g.scale(q,q);g.lineCap=g.lineJoin='round';fn(g);if(/^(boss|chest|house|har|t\d|stump|rk|pine|gate|st\d|bu|f\d)/.test(key))ink(c,q*OLU);CACHE.set(key,c);return c}
+function sheet(key,w,h,fn,q=SC){let c=CACHE.get(key);if(c)return c;c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.wu=w;c.hu=h;const g=c.getContext('2d');g.scale(q,q);g.lineCap=g.lineJoin='round';fn(g);if(/^(boss|chest|house|har|t\d|stump|rk|pine|gate|st\d|bu|f\d)/.test(key))ink(c,q*OLU/(/^boss/.test(key)?BOSSK:1));CACHE.set(key,c);return c}
 function ink(c,d){const s=document.createElement('canvas');s.width=c.width;s.height=c.height;const a=s.getContext('2d');a.drawImage(c,0,0);a.globalCompositeOperation='source-in';a.fillStyle='#4a2f22';a.fillRect(0,0,s.width,s.height);const g=c.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-over';for(let i=0;i<8;i++)g.drawImage(s,Math.cos(i*.785)*d,Math.sin(i*.785)*d);g.restore()}
 const el=(g,x,y,rx,ry,c,rot=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,Math.abs(rx),Math.abs(ry),rot,0,7);g.fill()};
 function orb(g,x,y,rx,ry,c,k=1){const r=Math.max(rx,ry),f=g.createRadialGradient(x-rx*.4,y-ry*.45,r*.08,x,y,r*1.15);f.addColorStop(0,lite(c,.42*k));f.addColorStop(.52,c);f.addColorStop(1,dim(c,.32*k));el(g,x,y,rx,ry,f)}
@@ -580,7 +580,7 @@ function petDraw(k){const p=PETPOS[k];inked(p.x,p.y+1,()=>PETART[k](p.x,p.y+1,p.
 const ICOS={};
 function icoSG(key,fn){if(!ICOS[key]){SG.setTransform(1,0,0,1,0,0);SG.clearRect(0,0,SCR.width,SCR.height);SG.setTransform(SC,0,0,SC,45*SC,62*SC);SG.lineCap=SG.lineJoin='round';X.save();X.globalAlpha=0;fn();X.restore();
   const w=40*SC,h=46*SC,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),s=SIL.getContext('2d');s.globalCompositeOperation='source-over';s.clearRect(0,0,SIL.width,SIL.height);s.drawImage(SCR,0,0);s.globalCompositeOperation='source-in';s.fillStyle=INK;s.fillRect(0,0,SIL.width,SIL.height);
-  const d=OLPX*w/ICOW,ring=[0,1,2,3,4,5,6,7].map(k=>[Math.cos(k*.785)*d,Math.sin(k*.785)*d]);
+  const d=OLPX/ICOK,ring=[0,1,2,3,4,5,6,7].map(k=>[Math.cos(k*.785)*d,Math.sin(k*.785)*d]);
   if(key.startsWith('pet_')){/* pets: crop to the drawn pixels and scale to one common size so no icon looks tiny */
    const im=SCR.getContext('2d').getImageData(0,0,SCR.width,SCR.height),D=im.data,Wd=SCR.width;let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let y=0;y<SCR.height;y++)for(let x=0;x<Wd;x++)if(D[(y*Wd+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
    if(x1>=0){const bw=x1-x0+1,bh=y1-y0+1,k=Math.min((w-2*d-2)/bw,(h-2*d-2)/bh,1.7),dw=bw*k,dh=bh*k,dx=(w-dw)/2,dy=(h-dh)/2;g.imageSmoothingQuality='high';for(const [i,j] of ring)g.drawImage(SIL,x0,y0,bw,bh,dx+i,dy+j,dw,dh);g.drawImage(SCR,x0,y0,bw,bh,dx,dy,dw,dh)}}
