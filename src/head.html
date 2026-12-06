@@ -264,22 +264,24 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 .tbox textarea{width:100%;box-sizing:border-box;height:88px;font-size:11px;border:var(--ol) solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);padding:6px;resize:none}
 .tbox h5{margin:12px 0 2px;font-size:12px;font-weight:800;color:var(--sub);text-align:left}
 
-#rows.even .ur[data-u=pow]{border-radius:15px 15px 0 0}#rows.even .ur[data-u=spd]{border-radius:0;margin-top:-5.5px}#rows.even .ur[data-u=skl]{border-radius:0 0 15px 15px;margin-top:-5.5px}
-#rows.even .ur[data-u=pow],#rows.even .ur[data-u=spd],#rows.even .ur[data-u=skl]{background:#ffe9c8;box-shadow:inset 5px 0 0 var(--tan),var(--drop)}
-.evenlink{border-left:5px solid var(--tan);border-radius:8px 0 0 8px;padding-left:4px;margin:3px 0}
 :root{--ol:1.2px}
 .ico,.grid .ico{width:30px;height:33px}
 
-/* ult button v2: flat, crisp; ready = icon + name + pulsing ring, cooling = ring progress + seconds */
-#ult{width:68px;height:68px;font-size:10px;border-radius:50%;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;line-height:1.1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:radial-gradient(circle at 35% 28%,#ffd272,#ff8a1f 58%,#f06a0c)}
-#ult img{width:27px;height:30px;margin-top:2px;object-fit:contain}
-#ult b{font-size:10.5px;font-weight:900;max-width:60px;text-align:center;word-break:keep-all;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
-#ult em{display:none;font-style:normal;font-weight:900;font-size:24px;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink),0 2px 0 var(--ink)}
-#ult.rdy::after{content:'';position:absolute;inset:-6px;border:2px solid #ffd21d;border-radius:50%;animation:ultring 1.3s ease-out infinite;pointer-events:none}
-@keyframes ultring{from{transform:scale(.88);opacity:1}to{transform:scale(1.12);opacity:0}}
-#ult:disabled{background:conic-gradient(rgba(40,24,16,.62) calc(var(--cd,0)*360deg),#ffb23c 0);color:#fff}
-#ult:disabled img,#ult:disabled b{display:none}#ult:disabled em{display:block}
-#ult:disabled::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#7a5640;z-index:-1}
+#evg{display:contents}
+#rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px 3px 3px 7px;position:relative}
+#rows.even #evg::before{content:'';position:absolute;left:2px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--tan)}
+#rows.even #evg .ur{width:100%;background:none;border:0;box-shadow:none;padding:0;border-radius:9px}
+#rows.even #evg .ur:active{transform:none;background:rgba(255,154,46,.2)}
+#rows.even #evg .ur:not([data-u=pow]) em{display:none}
+.evenlink{border-left:3px solid var(--tan);padding-left:5px;margin:3px 0}
+/* ult button v3: plain circle; ready = name, cooling = seconds on a dark disc */
+#ult{width:58px;height:58px;font-size:12px;border-radius:50%;overflow:visible;display:grid;place-items:center;padding:0;line-height:1.1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#ff8a1f}
+#ult img{display:none}
+#ult b{font-size:12px;font-weight:900;max-width:52px;text-align:center;word-break:keep-all;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
+#ult em{display:none;font-style:normal;font-weight:900;font-size:20px;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
+#ult:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+#ult:disabled{background:conic-gradient(#ff8a1f calc(var(--cd,0)*360deg),#7a5640 0);color:#fff}
+#ult:disabled b{display:none}#ult:disabled em{display:block}
 </style>
 </head>
 <body>
@@ -300,9 +302,9 @@ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!doc
 <div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>
-<button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button>
+<div id="evg"><button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button>
 <button class="ur" data-u="spd"><i class="sq"><svg viewBox="0 0 32 32"><path d="M19 3L7 18h8l-3 11 13-17h-8z" fill="#ffe04a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/></svg></i><span><b></b><em></em></span></button>
-<button class="ur" data-u="skl"><i class="sq"><svg viewBox="0 0 32 32"><circle cx="15" cy="18" r="10" fill="#ffb82a" stroke="#4a2f22" stroke-width="1.2"/><circle cx="15" cy="18" r="6" fill="#ffe27a"/><path d="M24 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button></div>
+<button class="ur" data-u="skl"><i class="sq"><svg viewBox="0 0 32 32"><circle cx="15" cy="18" r="10" fill="#ffb82a" stroke="#4a2f22" stroke-width="1.2"/><circle cx="15" cy="18" r="6" fill="#ffe27a"/><path d="M24 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button></div></div>
 <div class="cash"><i class="c"></i><em>돈</em><span id="money"></span></div><div class="cash"><i class="s"></i><em>귤씨</em><span id="seed"></span></div></div>
 <button class="sq big" id="ult"><img id="uico" alt=""><b id="unm">필살기</b><em id="usc"></em></button><div id="side"><button class="sq big" id="menubtn" aria-label="메뉴"><s></s><s></s><s></s><s></s></button></div>
 <div id="menu" hidden><div id="mbox"><div class="extra"><button id="home">마을로</button><button id="opt">설정</button></div><nav>
