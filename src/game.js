@@ -83,10 +83,10 @@ const dmg=()=>(eff('pow')+2)*Math.pow(1.035,eff('pow'))*soulMul()*CUT[S.cut].m;
 const swing=()=>Math.max(.1,.65/(1+(eff('spd')-1)*.055)/(1+opt('speed')/100));
 const skillMul=()=>(1+(eff('skl')-1)*.09)*soulMul()*dexMul()*(1+opt('money')/100+S.pet.pig*.03)*(S.conDay===dayNo()?1.2:1)*(evId()==0?1.15:1);
 const income=l=>l*l*10;
-const stCost=k=>Math.round(40*Math.pow(1.27,S.st[k]-1)),STK=['pow','spd','skl'],evenCost=k=>S.even?STK.reduce((a,x)=>a+stCost(x),0):stCost(k),stBuy=k=>{const c=evenCost(k);if(S.money<c)return false;S.money-=c;for(const x of S.even?STK:[k])S.st[x]++;return true};
+const stCost=k=>Math.round(40*Math.pow(1.27,Math.min(S.st[k]-1,44))*Math.pow(1.16,Math.max(0,S.st[k]-45))),STK=['pow','spd','skl'],evenCost=k=>S.even?STK.reduce((a,x)=>a+stCost(x),0):stCost(k),stBuy=k=>{const c=evenCost(k);if(S.money<c)return false;S.money-=c;for(const x of S.even?STK:[k])S.st[x]++;return true};
 const total=()=>S.st.pow+S.st.spd+S.st.skl;
 /* rebirth tiers: each run needs more, pays more (감귤정 ×1/1.6/2.2.., 귤씨 70/170/300..) and makes the next run harder (trees +15% HP, boss damage +6% per rebirth) */
-const reT=()=>Math.min(S.re,3),reNeed=()=>100+90*reT(),reSoul=()=>Math.floor(total()/20*(1+.6*reT())),reSeed=()=>[70,170,300,440][reT()],reHard=()=>1+S.re*.15;
+const reT=()=>Math.min(S.re,3),reNeed=()=>[100,175,240,280][reT()],reSoul=()=>Math.floor(total()/20*(1+.6*reT())),reSeed=()=>[70,170,300,440][reT()],reHard=()=>1+S.re*.15;
 const level=()=>total()+bonus()*3;
 if(!S.cutm){S.cut=Math.max(S.cut,...(S.shears||[]).map(x=>x.g*2),0);S.shears=[];S.eq=-1;S.it={boot:0,glove:0,safe:0,ulv:0};S.cutm=1}
 S.lift=Array.from({length:16},(_,i)=>(S.lift||[])[i]||(S.badge[i]?5:0));
@@ -169,7 +169,7 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
   +REC.map((r,i)=>{const lock=S.open<r.o;return row('',r.n,lock?`${r.o}지역 개방시`:`${fmtSec(procTime(r.s))} · ${fmt(n*matUnit()*r.m)}원`,`<button data-a="jar:${i}"${lock||full||n<1?' disabled':''}>${lock?'잠김':'만들기'}</button>`)}).join('')
   +row('',`가공 속도 Lv.${sp}`,`시간 −${sp*6}%`+(sp<SPD_MAX?` → −${(sp+1)*6}%`:''),sp<SPD_MAX?btn('fac:spd',fmt(spdCost(sp))+'원',spdCost(sp)):'<button disabled>최대</button>')}
  if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${npcSay(i)}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
- if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}% · ★ 그 품종 50개 수확마다 1개 (최대 5)`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
+ if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}% · ★ 그 품종 50개 수확마다 1개 (최대 5) · 판매값 +0.5%씩`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='help')h=helpHtml();
  if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>이후 나무 체력 +${(S.re+1)*15}% · 보스 피해 +${(S.re+1)*6}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
  const y=$('panel').scrollTop;$('panel').innerHTML=h;$('panel').scrollTop=y}
@@ -189,15 +189,15 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(t=='boss'){if(S.lift[+k]>=FLOORS)go(+k,FLOORS)}
  if(t=='go'){if(unlocked(+k))go(+k,0)}
  if(t=='eq')S.eq=+k;
- if(t=='cos'){const c=COS[k];if(S.seed<c.cost||c.re&&S.re<c.re)return;S.seed-=c.cost;S.cos[k]=1;S.wear=+k;sfx.gold()}
+ if(t=='cos'){const c=COS[k];if(S.seed<c.cost||c.re&&S.re<c.re)return;S.seed-=c.cost;S.cos[k]=1;S.wear=+k;sfx.buy()}
  if(t=='wear')S.wear=+k;
 
- if(t=='fac'){if(true){const c=spdCost(S.fac.spd);if(S.fac.spd>=SPD_MAX||S.money<c)return;S.money-=c;S.fac.spd++}sfx.gold()}
+ if(t=='fac'){if(true){const c=spdCost(S.fac.spd);if(S.fac.spd>=SPD_MAX||S.money<c)return;S.money-=c;S.fac.spd++}sfx.buy()}
  if(t=='ach'){const [i,c]=k.split('-').map(Number),ch=NPCS[i].ch[c],tr=achTier(i,c);if(tr>=3||statVal(ch.k)<ch.t[tr])return;S.seed+=ch.r[tr];S.ach[i+'_'+c]=tr+1;toast(`${ch.n} 달성! 귤씨 +${ch.r[tr]}`);sfx.gold()}
  if(t=='jar'){const r=REC[+k],n=Math.min(S.mat,CAP());if(!r||S.open<r.o||n<1||S.jars.length>=SLOTS())return;S.jars.push({id:Date.now()+Math.random(),st:Date.now(),n:`${r.n} · ${fmt(n)}`,pay:Math.round(n*matUnit()*r.m),end:Date.now()+procTime(r.s)*1000});S.mat-=n;sfx.buy()}
- if(t=='take'||t=='takeall'){const now=Date.now(),ok=S.jars.filter(j=>now>=j.end&&(t=='takeall'||String(j.id)==k));if(!ok.length)return;const sum=ok.reduce((a,j)=>a+j.pay,0);S.money+=sum;S.stat.proc+=ok.length;S.jars=S.jars.filter(j=>!ok.includes(j));toast(ok.length>1?`${ok.length}개 판매! +${fmt(sum)}원`:`${ok[0].n} 판매! +${fmt(sum)}원`);sfx.gold()}
+ if(t=='take'||t=='takeall'){const now=Date.now(),ok=S.jars.filter(j=>now>=j.end&&(t=='takeall'||String(j.id)==k));if(!ok.length)return;const sum=ok.reduce((a,j)=>a+j.pay,0);S.money+=sum;S.stat.proc+=ok.length;S.jars=S.jars.filter(j=>!ok.includes(j));toast(ok.length>1?`${ok.length}개 판매! +${fmt(sum)}원`:`${ok[0].n} 판매! +${fmt(sum)}원`);sfx.coin()}
  if(t=='tower'){go(TOWER,0)}
- if(t=='re'){if(total()<reNeed())return;const gained=reSoul();if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,bk:S.bk,seed:S.seed+reSeed(),shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,vol:S.vol,noshake:S.noshake,even:S.even,nobgm:S.nobgm,t0:S.t0,conDay:S.conDay,cutm:1,tut:3,tabs:S.tabs,news:S.news,ach:S.ach,conAt:S.conAt,stat:S.stat,fac:S.fac,soul:S.soul+reSoul(),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast(`환생 ${S.re}회 완료 · 감귤정 +${gained}`)}
+ if(t=='re'){if(total()<reNeed())return;const gained=reSoul();if(!arm){arm=true;render();return}arm=false;const keep={dex:S.dex,badge:S.badge,bk:S.bk,seed:S.seed+reSeed(),shears:S.shears,eq:S.eq,cos:S.cos,wear:S.wear,day:S.day,streak:S.streak,q:S.q,best:S.best,mute:S.mute,vol:S.vol,noshake:S.noshake,even:S.even,nobgm:S.nobgm,t0:S.t0,conDay:S.conDay,cutm:1,tut:3,tabs:S.tabs,news:S.news,ach:S.ach,conAt:S.conAt,stat:S.stat,fac:S.fac,soul:S.soul+reSoul(),re:S.re+1};S=Object.assign(fresh(),keep);ult=0;go(-1,0);toast(`환생 ${S.re}회 완료 · 감귤정 +${gained}`);sfx.win()}
  if(t=='wipe'){if(!wipeArm){wipeArm=true;render();return}wipeArm=false;S=fresh();tab='map';daily();go(-1,0)}
  save();head();render();guide()});
 /* ===== graphics v3: smooth soft-shaded vector art ===== */
@@ -673,7 +673,7 @@ const EVSAY=[['풍년이라 나무가 휘었네','오늘은 값이 좋다더라'
 const npcSay=i=>evId()>=0&&EVSAY[evId()]?EVSAY[evId()][i]:NPCS[i].say,giftReady=()=>evId()>=0&&S.evGift!==dayNo();
 function giftTake(){if(!giftReady())return;S.evGift=dayNo();const e=evId(),m=Math.round(V[M[Math.max(0,Math.min(S.open-1,MAIN-1))].pool[0][0]].p*3*skillMul());let t;
  if(e==0||e==6){S.money+=m;t=`${fmt(m)}원`}else if(e==3){const q=Math.ceil(CAP()*.25);S.mat+=q;t=`가공 재료 ${fmt(q)}`}else if(e==4){S.jars.forEach(j=>j.end-=600000);t='가공 10분 단축'}else{const q=[0,3,4,0,0,5][e];S.seed+=q;t=`귤씨 ${q}`}
- toast(`${DEV[e][0]} 선물 · ${t}`);sfx.gold();head();save()}
+ toast(`${DEV[e][0]} 선물 · ${t}`);sfx.coin();head();save()}
 let evC=[-9,-1];const evId=()=>{const d=dayNo();if(evC[0]!=d)evC=[d,hr(d*3.77+5.1)<.4?Math.floor(hr(d*9.13+2.2)*DEV.length):-1];return evC[1]};
 const singerHere=()=>CON.on||hr(dayNo()*7.31+(S.t0||0)%9973)<.1;
 let lastDay=-1;
@@ -907,7 +907,7 @@ function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note
  +sec('하루','5분 = 하루 · 새벽 · 낮 · 일몰 · 밤','일일 이벤트 · '+DEV.map(e=>e[0]+' '+e[1]).join(' / '),'가수 이건희 방문 10% · 완주시 그날 수익 +20% · 귤씨 +5 (20분마다)')
  +sec('가공','수확시 20% 재료 · 비싼 귤일수록 많이','말랭이 · 귤청 · 주스 · 초콜릿 · 케이크 · 와인','4칸 동시 진행 · 접속 종료 중에도 진행')
  +sec('도전과제','4지역 개방마다 이웃 1명 · 터치로 보상 수령')
- +sec('그 밖에','<b>필살기</b> 90초마다 · 코스튬별 효과','<b>도감</b> 품종 1종당 판매값 +1%','<b>보스전</b> 100초 · 회복 없음','<b>환생</b> 능력치 합 100↑ (회차마다 +90) · 감귤정 1개당 +10% · 회차마다 보상↑ 난이도↑','<b>무한 오름</b> 5지역 개방시 · 발견한 귤만 등장')}
+ +sec('그 밖에','<b>필살기</b> 90초마다 · 코스튬별 효과','<b>도감</b> 품종 1종당 판매값 +1%','<b>보스전</b> 100초 · 회복 없음','<b>환생</b> 능력치 합 100 · 175 · 240 · 280↑ (4회차부터 280) · 감귤정 1개당 +10% · 회차마다 보상↑ 난이도↑','<b>무한 오름</b> 5지역 개방시 · 발견한 귤만 등장')}
 function openSheet(k){tab=k;arm=wipeArm=false;opened=true;S.news[k]=0;$('sheet').hidden=false;$('bt').textContent=SHEETN[k];render();$('panel').scrollTop=0;drag=false;guide();sheetHead()}
 function closeSheet(){opened=false;$('sheet').hidden=true;stopRep();guide()}
 const sheetHead=()=>$('bm').textContent=`${fmt(S.money)}원 · 귤씨 ${S.seed}`;
@@ -949,7 +949,7 @@ const note=s=>523.25*Math.pow(2,s/12),PENTA=[0,2,4,7,9,12,14,16,19,21,24];
 const LAST={};const play=(k,gap,fn)=>{if(S.mute)return;const m=audio();if(!m)return;smpLoad();const n=performance.now();if(n-(LAST[k]||0)<gap)return;LAST[k]=n;try{fn(m.fx)}catch(e){}};
 /* all sound effects are recorded samples (src/snd.js); rate varies pitch */
 const vk=()=>(S.vol.sfx||0)/100;
-const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.9,200],deny:[.45,180],hurt:[.5,150],lose:[.9,500],win:[.6,500],chop:[.5,70,()=>.92+Math.random()*.2],pop:[.5,45,c=>Math.pow(2,PENTA[Math.min(5,(c||1)-1)]/12)],shear:[.7,200],boom:[.8,120],slam:[.8,90],hole:[.9,300],down:[.8,200],warn:[.5,200]};let smpState=0;
+const SB={},SMP={click:[.55,60],open:[.6,100],buy:[.6,55],coin:[.3,70],gold:[.9,200],deny:[.45,180],hurt:[.7,150],lose:[.9,500],win:[.85,500],chop:[.5,70,()=>.92+Math.random()*.2],pop:[.5,45,c=>Math.pow(2,PENTA[Math.min(5,(c||1)-1)]/12)],shear:[.7,200],boom:[.8,120],slam:[.8,90],hole:[.9,300],down:[.8,200],warn:[.65,200]};let smpState=0;
 function smpLoad(){if(smpState||!AC)return;smpState=1;for(const k in SND)try{const s=atob(SND[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);AC.decodeAudioData(u.buffer,b=>{SB[k]=b},()=>{})}catch(e){}}
 for(const k in SMP){const [g,gap,rt]=SMP[k];sfx[k]=a=>{if(!SB[k])return;play(k,gap,b=>{const s=AC.createBufferSource(),gn=AC.createGain();s.buffer=SB[k];if(rt)s.playbackRate.value=rt(a);gn.gain.value=g*vk(k);s.connect(gn);gn.connect(b);s.start()})}}
 /* soundtrack: gentle pentatonic loop in the fields, quicker minor loop for bosses */
@@ -1103,7 +1103,7 @@ $('tmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(m=='cred')modal(`<h4>크레딧</h4><p>주인공 · 강은서</p><p>가수 · 이건희</p><p>그림 · 코드: Claude</p><p>음악: 직접 제작한 곡</p><p>효과음: SignatureSoundsOrg, Qvantor (Freesound · CC0)</p><div class="tb"><button data-x="no" class="hot">닫기</button></div>`)});
 tm.addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;audio();sfx.click();
  if(x=='yes'){tm.hidden=true;newGame()}else if(x=='snd'){S.mute=!S.mute;sndIcon();save();setModal()}else if(x=='bgm'){S.nobgm=!S.nobgm;sndIcon();save();setModal()}else if(x=='shk'){S.noshake=!S.noshake;save();setModal()}else if(x=='even'){S.even=!S.even;save();hudUps();render();setModal()}else if(x=='exp')exportSave();else if(x=='imp')importSave();else tm.hidden=true});
-tm.addEventListener('input',e=>{const k=e.target.dataset.v;if(!k)return;S.vol[k]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;save();if(k!='bgm')sfx.chop()});
+tm.addEventListener('input',e=>{const k=e.target.dataset.v;if(!k)return;S.vol[k]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;save();if(k!='bgm')sfx.click()});
 $('sfruit').src=fruitSprite(4,16).toDataURL();
 
 function grove(){const k='gv'+BG.base;return sheet(k,96,96,g=>{g.fillStyle=dim(BG.base,.13);g.fillRect(0,0,96,96);const R_=rng(41);
