@@ -270,9 +270,9 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 #evg{display:contents}
 #rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px;position:relative}
 #rows.even #evg .ur{width:100%;background:none;border:0;box-shadow:none;padding:0;border-radius:9px}
-#rows.even #evg .ur:active{transform:none;background:rgba(255,154,46,.2)}
+#rows.even #evg .ur:active{transform:none;box-shadow:none}#rows.even #evg:has(.ur:active){background:#ffe9c8}
 #rows.even #evg .ur[data-u=pow] em,#rows.even #evg .ur[data-u=spd] em,#rows.even #evg .ur[data-u=skl] em{display:none}
-#evp{display:none}#evg .ur[data-u=evp]{display:none}#rows.even #evg .ur[data-u=evp]{display:flex;justify-content:space-between;background:#ffe9c8;border-radius:9px;padding:5px 8px;box-sizing:border-box}#rows.even #evg .ur[data-u=evp] span{flex-direction:row;justify-content:space-between;width:100%;gap:6px}
+#evg.up{animation:lvup .32s}#rows.even #evg .ur.up{animation:none}#evp{display:none}#evg .ur[data-u=evp]{display:none}#rows.even #evg .ur[data-u=evp]{display:flex;justify-content:space-between;background:#ffe9c8;border-radius:9px;padding:5px 8px;box-sizing:border-box}#rows.even #evg .ur[data-u=evp] span{flex-direction:row;justify-content:space-between;width:100%;gap:6px}
 .evenlink{border-left:3px solid var(--tan);padding-left:5px;margin:3px 0}
 /* spacing: keep cards and their bottom shadows apart */
 #ups{gap:7px}#rows{gap:7px;margin-bottom:0}

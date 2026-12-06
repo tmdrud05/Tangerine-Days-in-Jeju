@@ -999,7 +999,7 @@ const _go=go;go=function(a,f){const from=area,was=floor,isBoss=a>=0&&a!=TOWER&&f
  if(!window.NOTRANS&&cv.width>0&&BG.key){const card=a<0?'우리 마을':isBoss?AREA[a].boss:a==TOWER?`지하 ${f+1}층`:from==a?`${f+1}층`:M[a].n,sub=a<0?'':isBoss?'보스전 · 회복 없음':a==TOWER?'':from==a?M[a].n:`${f+1}층`;trStart(card,sub,a<0?'town':isBoss?'boss':from==a&&f>was?'down':'gate')}
  _go(a,f);wfx=[];$('banner').className='';
  if(a>=0&&isBoss){atkT=0;sfx.warn()}else if(from==a&&f>was)sfx.down();else sfx.open()};
-const _buy=hudBuy;hudBuy=function(k){const ok=_buy(k);const row=$('ups').querySelector(`[data-u=${k}]`);
+const _buy=hudBuy;hudBuy=function(k){const ok=_buy(k);const row=S.even&&k!='cut'?$('evg'):$('ups').querySelector(`[data-u=${k}]`);
  if(ok){row.classList.remove('up');void row.offsetWidth;row.classList.add('up');ring(me.x,me.y+3,26,k=='cut'?'#ffe23d':'#fff6d0');for(let i=0;i<(k=='cut'?16:4);i++)addW({k:'lvl',x:me.x,y:me.y+rnd(-14,4),ph:rnd(0,6),c:k=='cut'?'#ffe23d':'#c8ff9a',life:rnd(.5,.95),wait:rnd(0,.25)});
   if(k=='cut'){sfx.shear();confetti(40);banner(CUT[S.cut].n,`가위 배율 ×${CUT[S.cut].m}`,'gear',shearIco(S.cut));$('toast').classList.remove('on')}}else sfx.deny();return ok};
 
