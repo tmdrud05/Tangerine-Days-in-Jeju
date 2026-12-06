@@ -271,7 +271,8 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 #rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px;position:relative}
 #rows.even #evg .ur{width:100%;background:none;border:0;box-shadow:none;padding:0;border-radius:9px}
 #rows.even #evg .ur:active{transform:none;background:rgba(255,154,46,.2)}
-#rows.even #evg .ur:not([data-u=pow]) em{display:none}
+#rows.even #evg .ur[data-u=pow] em,#rows.even #evg .ur[data-u=spd] em,#rows.even #evg .ur[data-u=skl] em{display:none}
+#evp{display:none}#evg .ur[data-u=evp]{display:none}#rows.even #evg .ur[data-u=evp]{display:flex;justify-content:space-between;background:#ffe9c8;border-radius:9px;padding:5px 8px;box-sizing:border-box}#rows.even #evg .ur[data-u=evp] span{flex-direction:row;justify-content:space-between;width:100%;gap:6px}
 .evenlink{border-left:3px solid var(--tan);padding-left:5px;margin:3px 0}
 /* ult button v4: wide rounded rectangle; name always, seconds + progress fill while cooling */
 #ult{width:auto;min-width:104px;height:40px;font-size:13px;border-radius:14px;overflow:hidden;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:0 16px;line-height:1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#ff8a1f;white-space:nowrap}
@@ -285,7 +286,7 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 </head>
 <body>
 <script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
-<script>/*BUILD:1796517986*/(function(){const cur='1796517986';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796518032*/(function(){const cur='1796518032';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:var(--ol) solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:var(--ol) solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -301,7 +302,7 @@ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!doc
 <div id="toast" role="status"></div><div id="combo" hidden><span></span></div>
 <div id="ups"><div id="rows"><div id="totlv"></div>
 <button class="ur" data-u="cut"><i class="sq"><img id="cutico" alt=""></i><span><b></b><em></em></span></button>
-<div id="evg"><button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button>
+<div id="evg"><button class="ur" data-u="evp"><span><b>가격</b><em></em></span></button><button class="ur" data-u="pow"><i class="sq"><svg viewBox="0 0 32 32"><path d="M6 14q0-4 4-4V8q3-3 5 0 3-3 5 0 3-2 5 1 3 0 2 5l-1 7q-2 6-9 6-8 0-9-7z" fill="#ffc79a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 10v6M15 8v8M20 8v8M25 10v5" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button>
 <button class="ur" data-u="spd"><i class="sq"><svg viewBox="0 0 32 32"><path d="M19 3L7 18h8l-3 11 13-17h-8z" fill="#ffe04a" stroke="#4a2f22" stroke-width="1.2" stroke-linejoin="round"/></svg></i><span><b></b><em></em></span></button>
 <button class="ur" data-u="skl"><i class="sq"><svg viewBox="0 0 32 32"><circle cx="15" cy="18" r="10" fill="#ffb82a" stroke="#4a2f22" stroke-width="1.2"/><circle cx="15" cy="18" r="6" fill="#ffe27a"/><path d="M24 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="#4a2f22" stroke-width="1.2"/></svg></i><span><b></b><em></em></span></button></div></div>
 <div class="cash"><i class="c"></i><em>돈</em><span id="money"></span></div><div class="cash"><i class="s"></i><em>귤씨</em><span id="seed"></span></div></div>
@@ -1232,14 +1233,14 @@ const UPN={pow:'힘',spd:'속도',skl:'기술'};
 const cutOpen=()=>S.open>=S.cut+1;
 function hudUps(){const set=(k,name,cost,ok)=>{const b=$('ups').querySelector(`[data-u=${k}]`),n=b.querySelector('b'),c=b.querySelector('em');if(n.textContent!=name)n.textContent=name;if(c.textContent!=cost)c.textContent=cost;b.classList.toggle('no',!ok)};
  const nx=CUT[S.cut+1];set('cut',`${CUT[S.cut].n} ×${CUT[S.cut].m}`,nx?(cutOpen()?`${fmt(nx.c)}원`:`${M[S.cut].n} 열면`):'최고',nx&&cutOpen()&&S.money>=nx.c);const ci=$('cutico');if(ci.dataset.t!=S.cut){ci.dataset.t=S.cut;ci.src=shearIco(S.cut)}
- $('rows').classList.toggle('even',!!S.even);for(const k in UPN){const c=evenCost(k);set(k,`${UPN[k]} Lv.${S.st[k]}${bonus()?` +${bonus()}`:''}`,`${fmt(c)}원`,S.money>=c)}
+ $('rows').classList.toggle('even',!!S.even);{const c=evenCost('pow'),e=$('ups').querySelector('[data-u=evp]'),m=e.querySelector('em');if(m.textContent!=fmt(c)+'원')m.textContent=fmt(c)+'원';e.classList.toggle('no',S.money<c)}for(const k in UPN){const c=evenCost(k);set(k,`${UPN[k]} Lv.${S.st[k]}${bonus()?` +${bonus()}`:''}`,`${fmt(c)}원`,S.money>=c)}
  $('totlv').textContent=`강은서 · Lv.${fmt(total())}${bonus()?` +${bonus()*3}`:''}`;$('money').textContent=fmt(S.money)+'원';$('seed').textContent=fmt(S.seed);
  $('rows').hidden=!!boss;$('menubtn').classList.toggle('new',[...document.querySelectorAll('#menu nav button.new')].some(b=>b.dataset.tab!='up'))}
 function hudBuy(k){if(k=='cut'){const n=CUT[S.cut+1];if(!n||!cutOpen()||S.money<n.c)return false;S.money-=n.c;S.seed-=n.s;S.cut++;toast(`${n.n} 장착! 배율 ×${n.m}`);flash=.2;sfx.gold()}
  else{if(!stBuy(k))return false;sfx.buy()}
  if(S.tut==1)S.tut=2;head();hudUps();save();return true}
 let urep=null;const ustop=()=>{clearTimeout(urep);urep=null};
-$('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고 가위':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈 부족');return}
+$('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u=='evp'?'pow':b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고 가위':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈 부족');return}
  if(k!='cut'){const tick=()=>{if(n++>200||!hudBuy(k))return ustop();urep=setTimeout(tick,Math.max(55,140-n*6))};urep=setTimeout(tick,420)}});
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,ustop));$('rows').addEventListener('contextmenu',e=>e.preventDefault());
 const menu=v=>{$('menu').hidden=!v;opened=v;if(v){stopRep();ustop();drag=false;guide()}};

@@ -886,14 +886,14 @@ const UPN={pow:'힘',spd:'속도',skl:'기술'};
 const cutOpen=()=>S.open>=S.cut+1;
 function hudUps(){const set=(k,name,cost,ok)=>{const b=$('ups').querySelector(`[data-u=${k}]`),n=b.querySelector('b'),c=b.querySelector('em');if(n.textContent!=name)n.textContent=name;if(c.textContent!=cost)c.textContent=cost;b.classList.toggle('no',!ok)};
  const nx=CUT[S.cut+1];set('cut',`${CUT[S.cut].n} ×${CUT[S.cut].m}`,nx?(cutOpen()?`${fmt(nx.c)}원`:`${M[S.cut].n} 열면`):'최고',nx&&cutOpen()&&S.money>=nx.c);const ci=$('cutico');if(ci.dataset.t!=S.cut){ci.dataset.t=S.cut;ci.src=shearIco(S.cut)}
- $('rows').classList.toggle('even',!!S.even);for(const k in UPN){const c=evenCost(k);set(k,`${UPN[k]} Lv.${S.st[k]}${bonus()?` +${bonus()}`:''}`,`${fmt(c)}원`,S.money>=c)}
+ $('rows').classList.toggle('even',!!S.even);{const c=evenCost('pow'),e=$('ups').querySelector('[data-u=evp]'),m=e.querySelector('em');if(m.textContent!=fmt(c)+'원')m.textContent=fmt(c)+'원';e.classList.toggle('no',S.money<c)}for(const k in UPN){const c=evenCost(k);set(k,`${UPN[k]} Lv.${S.st[k]}${bonus()?` +${bonus()}`:''}`,`${fmt(c)}원`,S.money>=c)}
  $('totlv').textContent=`강은서 · Lv.${fmt(total())}${bonus()?` +${bonus()*3}`:''}`;$('money').textContent=fmt(S.money)+'원';$('seed').textContent=fmt(S.seed);
  $('rows').hidden=!!boss;$('menubtn').classList.toggle('new',[...document.querySelectorAll('#menu nav button.new')].some(b=>b.dataset.tab!='up'))}
 function hudBuy(k){if(k=='cut'){const n=CUT[S.cut+1];if(!n||!cutOpen()||S.money<n.c)return false;S.money-=n.c;S.seed-=n.s;S.cut++;toast(`${n.n} 장착! 배율 ×${n.m}`);flash=.2;sfx.gold()}
  else{if(!stBuy(k))return false;sfx.buy()}
  if(S.tut==1)S.tut=2;head();hudUps();save();return true}
 let urep=null;const ustop=()=>{clearTimeout(urep);urep=null};
-$('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고 가위':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈 부족');return}
+$('rows').addEventListener('pointerdown',e=>{const b=e.target.closest('.ur');if(!b)return;e.preventDefault();ustop();const k=b.dataset.u=='evp'?'pow':b.dataset.u;let n=0;if(!hudBuy(k)){const x=CUT[S.cut+1];toast(k=='cut'&&!x?'최고 가위':k=='cut'&&!cutOpen()?`「${M[S.cut].n}」 개방 후 구매`:'돈 부족');return}
  if(k!='cut'){const tick=()=>{if(n++>200||!hudBuy(k))return ustop();urep=setTimeout(tick,Math.max(55,140-n*6))};urep=setTimeout(tick,420)}});
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,ustop));$('rows').addEventListener('contextmenu',e=>e.preventDefault());
 const menu=v=>{$('menu').hidden=!v;opened=v;if(v){stopRep();ustop();drag=false;guide()}};
