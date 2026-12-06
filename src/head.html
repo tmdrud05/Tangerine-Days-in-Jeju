@@ -268,20 +268,19 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 .ico,.grid .ico{width:30px;height:33px}
 
 #evg{display:contents}
-#rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px 3px 3px 7px;position:relative}
-#rows.even #evg::before{content:'';position:absolute;left:2px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--tan)}
+#rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px;position:relative}
 #rows.even #evg .ur{width:100%;background:none;border:0;box-shadow:none;padding:0;border-radius:9px}
 #rows.even #evg .ur:active{transform:none;background:rgba(255,154,46,.2)}
 #rows.even #evg .ur:not([data-u=pow]) em{display:none}
 .evenlink{border-left:3px solid var(--tan);padding-left:5px;margin:3px 0}
-/* ult button v3: plain circle; ready = name, cooling = seconds on a dark disc */
-#ult{width:58px;height:58px;font-size:12px;border-radius:50%;overflow:visible;display:grid;place-items:center;padding:0;line-height:1.1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#ff8a1f}
+/* ult button v4: wide rounded rectangle; name always, seconds + progress fill while cooling */
+#ult{width:auto;min-width:104px;height:40px;font-size:13px;border-radius:14px;overflow:hidden;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:0 16px;line-height:1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#ff8a1f;white-space:nowrap}
 #ult img{display:none}
-#ult b{font-size:12px;font-weight:900;max-width:52px;text-align:center;word-break:keep-all;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
-#ult em{display:none;font-style:normal;font-weight:900;font-size:20px;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
-#ult:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
-#ult:disabled{background:conic-gradient(#ff8a1f calc(var(--cd,0)*360deg),#7a5640 0);color:#fff}
-#ult:disabled b{display:none}#ult:disabled em{display:block}
+#ult b{font-size:13px;font-weight:900;max-width:none;word-break:keep-all;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
+#ult em{display:none;font-style:normal;font-weight:900;font-size:13px;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
+#ult:active{transform:translateX(-50%) translateY(2px);box-shadow:0 1px 0 var(--ink)}
+#ult:disabled{background:linear-gradient(90deg,#ff8a1f calc(var(--cd,0)*100%),#7a5640 0);color:#fff}
+#ult:disabled em{display:block}
 </style>
 </head>
 <body>

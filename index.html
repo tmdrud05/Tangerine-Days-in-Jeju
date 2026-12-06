@@ -268,25 +268,24 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 .ico,.grid .ico{width:30px;height:33px}
 
 #evg{display:contents}
-#rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px 3px 3px 7px;position:relative}
-#rows.even #evg::before{content:'';position:absolute;left:2px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--tan)}
+#rows.even #evg{display:flex;flex-direction:column;gap:2px;width:116px;box-sizing:border-box;background:var(--paper);border:var(--ol) solid var(--ink);border-radius:13px;box-shadow:0 2px 0 rgba(74,47,34,.38);padding:3px;position:relative}
 #rows.even #evg .ur{width:100%;background:none;border:0;box-shadow:none;padding:0;border-radius:9px}
 #rows.even #evg .ur:active{transform:none;background:rgba(255,154,46,.2)}
 #rows.even #evg .ur:not([data-u=pow]) em{display:none}
 .evenlink{border-left:3px solid var(--tan);padding-left:5px;margin:3px 0}
-/* ult button v3: plain circle; ready = name, cooling = seconds on a dark disc */
-#ult{width:58px;height:58px;font-size:12px;border-radius:50%;overflow:visible;display:grid;place-items:center;padding:0;line-height:1.1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#ff8a1f}
+/* ult button v4: wide rounded rectangle; name always, seconds + progress fill while cooling */
+#ult{width:auto;min-width:104px;height:40px;font-size:13px;border-radius:14px;overflow:hidden;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:0 16px;line-height:1;color:#fff;border:var(--ol) solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#ff8a1f;white-space:nowrap}
 #ult img{display:none}
-#ult b{font-size:12px;font-weight:900;max-width:52px;text-align:center;word-break:keep-all;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
-#ult em{display:none;font-style:normal;font-weight:900;font-size:20px;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
-#ult:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
-#ult:disabled{background:conic-gradient(#ff8a1f calc(var(--cd,0)*360deg),#7a5640 0);color:#fff}
-#ult:disabled b{display:none}#ult:disabled em{display:block}
+#ult b{font-size:13px;font-weight:900;max-width:none;word-break:keep-all;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
+#ult em{display:none;font-style:normal;font-weight:900;font-size:13px;text-shadow:-1px 0 0 var(--ink),1px 0 0 var(--ink),0 -1px 0 var(--ink),0 1px 0 var(--ink)}
+#ult:active{transform:translateX(-50%) translateY(2px);box-shadow:0 1px 0 var(--ink)}
+#ult:disabled{background:linear-gradient(90deg,#ff8a1f calc(var(--cd,0)*100%),#7a5640 0);color:#fff}
+#ult:disabled em{display:block}
 </style>
 </head>
 <body>
 <script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
-<script>/*BUILD:1796517887*/(function(){const cur='1796517887';if(navigator.webdriver||cur[0]=='_')return;
+<script>/*BUILD:1796517986*/(function(){const cur='1796517986';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:var(--ol) solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:var(--ol) solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
 setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})()</script>
@@ -1171,7 +1170,7 @@ function updateWorld(dt){
  else{me.tx=me.x;me.ty=me.y}
  bits=bits.filter(p=>(p.a-=dt)>0);for(const p of bits){p.vy+=240*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
  pops=pops.filter(p=>(p.a-=dt)>0);for(const p of pops)p.y-=20*dt;
- const b=$('ult');if(b.dataset.w!=S.wear){b.dataset.w=S.wear;cosIco(S.wear);$('uico').src=ICOS['cos'+S.wear]}const nm='필살기',sc=ult>0?String(Math.ceil(ult)):'';if($('unm').textContent!=nm)$('unm').textContent=nm;if($('usc').textContent!=sc)$('usc').textContent=sc;b.disabled=ult>0||area<0;b.classList.toggle('rdy',ult<=0&&area>=0)}
+ const b=$('ult');if(b.dataset.w!=S.wear){b.dataset.w=S.wear;cosIco(S.wear);$('uico').src=ICOS['cos'+S.wear]}const nm=COS[S.wear].ult,sc=ult>0?String(Math.ceil(ult)):'';if($('unm').textContent!=nm)$('unm').textContent=nm;if($('usc').textContent!=sc)$('usc').textContent=sc;b.disabled=ult>0||area<0;b.classList.toggle('rdy',ult<=0&&area>=0)}
 /* the scene-transition cover freezes the world while it is closed */
 function update(dt){if(!window.NOTRANS&&trCover())return;updateWorld(dt)}
 
