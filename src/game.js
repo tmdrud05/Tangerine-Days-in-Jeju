@@ -656,11 +656,11 @@ const DEV=[['풍년','수익 +15%'],['황금 아침','황금 나무 ×2'],['보�
 let evC=[-9,-1];const evId=()=>{const d=dayNo();if(evC[0]!=d)evC=[d,hr(d*3.77+5.1)<.4?Math.floor(hr(d*9.13+2.2)*DEV.length):-1];return evC[1]};
 const singerHere=()=>CON.on||hr(dayNo()*7.31+(S.t0||0)%9973)<.1;
 let lastDay=-1;
-function skyTint(){const f=dayF();let k=1;while(DK[k][0]<f)k++;const a=DK[k-1],b=DK[k],u=(f-a[0])/(b[0]-a[0]),c=a[1].map((v,i)=>v+(b[1][i]-v)*u),al=c[3]*(boss?.6:1);if(al<.01)return;X.setTransform(SC,0,0,SC,0,0);X.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;X.fillRect(0,0,VW,VH)}
+function skyTint(){const f=dayF();let k=1;while(DK[k][0]<f)k++;const a=DK[k-1],b=DK[k],u=(f-a[0])/(b[0]-a[0]),c=a[1].map((v,i)=>v+(b[1][i]-v)*u),al=c[3]*.5*(boss?.6:1);if(al<.01)return;X.setTransform(SC,0,0,SC,0,0);X.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;X.fillRect(0,0,VW,VH)}
 function dayTick(){if(area<0){const has=objs.find(o=>o.singer),w=singerHere();if(has&&!w)objs.splice(objs.indexOf(has),1);else if(!has&&w)objs.push({type:'npc',singer:1,i:-1,x:120,y:92})}
  const dn=dayNo();if(lastDay!=dn){if(lastDay>=0){const e=evId(),m=[e>=0?`${DEV[e][0]} · ${DEV[e][1]}`:'',singerHere()?'가수 이건희 방문':''].filter(Boolean).join(' / ');if(m)toast('오늘은 '+m)}lastDay=dn}}
 const EVC=[[255,215,90,.07],[255,196,50,.09],[110,200,255,.06],[255,140,90,.06],[190,120,255,.07],[110,255,150,.06],[255,120,160,.06]];
-function evFx(){const e=evId();if(e<0)return;const c=EVC[e],t=performance.now();X.setTransform(SC,0,0,SC,0,0);X.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${c[3]})`;X.fillRect(0,0,VW,VH);X.globalAlpha=.6;for(let i=0;i<16;i++){const x=((i*47+Math.sin(t/900+i)*10)%VW+VW)%VW,y=VH-((t/40+i*53)%(VH+20));disc(`rgb(${c[0]},${c[1]},${c[2]})`,x,y,1.2+i%3*.5)}X.globalAlpha=1}
+function evFx(){const e=evId();if(e<0)return;const c=EVC[e],t=performance.now();X.setTransform(SC,0,0,SC,0,0);X.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${c[3]*.6})`;X.fillRect(0,0,VW,VH);X.globalAlpha=.6;for(let i=0;i<16;i++){const x=((i*47+Math.sin(t/900+i)*10)%VW+VW)%VW,y=VH-((t/40+i*53)%(VH+20));disc(`rgb(${c[0]},${c[1]},${c[2]})`,x,y,1.2+i%3*.5)}X.globalAlpha=1}
 function render2(){if(area<0&&!boss&&H!=villageH()){H=villageH();BG.key=''}sceneDraw();skyTint();evFx();fxDraw();X.save();X.setTransform(SC,0,0,SC,0,0);X.translate(-cam.x,-cam.y);for(const p of pops)popText(p);X.restore();comboPill();bossFx()}
 function comboPill(){const e=$('combo'),on=combo>1&&area>=0;if(e.hidden==on)e.hidden=!on;if(on){const s=`${combo}콤보 +${Math.min(100,(combo-1)*2)}%`;if(e.dataset.s!=s){e.dataset.s=s;e.firstChild.textContent=s}e.style.setProperty('--t',Math.max(0,Math.min(1,comboT/3.5)))}}
 
