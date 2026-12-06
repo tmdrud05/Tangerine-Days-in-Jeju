@@ -6,32 +6,32 @@ const unlocked=a=>a==TOWER?S.open>=5:a<MAIN?a<S.open:HID[a-MAIN].ok();
 const GR=[{n:'일반',m:1,c:'#b9b2a4'},{n:'고급',m:1.2,c:'#6fbf5a'},{n:'희귀',m:1.5,c:'#4fa3e8'},{n:'영웅',m:2.1,c:'#b36ae0'},{n:'전설',m:3.2,c:'#ffc21d'}];
 const OPT={money:'판매값',speed:'속도',rare:'귀한 품종'};
 /* m: damage multiplier, rx/ry: reach (fraction of view), wave: sea-wave effect, stun: seconds the boss freezes, acc: extra look */
-const COS=[{n:'갈옷',cost:0,body:'#b8682c',hat:'#f2cf6a',ult:'큰 휘두르기',d:'주변을 크게',m:1,rx:.34,ry:.2},
+const COS=[{n:'갈옷',cost:0,body:'#b8682c',hat:'#f2cf6a',ult:'큰 휘두르기',d:'주변 공격',m:1,rx:.34,ry:.2},
  {n:'해녀복',cost:80,body:'#26303e',hat:'#e8442a',mask:1,ult:'파도 부르기',d:'화면 전체',m:.8,rx:.5,ry:.35,wave:1},
- {n:'돌하르방 탈',cost:200,body:'#6a6a72',hat:'#8a8a94',mask:2,ult:'하르방 호령',d:'강한 일격 · 보스 2초 정지',m:1.3,rx:.25,ry:.15,stun:2},
- {n:'한라산 등반복',cost:320,body:'#3a6a8a',hat:'#ffd23a',acc:'pack',ult:'정상 돌파',d:'좁고 가장 센 일격',m:1.7,rx:.16,ry:.1},
- {n:'조랑말 기수',cost:480,body:'#8a5a34',hat:'#3a2a20',acc:'rider',ult:'말발굽 질주',d:'가로로 길게',m:.9,rx:.55,ry:.1},
- {n:'유채꽃 한복',cost:650,body:'#f2c81c',hat:'#7ab84a',acc:'flower',ult:'꽃바람',d:'넓게 · 보스 1초 정지',m:.8,rx:.45,ry:.3,stun:1},
- {n:'용왕 갑옷',cost:850,body:'#2a4aa8',hat:'#ffd830',acc:'horn',ult:'용의 포효',d:'넓고 세게 · 보스 2초 정지',m:1.1,rx:.38,ry:.24,wave:1,stun:2},
- {n:'귤 요정',cost:1100,body:'#ff8a1f',hat:'#7ac850',acc:'wing',ult:'귤 폭죽',d:'가장 넓고 세게',m:1.3,rx:.5,ry:.35},
- {n:'억새 바람막이',cost:0,re:1,body:'#c9a86a',hat:'#8a6a3a',acc:'scarf',ult:'억새 바람',d:'세로로 길게 · 보스 1초 정지',m:1,rx:.2,ry:.4,stun:1},
- {n:'한라 눈옷',cost:0,re:2,body:'#dcecff',hat:'#6aa8e0',acc:'frost',ult:'눈보라',d:'넓게 · 보스 1.5초 정지',m:.7,rx:.5,ry:.3,stun:1.5},
- {n:'노을 선장복',cost:0,re:3,body:'#b8402a',hat:'#f2c24a',acc:'captain',ult:'노을 일격',d:'좁고 센 일격 · 파도',m:1.4,rx:.22,ry:.14,wave:1}];
-const PET=[{k:'sam',o:2,n:'삼춘',max:20,base:30000,g:1.85,d:l=>`함께 수확 (내 힘의 ${l*3+7}%)`},
- {k:'dog',o:8,n:'누렁이',max:10,base:12000,g:1.9,d:l=>`콤보 유지 시간 +${(l*.25).toFixed(2)}초`},
- {k:'gull',o:10,n:'갈매기',max:10,base:20000,g:1.9,d:l=>`필살기 재사용 시간 −${l*4}%`},
- {k:'hare',o:12,n:'꼬마 하르방',max:10,base:35000,g:1.9,d:l=>`보스에게 받는 피해 −${l*4}%`},
+ {n:'돌하르방 탈',cost:200,body:'#6a6a72',hat:'#8a8a94',mask:2,ult:'하르방 호령',d:'강타 · 정지 2초',m:1.3,rx:.25,ry:.15,stun:2},
+ {n:'한라산 등반복',cost:320,body:'#3a6a8a',hat:'#ffd23a',acc:'pack',ult:'정상 돌파',d:'좁게 · 최강',m:1.7,rx:.16,ry:.1},
+ {n:'조랑말 기수',cost:480,body:'#8a5a34',hat:'#3a2a20',acc:'rider',ult:'말발굽 질주',d:'가로 일직선',m:.9,rx:.55,ry:.1},
+ {n:'유채꽃 한복',cost:650,body:'#f2c81c',hat:'#7ab84a',acc:'flower',ult:'꽃바람',d:'넓게 · 정지 1초',m:.8,rx:.45,ry:.3,stun:1},
+ {n:'용왕 갑옷',cost:850,body:'#2a4aa8',hat:'#ffd830',acc:'horn',ult:'용의 포효',d:'넓게 · 정지 2초',m:1.1,rx:.38,ry:.24,wave:1,stun:2},
+ {n:'귤 요정',cost:1100,body:'#ff8a1f',hat:'#7ac850',acc:'wing',ult:'귤 폭죽',d:'최대 범위',m:1.3,rx:.5,ry:.35},
+ {n:'억새 바람막이',cost:0,re:1,body:'#c9a86a',hat:'#8a6a3a',acc:'scarf',ult:'억새 바람',d:'세로로 · 정지 1초',m:1,rx:.2,ry:.4,stun:1},
+ {n:'한라 눈옷',cost:0,re:2,body:'#dcecff',hat:'#6aa8e0',acc:'frost',ult:'눈보라',d:'넓게 · 정지 1.5초',m:.7,rx:.5,ry:.3,stun:1.5},
+ {n:'노을 선장복',cost:0,re:3,body:'#b8402a',hat:'#f2c24a',acc:'captain',ult:'노을 일격',d:'좁게 · 강타',m:1.4,rx:.22,ry:.14,wave:1}];
+const PET=[{k:'sam',o:2,n:'삼춘',max:20,base:30000,g:1.85,d:l=>`수확 보조 ${l*3+7}%`},
+ {k:'dog',o:8,n:'누렁이',max:10,base:12000,g:1.9,d:l=>`콤보 유지 +${(l*.25).toFixed(2)}초`},
+ {k:'gull',o:10,n:'갈매기',max:10,base:20000,g:1.9,d:l=>`필살기 재사용 −${l*4}%`},
+ {k:'hare',o:12,n:'꼬마 하르방',max:10,base:35000,g:1.9,d:l=>`보스 피해 −${l*4}%`},
  {k:'horse',o:4,n:'조랑말',max:10,base:5000,g:1.9,d:l=>`걷는 속도 +${l*8}%`},
- {k:'pig',o:6,n:'흑돼지',max:10,base:8000,g:1.9,d:l=>`보물상자 자주 · 판매값 +${l*3}%`}];
+ {k:'pig',o:6,n:'흑돼지',max:10,base:8000,g:1.9,d:l=>`보물상자↑ · 판매 +${l*3}%`}];
 let wx=0;
 const ST=[
- {k:'pow',n:'힘',d:()=>`한 대당 데미지 ${fmt(dmg())} (가위 배율 포함)`},
- {k:'spd',n:'속도',d:()=>`공격 속도: 초당 ${(1/swing()).toFixed(1)}번`},
+ {k:'pow',n:'힘',d:()=>`데미지 ${fmt(dmg())}`},
+ {k:'spd',n:'속도',d:()=>`초당 ${(1/swing()).toFixed(1)}회`},
  {k:'skl',n:'기술',d:()=>`얻는 돈 ×${skillMul().toFixed(2)}`}];
 const SHOP=[
  {k:'boot',n:'장화',max:10,base:300,g:2,d:l=>`걷는 속도 ${50+l*8}`},
- {k:'glove',n:'장갑',max:10,base:800,g:2,d:l=>`귀한 품종 확률 ×${(1+l*.25).toFixed(2)}`},
- {k:'safe',n:'돌하르방 금고',max:30,base:1500,g:1.45,d:l=>`가만히 있어도 초당 ${fmt(income(l))}원`},
+ {k:'glove',n:'장갑',max:10,base:800,g:2,d:l=>`희귀 확률 ×${(1+l*.25).toFixed(2)}`},
+ {k:'safe',n:'돌하르방 금고',max:30,base:1500,g:1.45,d:l=>`초당 ${fmt(income(l))}원`},
  {k:'ulv',n:'삼춘의 비법',max:10,base:2000,g:2.1,d:l=>`필살기 위력 ×${(1.2+l*.3).toFixed(1)}`}];
 const fmt=n=>{n=Math.floor(n);return n>=1e8?(n/1e8).toFixed(2)+'억':n>=1e5?(n/1e4).toFixed(1)+'만':n.toLocaleString()};
 const fresh=()=>({vol:{bgm:100,sfx:100},money:0,st:{pow:1,spd:1,skl:1},it:{boot:0,glove:0,safe:0,ulv:0},dex:{},open:1,badge:Array(16).fill(0),bk:[],ver:2,tut:0,tabs:{map:1},news:{},cut:0,cutm:0,lift:Array(16).fill(0),soul:0,re:0,seed:10,shears:[],eq:-1,cos:[1,0,0],wear:0,pet:{sam:0,horse:0,pig:0,dog:0,gull:0,hare:0},raw:0,mat:0,jars:[],stat:{h:0,jack:0,gold:0,rare:0,combo:0,ult:0,proc:0,m:0},ach:{},fac:{slot:0,spd:0},day:'',streak:0,q:null,best:0,mute:false,seen:0});
@@ -169,10 +169,10 @@ function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttrib
   +REC.map((r,i)=>{const lock=S.open<r.o;return row('',r.n,lock?`${r.o}지역 개방시`:`${fmtSec(procTime(r.s))} · ${fmt(n*matUnit()*r.m)}원`,`<button data-a="jar:${i}"${lock||full||n<1?' disabled':''}>${lock?'잠김':'만들기'}</button>`)}).join('')
   +row('',`가공 속도 Lv.${sp}`,`시간 −${sp*6}%`+(sp<SPD_MAX?` → −${(sp+1)*6}%`:''),sp<SPD_MAX?btn('fac:spd',fmt(spdCost(sp))+'원',spdCost(sp)):'<button disabled>최대</button>')}
  if(tab=='ach')h=NPCS.map((N,i)=>npcOpen(i)?`<h3>${N.n}</h3>`+note(`“${npcSay(i)}”`)+'<div class="g2">'+N.ch.map((ch,c)=>{const tr=achTier(i,c),v=statVal(ch.k);return tr>=3?row('',`${ch.n} 완료`,`${fmt(ch.t[2])} 달성`,'<button disabled>완료</button>'):row('',`${ch.n} ${tr+1}/3`,`${fmt(Math.min(v,ch.t[tr]))}/${fmt(ch.t[tr])} · 귤씨 ${ch.r[tr]}`,`<button data-a="ach:${i}-${c}"${v>=ch.t[tr]?'':' disabled'}>받기</button>`)}).join('')+'</div>':'').join('')+(NPCS.some((_,i)=>!npcOpen(i))?note(`${4*(NPCS.findIndex((_,i)=>!npcOpen(i))+1)}지역 개방시 이웃 등장`):'')
- if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매값 +${Math.round((dexMul()-1)*100)}% · ★ 그 품종 50개 수확마다 1개 (최대 5) · 판매값 +0.5%씩`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
+ if(tab=='dex')h=note(`발견 ${Object.keys(S.dex).length}/${V.length} · 판매 +${Math.round((dexMul()-1)*100)}% · ★ 50개 수확마다 1개`)+M.slice(0,N).map((m,k)=>{const secret=k>=MAIN&&!unlocked(k);return `<h3>${secret?'??? 숨은 밭':m.n} ${found(k)}/6</h3><div class="grid">`+m.pool.map(([i])=>{const v=V[i],d=S.dex[i];return `<div>${ico(i,!!d)}<span>${d?v.n:'???'}<small>${d?`${d.c}개 ${'★'.repeat(Math.min(5,Math.floor(d.c/50)))}<br>${d.b}Brix`:'미발견'}</small></span></div>`}).join('')+'</div>'}).join('');
  if(tab=='dex')h=`<div class="dseg"><button data-a="dsub:0"${dsub?'':' class="on"'}>귤</button><button data-a="dsub:1"${dsub?' class="on"':''}>보스</button></div>`+(dsub?bossHtml():h);
  if(tab=='help')h=helpHtml();
- if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>이후 나무 체력 +${(S.re+1)*15}% · 보스 피해 +${(S.re+1)*6}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 · 1개마다 힘과 판매값 +10%`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
+ if(tab=='re'){const need=reNeed(),ok=total()>=need;h=row('',`환생 ${S.re+1}회`,`능력치 합 ${total()}/${need}<br>감귤정 +${reSoul()} · 귤씨 +${reSeed()}<br>다음 회차 나무 +${(S.re+1)*15}% · 보스 +${(S.re+1)*6}%`,`<button data-a="re" ${ok?'':'disabled'}>${arm?'한 번 더':ok?'환생':'부족'}</button>`)+note(`감귤정 ${S.soul}개 (개당 +10%)`)+`<p style="margin-top:8px"><button id="wipe" data-a="wipe" style="background:none;border:0;text-decoration:underline;font-size:11px">${wipeArm?'정말 모두 지우기':'저장 기록 지우기'}</button></p>`}
  const y=$('panel').scrollTop;$('panel').innerHTML=h;$('panel').scrollTop=y}
 const itCost2=(i,l)=>Math.round(i.base*Math.pow(i.g,l)/10)*10;
 let wipeArm=false;
@@ -894,7 +894,7 @@ const BICO={};function bossIco(a){if(!BICO[a]){const sp=bossSprite(a),c=document
 const trophyRow=tr=>cupSvg(tr&1,'#d58a4a')+cupSvg(tr&2,'#cdd6e0')+cupSvg(tr&4,'#ffc21d'),starRow=n=>[0,1,2,3,4].map(i=>starSvg(i<n)).join('');
 function bossHtml(){const note=s=>`<p class="note">${s}</p>`;let got=0;const rows=AREA.map((A,a)=>{if(a>=N)return '';const ok=unlocked(a),r=S.bk[a],seen=S.badge[a]>0||r.k>0;if(!ok&&!seen)return '';got+=((r.tr&1)?1:0)+((r.tr&2)?1:0)+((r.tr&4)?1:0);
  return `<div class="row brow">${seen?`<img class="bico" src="${bossIco(a)}" alt="">`:'<span class="bico q">?</span>'}<div class="t">${seen?A.boss:'???'}<small>${M[a].n}${seen?` · ${r.k}회 격파${r.t?` · 최고 ${r.t}초`:''}`:' · 미격파'}</small><span class="stars">${starRow(S.badge[a])}</span></div><div class="cups">${trophyRow(r.tr)}</div></div>`}).join('');
- return note(`징표 ★ 보스를 처음 5번 잡을 때까지 1개씩 · 능력치 +${bonus()}`)+note('트로피 동 격파 · 은 한 번도 안 맞고 격파 · 금 '+TRT+'초 안에 격파 (은 귤씨 +'+TRS[1]+', 금 귤씨 +'+TRS[2]+', 처음 한 번만)')+rows+note(`트로피 ${got}/${3*Math.min(N,AREA.length)}`)}
+ return note(`징표 ★ 격파마다 1개 (최대 5) · 능력치 +${bonus()}`)+note('트로피 동 격파 · 은 무피격 · 금 '+TRT+'초 이내 (은 귤씨 '+TRS[1]+' · 금 귤씨 '+TRS[2]+', 최초 1회)')+rows+note(`트로피 ${got}/${3*Math.min(N,AREA.length)}`)}
 function invHtml(){const c=(n,v)=>row('',n,v),sec=t=>`<h3>${t}</h3>`,g=a=>'<div class="g2">'+a.join('')+'</div>',cs=S.cos.filter(Boolean).length,pets=PET.filter(p=>S.pet[p.k]>0).length,trs=S.bk.reduce((a,r)=>a+(r.tr&1?1:0)+(r.tr&2?1:0)+(r.tr&4?1:0),0);
  return sec('재료')+g([c('돈',fmt(S.money)+'원'),c('귤씨',fmt(S.seed)),c('가공 재료',fmt(S.mat)),c('감귤정',fmt(S.soul))])
  +sec('기록')+g([c('징표',`${S.badge.reduce((a,b)=>a+b,0)}개 · 능력치 +${bonus()}`),c('트로피',`${trs}/${3*Math.min(N,AREA.length)}`),c('도감',`${Object.keys(S.dex).length}/${V.length}종`),c('환생',`${S.re}회`)])
@@ -903,13 +903,13 @@ function invHtml(){const c=(n,v)=>row('',n,v),sec=t=>`<h3>${t}</h3>`,g=a=>'<div 
 let opened=false;
 /* help tab: how the game works (all numbers read from the live constants) */
 function helpHtml(){const sec=(t,...l)=>`<h3>${t}</h3>`+l.map(s=>`<p class="note">${s}</p>`).join('');
- return sec('기본','나무 터치로 수확 · 다 따면 입구','5층 끝에 보스','깊을수록 희귀 귤 (1층 5% → 5층 25%)','연속 수확 <b>콤보</b> +2%씩 · 최대 +100%','<b>당도</b> 높을수록 고가 · 18Brix↑ 대박 ×3')
- +sec('돈 · 귤씨','<b>돈</b> 능력치 · 가위 · 동료 · 가공 속도','<b>귤씨</b> 코스튬 · 가위 · 가공 · 도전과제 보상 / 획득: 보스 · 황금 나무 · 보물상자 · 무한 오름')
- +sec('능력치','<b>힘</b> 가위질 데미지','<b>속도</b> 가위질 횟수','<b>기술</b> 판매 돈 (레벨당 +9%)','<b>가위</b> 데미지 배율','<b>징표</b> 보스 격파 보상')
- +sec('하루','5분 = 하루 · 새벽 · 낮 · 일몰 · 밤','일일 이벤트 · '+DEV.map(e=>e[0]+' '+e[1]).join(' / '),'가수 이건희 방문 10% · 완주시 그날 수익 +20% · 귤씨 +5 (20분마다)')
- +sec('가공','수확시 20% 재료 · 비싼 귤일수록 많이','말랭이 · 귤청 · 주스 · 초콜릿 · 케이크 · 와인','4칸 동시 진행 · 접속 종료 중에도 진행')
- +sec('도전과제','4지역 개방마다 이웃 1명 · 터치로 보상 수령')
- +sec('그 밖에','<b>필살기</b> 90초마다 · 코스튬별 효과','<b>도감</b> 품종 1종당 판매값 +1%','<b>보스전</b> 100초 · 회복 없음','<b>환생</b> 능력치 합 100 · 175 · 240 · 280↑ (4회차부터 280) · 감귤정 1개당 +10% · 회차마다 보상↑ 난이도↑','<b>무한 오름</b> 5지역 개방시 · 발견한 귤만 등장')}
+ return sec('기본','나무를 터치해 수확 · 다 따면 입구','5층 끝에 보스','깊을수록 희귀 귤','<b>콤보</b> 연속 수확 +2%씩 (최대 +100%)','<b>당도</b> 높을수록 고가 · 18Brix↑ 대박')
+ +sec('돈 · 귤씨','<b>돈</b> 능력치 · 가위 · 동료 · 가공','<b>귤씨</b> 코스튬 · 가위 · 도전과제 · 획득: 보스 · 황금 나무 · 보물상자')
+ +sec('능력치','<b>힘</b> 가위질 데미지','<b>속도</b> 가위질 횟수','<b>기술</b> 판매 돈 (+9%/Lv)','<b>가위</b> 데미지 배율','<b>징표</b> 보스 격파 보상')
+ +sec('하루','5분 = 하루','이벤트 · '+DEV.map(e=>e[0]+' '+e[1]).join(' / '),'가수 이건희 공연 완주시 수익 +20%')
+ +sec('가공','수확시 20% 재료 · 비싼 귤일수록 많이','4칸 · 접속 종료 중에도 진행')
+ +sec('도전과제','4지역 개방마다 이웃 1명 · 보상 수령')
+ +sec('그 밖에','<b>필살기</b> 90초마다 · 코스튬별 효과','<b>도감</b> 품종 1종당 판매값 +1%','<b>보스전</b> 100초 · 회복 없음','<b>환생</b> 능력치 합 100 · 175 · 240 · 280↑ · 감귤정 1개당 +10%','<b>무한 오름</b> 5지역 개방시')}
 function openSheet(k){tab=k;arm=wipeArm=false;opened=true;S.news[k]=0;$('sheet').hidden=false;$('bt').textContent=SHEETN[k];render();$('panel').scrollTop=0;drag=false;guide();sheetHead()}
 function closeSheet(){opened=false;$('sheet').hidden=true;stopRep();guide()}
 const sheetHead=()=>$('bm').textContent=`${fmt(S.money)}원 · 귤씨 ${S.seed}`;

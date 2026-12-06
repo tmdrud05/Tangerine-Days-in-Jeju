@@ -304,7 +304,8 @@ body{font-weight:500}.row{font-weight:800}.row small,p.note,.job small,.tbox p{f
 </style>
 </head>
 <body>
-<script>try{if(!navigator.webdriver&&!sessionStorage.gyulR){sessionStorage.gyulR=1;location.reload()}}catch(e){}</script>
+<script>try{const n=Date.now(),l=+localStorage.gyulR||0;if(!navigator.webdriver&&n-l>30000){localStorage.gyulR=n;location.reload()}}catch(e){}
+addEventListener('error',e=>{try{if(document.getElementById('errbox'))return;const d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#fff;color:#a00;border:2px solid #a00;border-radius:10px;padding:8px;font:12px/1.4 sans-serif;word-break:break-all';d.textContent='오류: '+(e.message||'')+' ('+(e.lineno||0)+')';document.body.appendChild(d)}catch(x){}})</script>
 <script>/*BUILD:__BUILD__*/(function(){const cur='__BUILD__';if(navigator.webdriver||cur[0]=='_')return;
 function bar(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;background:#fff6e0;border:var(--ol) solid #4a2f22;border-radius:12px;padding:8px 12px;font:700 13px sans-serif;color:#4a2f22;box-shadow:0 3px 0 #4a2f22;display:flex;gap:10px;align-items:center';d.innerHTML='새 버전이 있어요 <button style="font:inherit;background:#ff9a2e;border:var(--ol) solid #4a2f22;border-radius:8px;padding:3px 10px;color:#fff;cursor:pointer">새로고침</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
 async function chk(){try{const r=await fetch(location.href.split('#')[0]+(location.search?'&':'?')+'_='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/BUILD:(\d+)/);if(m&&m[1]!=cur)bar()}catch(e){}}
